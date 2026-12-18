@@ -74,3 +74,41 @@ def test_geomean_of_available_ignores_nonpositive():
     assert out[0] == pytest.approx(6)
     assert out[1] == 5 and out[2] == 3
     assert np.isnan(out[3])
+
+
+UPHAM = pd.DataFrame({
+    'Species_Name': ['Sapajus_apella', 'Mus_musculus'],
+    'MSW3_sciName_matched': ['Cebus_apella', 'Mus_musculus'],
+})
+
+
+def test_standardize_names():
+    df = wild([['Cebus apella', 'Primates', 2000, 200, 1, 1, 600],
+               ['Mus musculus', 'Rodentia', 20, 1, 6, 5, 25],
+               ['Nonexistus fakeus', 'Rodentia', 5, 1, 1, 1, 1]])
+    out = merge.standardize_names(df, UPHAM)
+    assert out[s.ID].tolist() == ['Sapajus apella', 'Mus musculus', 'Nonexistus fakeus']
+    assert out.genus.tolist() == ['Sapajus', 'Mus', 'Nonexistus']
+    assert out.species.tolist() == ['apella', 'musculus', 'fakeus']
+    assert out.source_name.tolist() == ['Cebus apella', 'Mus musculus', 'Nonexistus fakeus']
+
+
+def test_merge_joins_current_and_old_names():
+    # AnAge uses the current name, PanTHERIA the 2005 name: one species.
+    a = wild([['Sapajus apella', 'Primates', 2000, 200, 1, np.nan, 600]])
+    p = wild([['Cebus apella', 'Primates', 8000, np.nan, 1, 1, np.nan]])
+    out = merge.merge_mammals(a, p, UPHAM).set_index(s.ID)
+    assert out.index.tolist() == ['Sapajus apella']
+    row = out.loc['Sapajus apella']
+    assert row.source == 'both'
+    assert row[s.ADULT_MASS] == pytest.approx(4000)
+    assert (row.anage_name, row.pantheria_name) == ('Sapajus apella', 'Cebus apella')
+    # Without the taxonomy, exact matching counts it twice.
+    assert len(merge.merge_mammals(a, p)) == 2
+
+
+def test_merge_rejects_names_that_collide_after_standardizing():
+    a = wild([['Sapajus apella', 'Primates', 2000, 200, 1, 1, 600],
+              ['Cebus apella', 'Primates', 2100, 210, 1, 1, 610]])
+    with pytest.raises(ValueError, match='duplicate'):
+        merge.merge_mammals(a, PANTHERIA, UPHAM)

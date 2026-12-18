@@ -102,11 +102,11 @@ def test_merge_keeps_values_present_in_either_database(mammals):
     species also in AnAge: a merged value is missing only if both are."""
     a = load('clean/anage.csv').set_index(s.ID)
     p = load('clean/pantheria.csv').set_index(s.ID)
-    m = mammals.set_index(s.ID)
-    both = m.index[m.source == 'both']
+    both = mammals[mammals.source == 'both']   # looked up by their original names
     for col in s.MEASURED:
-        either = a.loc[both, col].notna() | p.loc[both, col].notna()
-        assert (m.loc[both, col].notna() == either).all(), col
+        either = (a.loc[both.anage_name, col].notna().values
+                  | p.loc[both.pantheria_name, col].notna().values)
+        assert (both[col].notna().values == either).all(), col
 
 
 @pytest.mark.parametrize('species, lo, hi', [
@@ -143,3 +143,18 @@ def test_bootstrap_intervals_bracket_estimates(fits):
     assert (fits.exponent_lo <= fits.exponent).all() and (fits.exponent <= fits.exponent_hi).all()
     assert (fits.prefactor_lo <= fits.prefactor).all() and (fits.prefactor <= fits.prefactor_hi).all()
     assert (fits.exponent_se > 0).all()
+
+
+def test_no_species_counted_under_two_names(mammals, cfg):
+    """Regression test: AnAge (current) and PanTHERIA (2005) names for one species
+    used to become two records. No two records may share an Upham et al. tip."""
+    upham = pd.read_csv(os.path.join(REPO_DIR, cfg['upham2019']['taxonomy']))
+    by_name = set(upham.Species_Name)
+    has = upham.MSW3_sciName_matched.notna()
+    by_msw3 = dict(zip(upham.MSW3_sciName_matched[has], upham.Species_Name[has]))
+    names = mammals[s.ID].str.replace(' ', '_')
+    canon = pd.Series([n if n in by_name else by_msw3.get(n) for n in names]).dropna()
+    assert canon.is_unique, canon[canon.duplicated()].tolist()[:5]
+    for pair in [('Sapajus apella', 'Cebus apella'),
+                 ('Callospermophilus lateralis', 'Spermophilus lateralis')]:
+        assert pair[0] in mammals[s.ID].values and pair[1] not in mammals[s.ID].values

@@ -78,3 +78,19 @@ fao_taxonomy:
   Sheep: {order: Artiodactyla, family: Bovidae, genus: Ovis, binomial: Ovis aries}
   Goat: {order: Artiodactyla, family: Bovidae, genus: Capra, binomial: Capra hircus}
   Pig: {order: Artiodactyla, family: Suidae, genus: Sus, binomial: Sus scrofa}
+
+# Published phylogeny for the phylogenetic fits: the maximum clade credibility
+# tree of Upham, Esselstyn & Jetz 2019 (PLoS Biol 17:e3000494), "Completed"
+# 5,911-species node-dated set, from github.com/n8upham/MamPhy_v1 (_DATA/);
+# also archived on Dryad (doi:10.5061/dryad.tb03d03, CC0).
+# Its taxonomy file is also used to standardize species names before the
+# AnAge/PanTHERIA merge, so a species isn't counted twice under its current
+# (AnAge) and 2005 (PanTHERIA) names.
+# 1,813 of its species have no DNA data and were placed by taxonomic constraints.
+# Our species are matched to tips by name, then by the taxonomy file's
+# MSW3_sciName_matched column (the 2005 names PanTHERIA uses). Each livestock
+# species is attached as sister to its wild form, domestication_myr ago.
+upham2019:
+  tree: data/upham2019/MamPhy_fullPosterior_BDvr_Completed_5911sp_topoCons_NDexp_MCC_v2_target.tre
+  taxonomy: data/upham2019/taxonomy_mamPhy_5911species_toPublish.csv
+  domestication_myr: 0.01

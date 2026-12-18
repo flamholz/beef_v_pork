@@ -42,13 +42,14 @@ rule merge_mammals:
     input:
         anage="results/clean/anage.csv",
         pantheria="results/clean/pantheria.csv",
+        upham_taxonomy=config["upham2019"]["taxonomy"],
         code=["scripts/merge.py", "src/lifehist/merge.py"],
     output:
         merged="results/merged/mammals.csv",
         log="results/filter_log/merged_mammals.csv",
     shell:
         "{PY} scripts/merge.py --anage {input.anage} --pantheria {input.pantheria} "
-        "--out {output.merged} --log {output.log}"
+        "--upham-taxonomy {input.upham_taxonomy} --out {output.merged} --log {output.log}"
 
 
 def derive_input(wc):
@@ -83,25 +84,58 @@ rule fit:
         "--livestock {input.livestock} --out {output.fits} --table {output.table}"
 
 
-rule phylo_fit:
-    # Fits with and without a taxonomy-based tree (OLS/PGLS, RMA/phylo. RMA). Needs R
-    # with ape, phylolm and phytools.
+rule phylo_tips:
     input:
         mammals="results/derived/mammals.csv",
         livestock="results/derived/livestock.csv",
         config="config.yaml",
-        code=["scripts/phylo.py", "scripts/phylo_fit.R", "src/lifehist/phylo.py"],
+        upham_taxonomy=config["upham2019"]["taxonomy"],
+        code=["scripts/phylo.py", "src/lifehist/phylo.py"],
     output:
-        tips="results/phylo/tips.csv",
-        fits="results/phylo/fits.csv",
-        table="tables/phylo_fits.md",
-    params:
-        traits="neonate_mass_g,litter_size,litters_per_year,young_per_year,young_mass_rate_g_per_yr",
+        taxonomy="results/phylo/tips_taxonomy.csv",
+        upham="results/phylo/tips_upham2019.csv",
     shell:
         "{PY} scripts/phylo.py tips --config {input.config} --mammals {input.mammals} "
-        "--livestock {input.livestock} --out {output.tips} && "
-        "Rscript scripts/phylo_fit.R {output.tips} {params.traits} {output.fits} && "
-        "{PY} scripts/phylo.py table --fits {output.fits} --out {output.table}"
+        "--livestock {input.livestock} --out {output.taxonomy} --upham-out {output.upham}"
+
+
+PHYLO_TRAITS = "neonate_mass_g,litter_size,litters_per_year,young_per_year,young_mass_rate_g_per_yr"
+
+
+rule phylo_fit_taxonomy:
+    # OLS/PGLS and RMA/phylo. RMA on a tree built from taxonomy. Needs R with
+    # ape, phylolm and phytools.
+    input:
+        tips="results/phylo/tips_taxonomy.csv",
+        code="scripts/phylo_fit.R",
+    output:
+        "results/phylo/fits_taxonomy.csv",
+    shell:
+        "Rscript scripts/phylo_fit.R {input.tips} {PHYLO_TRAITS} {output}"
+
+
+rule phylo_fit_upham:
+    # Same fits on the Upham et al. 2019 tree.
+    input:
+        tips="results/phylo/tips_upham2019.csv",
+        tree=config["upham2019"]["tree"],
+        code="scripts/phylo_fit.R",
+    output:
+        "results/phylo/fits_upham2019.csv",
+    params:
+        dom=config["upham2019"]["domestication_myr"],
+    shell:
+        "Rscript scripts/phylo_fit.R {input.tips} {PHYLO_TRAITS} {output} {input.tree} {params.dom}"
+
+
+rule phylo_table:
+    input:
+        fits=["results/phylo/fits_taxonomy.csv", "results/phylo/fits_upham2019.csv"],
+        code=["scripts/phylo.py", "src/lifehist/phylo.py"],
+    output:
+        "tables/phylo_fits.md",
+    shell:
+        "{PY} scripts/phylo.py table --fits {input.fits} --out {output}"
 
 
 rule plot:

@@ -48,12 +48,48 @@ def tip_table(mammals, livestock, taxonomy):
     return tips
 
 
+def match_upham(tips, upham_taxonomy):
+    """Map tips to Upham et al. 2019 tree tips and merge records sharing a tip.
+
+    Wild tips match by current species name, else by the 2005 (MSW3) name.
+    Several species are in our data twice, under an AnAge name and an older
+    PanTHERIA name (e.g. Sapajus apella / Cebus apella); they map to one tree tip
+    and are merged by geometric mean, like the AnAge/PanTHERIA merge.
+    Livestock tips map to their wild species' tip and are marked domestic.
+
+    Returns (matched tips with a tree_tip column, unmatched tip names).
+    """
+    by_name = dict(zip(upham_taxonomy.Species_Name, upham_taxonomy.tiplabel))
+    by_msw3 = dict(zip(upham_taxonomy.MSW3_sciName_matched.dropna(),
+                       upham_taxonomy.tiplabel[upham_taxonomy.MSW3_sciName_matched.notna()]))
+    tips = tips.copy()
+    binomial = tips.tip.str.replace(' (domestic)', '', regex=False).str.replace(' ', '_')
+    tips['tree_tip'] = [by_name.get(b, by_msw3.get(b)) for b in binomial]
+    tips['domestic'] = tips.source == 'livestock'
+    unmatched = tips.loc[tips.tree_tip.isna(), 'tip'].tolist()
+    tips = tips[tips.tree_tip.notna()]
+
+    numeric = [s.ADULT_MASS] + FIT_TRAITS
+    merged = []
+    for (tree_tip, domestic), d in tips.groupby(['tree_tip', 'domestic'], sort=False):
+        row = d.iloc[0].copy()
+        if len(d) > 1:
+            for col in numeric:
+                row[col] = _geomean(d[col].dropna())
+            row['tip'] = ' / '.join(d.tip)
+        merged.append(row)
+    return pd.DataFrame(merged).reset_index(drop=True), unmatched
+
+
 def phylo_markdown(fits):
     lines = [
         'Exponent b of Y = a · M^b vs. adult body mass M, with and without accounting '
-        'for relatedness. The tree is built from taxonomy (order/family/genus/species) '
-        "with Grafen's branch lengths, so it is only a rough proxy for a real "
-        'phylogeny. Livestock: one tip per species (geometric mean over breeds). '
+        'for relatedness, on two trees. "taxonomy": built from order/family/genus/species '
+        "with Grafen's branch lengths, a rough proxy for a phylogeny. \"upham2019\": the "
+        'Upham et al. 2019 maximum clade credibility tree (5,911 species, branch lengths '
+        'in Myr); species not found in it are dropped, so N is a little smaller. '
+        'Livestock: one tip per species (geometric mean over breeds), on the Upham tree '
+        'attached as sister to its wild form. '
         'OLS/PGLS regress log Y on log M; RMA and phylogenetic RMA are symmetric, like '
         "the ODR fits in power_law_fits.md. λ: Pagel's lambda (0 = no phylogenetic "
         'signal in the residuals, 1 = Brownian motion on the tree). ± is 1.96 SE. '
@@ -61,14 +97,14 @@ def phylo_markdown(fits):
         f'shown as "–" where |r| < {MIN_R_FOR_RMA}: RMA is then just the ratio of '
         'the two spreads and says nothing about the relationship.',
         '',
-        '| Trait | Data | N | OLS | PGLS | PGLS λ | r | RMA | Phylo. r | Phylo. RMA |',
-        '|---|---|---:|---|---|---:|---:|---:|---:|---:|',
+        '| Trait | Data | Tree | N | OLS | PGLS | PGLS λ | r | RMA | Phylo. r | Phylo. RMA |',
+        '|---|---|---|---:|---|---|---:|---:|---:|---:|---:|',
     ]
     for _, f in fits.iterrows():
         rma = f'{f.rma_slope:.3f}' if abs(f.r) >= MIN_R_FOR_RMA else '–'
         prma = f'{f.prma_slope:.3f}' if abs(f.prma_r) >= MIN_R_FOR_RMA else '–'
         lines.append(
-            f'| {TRAIT_NAMES.get(f.trait, f.trait)} | {f.subset} | {f.n} '
+            f'| {TRAIT_NAMES.get(f.trait, f.trait)} | {f.subset} | {f.tree} | {f.n} '
             f'| {f.ols_slope:.3f} ± {1.96 * f.ols_se:.3f} '
             f'| {f.pgls_slope:.3f} ± {1.96 * f.pgls_se:.3f} | {f.pgls_lambda:.2f} '
             f'| {f.r:+.2f} | {rma} | {f.prma_r:+.2f} | {prma} |')

@@ -2,10 +2,14 @@
 # Power-law fits of each trait vs. adult mass, with and without a
 # taxonomy-based phylogeny.
 #
-# Usage: Rscript scripts/phylo_fit.R tips.csv traits(comma-separated) out.csv
+# Usage: Rscript scripts/phylo_fit.R tips.csv traits(comma-separated) out.csv \
+#            [tree.tre domestication_myr]
 #
 # tips.csv: one row per tip with columns tip, order, family, genus, source
-# ("wild" or "livestock"), adult_mass_g and the traits.
+# ("wild" or "livestock"), adult_mass_g and the traits. With a tree file, also
+# tree_tip (the tree's tip label) and domestic (TRUE for livestock); domestic
+# tips are attached as sister to their wild form's tip, domestication_myr ago.
+# Without a tree file, a tree is built from the taxonomy (see below).
 #
 # For each trait and data subset, fits log(trait) ~ log(adult mass) four ways
 # on the same tips:
@@ -23,10 +27,17 @@ suppressMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 3)
+stopifnot(length(args) %in% c(3, 5))
 tips <- read.csv(args[1], stringsAsFactors = FALSE, check.names = FALSE)
 traits <- strsplit(args[2], ",")[[1]]
 out_path <- args[3]
+published_tree <- NULL
+if (length(args) == 5) {
+  published_tree <- read.nexus(args[4])
+  domestication_myr <- as.numeric(args[5])
+  stopifnot(is.ultrametric(published_tree, tol = 1e-6))
+}
+tree_name <- if (is.null(published_tree)) "taxonomy" else "upham2019"
 
 clean <- function(x) gsub("[^A-Za-z0-9]+", "_", x)
 
@@ -44,13 +55,31 @@ taxonomy_tree <- function(d) {
   compute.brlen(tree, method = "Grafen")
 }
 
+published_subtree <- function(d) {
+  # Attach each domestic tip next to its wild form, then keep only our tips.
+  tree <- published_tree
+  for (i in which(d$domestic)) {
+    wild <- d$tree_tip[i]
+    stopifnot(wild %in% tree$tip.label)
+    tree <- bind.tip(tree, d$label[i], edge.length = domestication_myr,
+                     where = which(tree$tip.label == wild), position = domestication_myr)
+  }
+  stopifnot(all(d$label %in% tree$tip.label))
+  keep.tip(tree, d$label)
+}
+
 fit_one <- function(d) {
-  d$label <- clean(d$tip)
+  if (is.null(published_tree)) {
+    d$label <- clean(d$tip)
+  } else {
+    d$domestic <- as.logical(d$domestic)
+    d$label <- ifelse(d$domestic, paste0(d$tree_tip, "_domestic"), d$tree_tip)
+  }
   stopifnot(!anyDuplicated(d$label))
   d$lx <- log(d$adult_mass_g)
   d$ly <- log(d$y)
   rownames(d) <- d$label
-  tree <- taxonomy_tree(d)
+  tree <- if (is.null(published_tree)) taxonomy_tree(d) else published_subtree(d)
 
   ols <- summary(lm(ly ~ lx, data = d))$coefficients
   r <- cor(d$lx, d$ly)
@@ -90,16 +119,18 @@ subsets <- list(
 rows <- list()
 for (trait in traits) {
   for (subset in names(subsets)) {
-    d <- tips[subsets[[subset]], c("tip", "order", "family", "genus", "adult_mass_g", trait)]
-    names(d)[6] <- "y"
+    cols <- c("tip", "order", "family", "genus", "adult_mass_g",
+              if (!is.null(published_tree)) c("tree_tip", "domestic"))
+    d <- tips[subsets[[subset]], c(cols, trait)]
+    names(d)[ncol(d)] <- "y"
     d <- d[is.finite(d$adult_mass_g) & is.finite(d$y) & d$adult_mass_g > 0 & d$y > 0, ]
     t0 <- Sys.time()
     res <- fit_one(d)
-    message(sprintf("%-26s %-17s n=%4d  OLS %.3f  PGLS %.3f (lambda %.2f)  RMA %.3f  pRMA %.3f (r %.2f)  [%.0fs]",
-                    trait, subset, res$n, res$ols_slope, res$pgls_slope, res$pgls_lambda,
+    message(sprintf("%-9s %-26s %-17s n=%4d  OLS %.3f  PGLS %.3f (lambda %.2f)  RMA %.3f  pRMA %.3f (r %.2f)  [%.0fs]",
+                    tree_name, trait, subset, res$n, res$ols_slope, res$pgls_slope, res$pgls_lambda,
                     res$rma_slope, res$prma_slope, res$prma_r,
                     as.numeric(difftime(Sys.time(), t0, units = "secs"))))
-    rows[[length(rows) + 1]] <- cbind(data.frame(trait = trait, subset = subset), res)
+    rows[[length(rows) + 1]] <- cbind(data.frame(trait = trait, subset = subset, tree = tree_name), res)
   }
 }
 write.csv(do.call(rbind, rows), out_path, row.names = FALSE)
