@@ -173,11 +173,17 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
         xs = np.logspace(np.log10(xlim[0]), np.log10(xlim[1]), 50)
         for ypy in [0.3, 1, 3, 10, 30, 100]:
             ax.plot(xs, ypy / xs, color='0.7', lw=0.8, ls=':', zorder=0)
-            y_lab = ylim[1] / 1.12   # label each line where it meets the top edge
+            # Label each line where it leaves the plot: the top edge, or else
+            # the left edge.
+            y_lab = ylim[1] / 1.12
             x_lab = ypy / y_lab
-            if xlim[0] * 1.1 < x_lab < xlim[1] / 1.1:
+            if x_lab <= xlim[0] * 1.1:
+                x_lab = xlim[0] * 1.12
+                y_lab = ypy / x_lab
+            if x_lab < xlim[1] / 1.1 and ylim[0] * 1.05 < y_lab <= ylim[1]:
                 ax.text(x_lab, y_lab, f' {ypy:g}/yr', fontsize=7, color='0.45',
-                        ha='left', va='center')
+                        ha='left', va='center',
+                        bbox=dict(facecolor='w', edgecolor='none', pad=0.5, alpha=0.8))
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
         ax.set_xlabel('Litters per year (1/yr)', fontsize=9)

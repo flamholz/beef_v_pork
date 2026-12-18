@@ -18,7 +18,8 @@ FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff"]
 rule all:
     input:
         expand("figures/fecundity_{fig}.png", fig=FIGURES),
-        "results/fits.csv",
+        "tables/power_law_fits.md",
+        "tables/phylo_fits.md",
         "results/checks.ok",
 
 
@@ -72,12 +73,35 @@ rule fit:
     input:
         mammals="results/derived/mammals.csv",
         livestock="results/derived/livestock.csv",
+        config="config.yaml",
         code=["scripts/fit.py", "src/lifehist/fit.py"],
     output:
-        "results/fits.csv",
+        fits="results/fits.csv",
+        table="tables/power_law_fits.md",
     shell:
-        "{PY} scripts/fit.py --mammals {input.mammals} --livestock {input.livestock} "
-        "--out {output}"
+        "{PY} scripts/fit.py --config {input.config} --mammals {input.mammals} "
+        "--livestock {input.livestock} --out {output.fits} --table {output.table}"
+
+
+rule phylo_fit:
+    # Fits with and without a taxonomy-based tree (OLS/PGLS, RMA/phylo. RMA). Needs R
+    # with ape, phylolm and phytools.
+    input:
+        mammals="results/derived/mammals.csv",
+        livestock="results/derived/livestock.csv",
+        config="config.yaml",
+        code=["scripts/phylo.py", "scripts/phylo_fit.R", "src/lifehist/phylo.py"],
+    output:
+        tips="results/phylo/tips.csv",
+        fits="results/phylo/fits.csv",
+        table="tables/phylo_fits.md",
+    params:
+        traits="neonate_mass_g,litter_size,litters_per_year,young_per_year,young_mass_rate_g_per_yr",
+    shell:
+        "{PY} scripts/phylo.py tips --config {input.config} --mammals {input.mammals} "
+        "--livestock {input.livestock} --out {output.tips} && "
+        "Rscript scripts/phylo_fit.R {output.tips} {params.traits} {output.fits} && "
+        "{PY} scripts/phylo.py table --fits {output.fits} --out {output.table}"
 
 
 rule plot:

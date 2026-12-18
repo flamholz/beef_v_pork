@@ -137,3 +137,9 @@ def test_fits_scaling_signs(fits):
     # Neonate mass scales roughly in proportion to adult mass.
     assert 0.8 < f.loc[(s.NEONATE_MASS, 'combined'), 'exponent'] < 1.1
     assert 0.5 < f.loc[(s.YOUNG_MASS_RATE, 'combined'), 'exponent'] < 1.0
+
+
+def test_bootstrap_intervals_bracket_estimates(fits):
+    assert (fits.exponent_lo <= fits.exponent).all() and (fits.exponent <= fits.exponent_hi).all()
+    assert (fits.prefactor_lo <= fits.prefactor).all() and (fits.prefactor <= fits.prefactor_hi).all()
+    assert (fits.exponent_se > 0).all()
