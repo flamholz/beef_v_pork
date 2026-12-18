@@ -20,6 +20,7 @@ rule all:
         expand("figures/fecundity_{fig}.png", fig=FIGURES),
         "tables/power_law_fits.md",
         "tables/phylo_fits.md",
+        "tables/all_fits.csv",
         "results/checks.ok",
 
 
@@ -138,11 +139,24 @@ rule phylo_table:
         "{PY} scripts/phylo.py table --fits {input.fits} --out {output}"
 
 
+rule all_fits:
+    # Every fit (ODR + bootstrap; OLS, PGLS, RMA, phylo. RMA on both trees) in one CSV.
+    input:
+        odr="results/fits.csv",
+        phylo=["results/phylo/fits_taxonomy.csv", "results/phylo/fits_upham2019.csv"],
+        code=["scripts/summary.py", "src/lifehist/summary.py"],
+    output:
+        "tables/all_fits.csv",
+    shell:
+        "{PY} scripts/summary.py --odr {input.odr} --phylo {input.phylo} --out {output}"
+
+
 rule plot:
     input:
         mammals="results/derived/mammals.csv",
         livestock="results/derived/livestock.csv",
         fits="results/fits.csv",
+        all_fits="tables/all_fits.csv",
         config="config.yaml",
         code=["scripts/plot.py", "src/lifehist/plot.py"],
     output:
@@ -152,7 +166,7 @@ rule plot:
     shell:
         "{PY} scripts/plot.py {wildcards.fig} --config {input.config} "
         "--mammals {input.mammals} --livestock {input.livestock} "
-        "--fits {input.fits} --out {output}"
+        "--fits {input.fits} --all-fits {input.all_fits} --out {output}"
 
 
 rule check_outputs:
@@ -161,6 +175,7 @@ rule check_outputs:
         "results/derived/livestock.csv",
         "results/fits.csv",
         expand("results/filter_log/{db}.csv", db=["anage", "pantheria", "fao", "merged_mammals"]),
+        "tables/all_fits.csv",
         tests="tests/test_outputs.py",
     output:
         touch("results/checks.ok"),

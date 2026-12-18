@@ -98,13 +98,20 @@ fit_one <- function(d) {
       if (grepl("hypothesis test invalid", conditionMessage(w))) invokeRestart("muffleWarning")
     })
 
+  # Intercepts are log(prefactor) at adult mass 1 g. RMA lines pass through
+  # the means; phyl.RMA reports its own intercept.
   data.frame(
     n = nrow(d), r = r,
     ols_slope = ols["lx", "Estimate"], ols_se = ols["lx", "Std. Error"],
+    ols_intercept = ols["(Intercept)", "Estimate"],
+    ols_intercept_se = ols["(Intercept)", "Std. Error"],
     pgls_slope = pgls_coef["lx", "Estimate"], pgls_se = pgls_coef["lx", "StdErr"],
+    pgls_intercept = pgls_coef["(Intercept)", "Estimate"],
+    pgls_intercept_se = pgls_coef["(Intercept)", "StdErr"],
     pgls_lambda = pgls$optpar,
-    rma_slope = rma,
-    prma_slope = unname(prma$RMA.beta[2]), prma_lambda = unname(prma$lambda),
+    rma_slope = rma, rma_intercept = mean(d$ly) - rma * mean(d$lx),
+    prma_slope = unname(prma$RMA.beta[2]), prma_intercept = unname(prma$RMA.beta[1]),
+    prma_lambda = unname(prma$lambda),
     # correlation of the traits' evolutionary changes, i.e. after accounting
     # for relatedness; the RMA slope is the OLS-type slope divided by this
     prma_r = prma$V[1, 2] / sqrt(prma$V[1, 1] * prma$V[2, 2])

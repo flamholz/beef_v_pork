@@ -65,11 +65,37 @@ def trait_panel(ax, mammals, livestock, trait, fits, pal, label=None,
         ax.legend(fontsize=7, loc='lower right', framealpha=0.8, markerscale=1.5)
 
 
-def calculation_figure(mammals, livestock, fits, livestock_species):
+# Phylogenetic fits drawn in panel E of the calculation figure: (method, style).
+PHYLO_LINES = [('PGLS', dict(color='tab:orange', ls='-', lw=1.4)),
+               ('phylo. RMA', dict(color='tab:green', ls='-.', lw=1.4))]
+PHYLO_TREE = 'upham2019'
+
+
+def add_phylo_fits(ax, all_fits, trait, xs, odr_exponent):
+    """Draw the phylogenetic fits (wild + livestock species, Upham tree) on ax."""
+    handles = [plt.Line2D([], [], color='k', ls='--', lw=1,
+                          label=f'ODR, no phylogeny: b = {odr_exponent:.2f}')]
+    for method, style in PHYLO_LINES:
+        row = all_fits[(all_fits.trait == trait) & (all_fits.tree == PHYLO_TREE)
+                       & (all_fits.subset == 'wild + livestock') & (all_fits.method == method)]
+        if len(row) != 1:
+            raise KeyError(f'expected one {method} fit for {trait}, found {len(row)}')
+        f = row.iloc[0]
+        (line,) = ax.plot(xs, f.prefactor * xs ** f.exponent, zorder=3, **style,
+                          label=f'{method}, Upham tree: b = {f.exponent:.2f}')
+        handles.append(line)
+    ax.legend(handles=handles, fontsize=7, loc='lower right', framealpha=0.85,
+              title='fits', title_fontsize=7)
+
+
+def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=None):
     """The calculation as two equations, one per row:
 
         A litter size  x  B litters/yr  =  C young/yr
         D neonate mass x  C young/yr    =  E young mass rate
+
+    With all_fits (tables/all_fits.csv), panel E also shows the phylogenetic
+    fits (PGLS and phylogenetic RMA on the Upham et al. 2019 tree).
     """
     pal = palette(livestock_species)
     fig = plt.figure(figsize=(12, 8.6))
@@ -90,6 +116,16 @@ def calculation_figure(mammals, livestock, fits, livestock_species):
     trait_panel(ax_neo, mammals, livestock, s.NEONATE_MASS, fits, pal, 'D', legend=True)
     trait_panel(ax_out, mammals, livestock, s.YOUNG_MASS_RATE, fits, pal, 'E')
     ax_out.set_xlabel(ADULT_MASS_LABEL, fontsize=9)
+    if all_fits is not None:
+        # Same x range as the ODR line: the data with a young mass rate.
+        x = pd.concat([d.loc[d[s.YOUNG_MASS_RATE] > 0, s.ADULT_MASS]
+                       for d in (mammals, livestock)]).dropna()
+        xs = np.logspace(np.log10(x.min()), np.log10(x.max()), 50)
+        lims = ax_out.get_xlim(), ax_out.get_ylim()
+        add_phylo_fits(ax_out, all_fits, s.YOUNG_MASS_RATE, xs,
+                       _fit_row(fits, s.YOUNG_MASS_RATE).exponent)
+        ax_out.set_xlim(lims[0])
+        ax_out.set_ylim(lims[1])
 
     ax_lpy.text(0.97, 0.03,
                 'mammals: reported litters/yr,\nelse 365 / interbirth interval (d)\n'

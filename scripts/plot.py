@@ -21,12 +21,17 @@ def main():
     ap.add_argument('--mammals', required=True)
     ap.add_argument('--livestock', required=True)
     ap.add_argument('--fits', required=True)
+    ap.add_argument('--all-fits', help='tables/all_fits.csv: adds phylogenetic fits '
+                                       '(calculation figure only)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
     cfg = load_config(args.config)
+    kwargs = {}
+    if args.figure == 'calculation' and args.all_fits:
+        kwargs['all_fits'] = pd.read_csv(args.all_fits)
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
-                               pd.read_csv(args.fits), cfg['fao']['species'])
+                               pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)
     ensure_dir(args.out)
     fig.savefig(args.out, dpi=300, facecolor='w')
 

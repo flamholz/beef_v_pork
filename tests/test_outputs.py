@@ -158,3 +158,19 @@ def test_no_species_counted_under_two_names(mammals, cfg):
     for pair in [('Sapajus apella', 'Cebus apella'),
                  ('Callospermophilus lateralis', 'Spermophilus lateralis')]:
         assert pair[0] in mammals[s.ID].values and pair[1] not in mammals[s.ID].values
+
+
+def test_all_fits_table_complete(cfg):
+    path = os.path.join(REPO_DIR, 'tables', 'all_fits.csv')
+    if not os.path.exists(path):
+        pytest.skip('tables/all_fits.csv not built')
+    t = pd.read_csv(path)
+    from lifehist.fit import FIT_TRAITS
+    for trait in FIT_TRAITS:
+        d = t[t.trait == trait]
+        assert len(d[d.method == 'ODR']) == 3
+        for tree in ['taxonomy', 'upham2019']:
+            assert len(d[d.tree == tree]) == 2 * 4   # 2 subsets x 4 methods
+    assert t.prefactor.gt(0).all() and t.exponent.notna().all()
+    ci = t.exponent_lo.notna()
+    assert (t.exponent_lo[ci] <= t.exponent[ci]).all() and (t.exponent[ci] <= t.exponent_hi[ci]).all()
