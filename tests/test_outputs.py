@@ -1,0 +1,139 @@
+"""Checks on the pipeline outputs in results/. Run by snakemake's check_outputs rule.
+
+Skipped when results/ hasn't been built (e.g. a plain `pytest` on a fresh clone).
+"""
+import os
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from lifehist import schema as s
+
+from conftest import REPO_DIR
+
+pytestmark = pytest.mark.outputs
+RESULTS = os.path.join(REPO_DIR, 'results')
+
+
+def load(rel):
+    path = os.path.join(RESULTS, rel)
+    if not os.path.exists(path):
+        pytest.skip(f'{rel} not built; run snakemake')
+    return pd.read_csv(path)
+
+
+@pytest.fixture(scope='module')
+def mammals():
+    return load('derived/mammals.csv')
+
+
+@pytest.fixture(scope='module')
+def livestock():
+    return load('derived/livestock.csv')
+
+
+@pytest.fixture(scope='module')
+def fits():
+    return load('fits.csv')
+
+
+@pytest.fixture(params=['mammals', 'livestock'])
+def table(request, mammals, livestock):
+    return {'mammals': mammals, 'livestock': livestock}[request.param]
+
+
+def test_record_ids_unique(table):
+    assert table[s.ID].is_unique
+
+
+def test_all_values_positive(table):
+    for col in s.MEASURED + s.DERIVED:
+        vals = table[col].dropna()
+        assert (vals > 0).all(), col
+        assert np.isfinite(vals).all(), col
+
+
+def test_neonate_lighter_than_adult(table, cfg):
+    ratio = (table[s.NEONATE_MASS] / table[s.ADULT_MASS]).dropna()
+    assert (ratio < cfg['filters']['max_neonate_to_adult_ratio']).all()
+
+
+def test_livestock_neonate_at_most_a_third(livestock, cfg):
+    ratio = (livestock[s.NEONATE_MASS] / livestock[s.ADULT_MASS]).dropna()
+    assert (ratio < cfg['filters']['max_neonate_to_adult_ratio_livestock']).all()
+
+
+def test_litter_sizes_plausible(table, cfg):
+    assert (table[s.LITTER_SIZE].dropna() <= cfg['filters']['max_litter_size']).all()
+
+
+def test_derived_consistent(table):
+    np.testing.assert_allclose(table[s.YOUNG_PER_YEAR],
+                               table[s.LITTER_SIZE] * table[s.LITTERS_PER_YEAR])
+    np.testing.assert_allclose(table[s.YOUNG_MASS_RATE],
+                               table[s.NEONATE_MASS] * table[s.YOUNG_PER_YEAR])
+
+
+def test_livestock_species_and_limits(livestock, cfg):
+    assert set(livestock[s.GROUP]) == set(cfg['fao']['species'])
+    for sp, max_ls in cfg['filters']['max_litter_size_by_species'].items():
+        ls = livestock.loc[livestock[s.GROUP] == sp, s.LITTER_SIZE].dropna()
+        assert (ls <= max_ls).all(), sp
+    margin = cfg['filters']['interval_margin_d']
+    for sp, gestation in cfg['fao_gestation_d'].items():
+        iv = livestock.loc[livestock[s.GROUP] == sp, s.INTERBIRTH_INTERVAL].dropna()
+        assert (iv > gestation + margin).all(), sp
+
+
+def test_livestock_adult_mass_is_female_where_reported(livestock):
+    has_mass = livestock[s.ADULT_MASS].notna()
+    assert set(livestock.loc[has_mass, 'adult_mass_source']) <= {'female', 'male'}
+    assert (livestock.loc[has_mass, 'adult_mass_source'] == 'female').mean() > 0.9
+
+
+def test_mammals_placental_only(mammals):
+    from lifehist.merge import METATHERIAN_ORDERS
+    assert not mammals['order'].isin(METATHERIAN_ORDERS).any()
+
+
+def test_merge_keeps_values_present_in_either_database(mammals):
+    """Regression test for the old merge, which dropped PanTHERIA values for
+    species also in AnAge: a merged value is missing only if both are."""
+    a = load('clean/anage.csv').set_index(s.ID)
+    p = load('clean/pantheria.csv').set_index(s.ID)
+    m = mammals.set_index(s.ID)
+    both = m.index[m.source == 'both']
+    for col in s.MEASURED:
+        either = a.loc[both, col].notna() | p.loc[both, col].notna()
+        assert (m.loc[both, col].notna() == either).all(), col
+
+
+@pytest.mark.parametrize('species, lo, hi', [
+    ('Mus musculus', 20, 80),       # house mouse: ~6 pups x ~5-10 litters/yr
+    ('Rattus norvegicus', 15, 60),
+    ('Sus scrofa', 5, 15),          # wild boar: ~5-7 piglets x ~1.5 litters/yr
+    ('Homo sapiens', 0.2, 0.6),
+])
+def test_known_young_per_year(mammals, species, lo, hi):
+    v = mammals.set_index(s.ID).loc[species, s.YOUNG_PER_YEAR]
+    assert lo < v < hi
+
+
+def test_livestock_young_per_year_medians(livestock):
+    med = livestock.groupby(s.GROUP)[s.YOUNG_PER_YEAR].median()
+    assert 0.7 < med['Cattle'] < 1.2
+    assert 1.0 < med['Sheep'] < 3.0
+    assert 1.0 < med['Goat'] < 3.0
+    assert 10 < med['Pig'] < 30
+
+
+def test_fits_scaling_signs(fits):
+    f = fits.set_index(['trait', 'subset'])
+    # Big wild mammals produce fewer young per year; a non-negative exponent
+    # here is the signature of the old divide-instead-of-multiply bug.
+    assert f.loc[(s.YOUNG_PER_YEAR, 'wild'), 'exponent'] < 0
+    assert f.loc[(s.LITTERS_PER_YEAR, 'wild'), 'exponent'] < 0
+    # Neonate mass scales roughly in proportion to adult mass.
+    assert 0.8 < f.loc[(s.NEONATE_MASS, 'combined'), 'exponent'] < 1.1
+    assert 0.5 < f.loc[(s.YOUNG_MASS_RATE, 'combined'), 'exponent'] < 1.0

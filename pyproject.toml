@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["outputs: checks on pipeline outputs in results/ (run by snakemake's check_outputs rule)"]

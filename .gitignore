@@ -130,3 +130,9 @@ dmypy.json
 
 # Mac stuff
 .DS_Store
+
+# Snakemake working directory
+.snakemake/
+
+# Pipeline outputs (regenerate with snakemake)
+results/

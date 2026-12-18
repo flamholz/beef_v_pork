@@ -1,0 +1,34 @@
+#!/usr/bin/env python
+"""Draw the fecundity figures."""
+import argparse
+
+import matplotlib
+matplotlib.use('Agg')
+import pandas as pd  # noqa: E402
+
+from _common import ensure_dir, load_config  # noqa: E402
+from lifehist import plot  # noqa: E402
+
+FIGURES = {'calculation': plot.calculation_figure,
+           'young_mass_rate': plot.young_mass_rate_figure}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('figure', choices=sorted(FIGURES))
+    ap.add_argument('--config', default='config.yaml')
+    ap.add_argument('--mammals', required=True)
+    ap.add_argument('--livestock', required=True)
+    ap.add_argument('--fits', required=True)
+    ap.add_argument('--out', required=True)
+    args = ap.parse_args()
+
+    cfg = load_config(args.config)
+    fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
+                               pd.read_csv(args.fits), cfg['fao']['species'])
+    ensure_dir(args.out)
+    fig.savefig(args.out, dpi=300, facecolor='w')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,65 @@
+# Configuration for the fecundity (young mass rate) pipeline. See Snakefile.
+
+raw:
+  anage: data/112321_anage_data.txt
+  pantheria: data/PanTHERIA_1-0_WR05_Aug2008.txt
+  fao: data/030125_FAO_DAD-IS_export.csv
+
+days_per_year: 365.0
+
+anage:
+  # AnAge "Data quality" values to keep; "low" and "questionable" are dropped.
+  keep_data_quality: [acceptable, high]
+
+fao:
+  species: [Cattle, Pig, Goat, Sheep]
+
+# Plausibility filters. Values that fail are set to NaN and logged in
+# results/filter_log/<dataset>.csv with the rule name used below.
+filters:
+  # Neonates should not weigh close to an adult. Applied per sex in FAO
+  # (birth weight vs. adult weight of the same sex) and to the
+  # species-level values in AnAge and PanTHERIA. Both values are removed,
+  # since we can't tell which one is wrong.
+  max_neonate_to_adult_ratio: 0.9
+  # Livestock only (FAO), a much tighter bound: the 99th percentile of
+  # neonate/adult mass is ~0.11-0.13 in cattle, sheep and goats and ~0.03 in
+  # pigs. Not applied to wild mammals: some bat pups weigh 40-60% of the mother.
+  max_neonate_to_adult_ratio_livestock: 0.3333
+
+  # No species here has an average litter size > 30 (very conservative).
+  max_litter_size: 30
+
+  # Species whose average litter is surely <= 10. Several goat breeds list
+  # litters > 10, even > 100. Quadruplets are < 2% of goat pregnancies:
+  #   M. Peaker, Br. Vet. J. 134, 379-383 (1978).
+  #   M. Mellado et al., Anim. Prod. Sci. 51, 490 (2011).
+  max_litter_size_by_species:
+    Cattle: 3   # twinning is ~1-5%, exceptionally ~10%; drops two Iraqi
+                # breeds listed at 3.6 young/litter.
+                #   J. J. Rutledge, J. Anim. Sci. 40, 803-815 (1975).
+                #   P. M. Fricke, Prof. Anim. Sci. 17, 61-67 (2001).
+    Goat: 10
+    Sheep: 10
+
+  # FAO only: a parturition interval (birth to next birth) can't be shorter
+  # than one pregnancy plus some time to conceive again. Intervals <=
+  # gestation_d + interval_margin_d are removed. This catches:
+  #   - intervals entered in months (e.g. cattle "12"-"20")
+  #   - impossible values (e.g. cattle 45-268 d)
+  #   - pregnancy length entered as the interval (e.g. 28 sheep breeds at
+  #     exactly 150 d, mostly Mongolian; DAD-IS has no gestation field).
+  # Not applied to wild mammals, whose intervals come from the literature
+  # (some voles really do give birth every ~17-20 d).
+  # The 15-d margin is a judgment call: in sheep and goats it falls in a clear
+  # gap above the cluster of pregnancy-length values.
+  interval_margin_d: 15
+
+fao_gestation_d:
+  # Pregnancy length per livestock species: geometric mean of AnAge and
+  # PanTHERIA (Bos taurus 277/280.5, Ovis aries 146/152.5,
+  # Capra hircus 155/156, Sus scrofa 115/115.2). Checked in tests/test_config.py.
+  Cattle: 278.7
+  Sheep: 149.2
+  Goat: 155.5
+  Pig: 115.1

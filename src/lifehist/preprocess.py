@@ -1,0 +1,155 @@
+"""Read each raw database, rename to the shared columns (schema.py), and filter.
+
+Each preprocess_* function takes a raw DataFrame as read from disk and the
+config dict, and returns (clean DataFrame, FilterLog). Units are converted to
+g and days here so everything downstream is in the same units.
+"""
+
+import numpy as np
+import pandas as pd
+
+from . import filters as f
+from . import schema as s
+
+
+def _taxonomy_and_traits(df, id_col, taxonomy_cols, trait_cols):
+    out = pd.DataFrame({s.ID: df[id_col].str.strip()})
+    for new, old in zip(s.TAXONOMY, taxonomy_cols):
+        out[new] = df[old].str.strip()
+    for new, old in trait_cols.items():
+        out[new] = pd.to_numeric(df[old], errors='coerce')
+    out[s.GROUP] = s.WILD
+    return out.reset_index(drop=True)
+
+
+def _common_wild_filters(df, cfg, log):
+    df = f.nonpositive_to_nan(df, s.MEASURED, log)
+    df = f.neonate_vs_adult(df, s.NEONATE_MASS, s.ADULT_MASS,
+                            cfg['filters']['max_neonate_to_adult_ratio'], log)
+    df = f.max_value(df, s.LITTER_SIZE, cfg['filters']['max_litter_size'], log)
+    # No minimum interbirth interval for wild mammals: voles and some mice
+    # really do give birth every ~17-20 days (postpartum estrus).
+    return df
+
+
+# AnAge column -> shared column. All AnAge masses are in g and intervals in days.
+# "Adult weight (g)" is the typical adult mass. AnAge's "Body mass (g)" is the
+# mass of the animals in which metabolic rate was measured, which is why it is
+# only present for species with a metabolic rate; it is not used here.
+# Neither is sex-specific.
+ANAGE_TRAITS = {
+    s.ADULT_MASS: 'Adult weight (g)',
+    s.NEONATE_MASS: 'Birth weight (g)',
+    s.LITTER_SIZE: 'Litter/Clutch size',
+    s.LITTERS_PER_YEAR_REPORTED: 'Litters/Clutches per year',
+    s.INTERBIRTH_INTERVAL: 'Inter-litter/Interbirth interval',
+}
+
+
+def read_anage(path):
+    return pd.read_csv(path, sep='\t')
+
+
+def preprocess_anage(raw, cfg):
+    log = f.FilterLog('anage')
+    df = raw.copy()
+    df['_binomial'] = df.Genus.str.strip() + ' ' + df.Species.str.strip()
+    df = df.rename(columns={'_binomial': s.ID})
+
+    # Row filters: mammals only, adequate data quality.
+    df = f.drop_rows(df, df.Class != 'Mammalia', 'not a mammal', log)
+    keep = cfg['anage']['keep_data_quality']
+    df = f.drop_rows(df, ~df['Data quality'].isin(keep),
+                     f'data quality not in {keep}', log)
+
+    out = _taxonomy_and_traits(df, s.ID, ['Order', 'Family', 'Genus', 'Species'],
+                               ANAGE_TRAITS)
+    return _common_wild_filters(out, cfg, log), log
+
+
+# PanTHERIA column -> shared column. Masses in g, intervals in days. Missing = -999.
+PANTHERIA_TRAITS = {
+    s.ADULT_MASS: '5-1_AdultBodyMass_g',
+    s.NEONATE_MASS: '5-3_NeonateBodyMass_g',
+    s.LITTER_SIZE: '15-1_LitterSize',
+    s.LITTERS_PER_YEAR_REPORTED: '16-1_LittersPerYear',
+    s.INTERBIRTH_INTERVAL: '14-1_InterbirthInterval_d',
+}
+
+
+def read_pantheria(path):
+    return pd.read_csv(path, sep='\t', na_values=[-999, '-999'])
+
+
+def preprocess_pantheria(raw, cfg):
+    log = f.FilterLog('pantheria')
+    out = _taxonomy_and_traits(
+        raw, 'MSW05_Binomial',
+        ['MSW05_Order', 'MSW05_Family', 'MSW05_Genus', 'MSW05_Species'],
+        PANTHERIA_TRAITS)
+    return _common_wild_filters(out, cfg, log), log
+
+
+def read_fao(path):
+    return pd.read_csv(path)
+
+
+def preprocess_fao(raw, cfg):
+    """FAO DAD-IS breeds. Weights are in kg; parturition interval in days.
+
+    adult_mass_g is the female adult weight where reported, otherwise the mean
+    of the male and female weights (i.e. the male weight if only that exists);
+    adult_mass_source records which. neonate_mass_g is the mean of the male
+    and female birth weights, since young of both sexes are born.
+    """
+    log = f.FilterLog('fao')
+    fcfg = cfg['filters']
+    df = raw[raw.Specie.isin(cfg['fao']['species'])].copy()
+    df[s.ID] = (df.Specie.str.strip() + '|' + df.Country.str.strip() + '|'
+                + df['Breed/Most common name'].str.strip())
+
+    weight_cols = ['Weight males', 'Weight females',
+                   'Birth weight males', 'Birth weight females']
+    other_cols = ['Litter size AVG', 'Parturition interval (day) AVG']
+    for c in weight_cols + other_cols:
+        df[c] = pd.to_numeric(df[c], errors='coerce')
+    df = f.nonpositive_to_nan(df, weight_cols + other_cols, log)
+
+    # Birth weight vs. adult weight, per sex.
+    max_ratio = fcfg['max_neonate_to_adult_ratio_livestock']
+    for sex in ['males', 'females']:
+        df = f.neonate_vs_adult(df, f'Birth weight {sex}', f'Weight {sex}', max_ratio, log,
+                                rule=f'neonate >= {max_ratio:.3g} x adult (same sex)')
+
+    df = f.max_value(df, 'Litter size AVG', fcfg['max_litter_size'], log)
+    for species, max_ls in fcfg['max_litter_size_by_species'].items():
+        df = f.max_value(df, 'Litter size AVG', max_ls, log,
+                         where=df.Specie == species,
+                         rule=f'{species} litter size > {max_ls}')
+    margin = fcfg['interval_margin_d']
+    for species, gestation in cfg['fao_gestation_d'].items():
+        df = f.at_or_below(df, 'Parturition interval (day) AVG', gestation + margin, log,
+                           where=df.Specie == species,
+                           rule=f'{species} interval <= gestation {gestation} + {margin} d')
+
+    female = df['Weight females']
+    sex_mean = df[['Weight males', 'Weight females']].mean(axis=1)
+    out = pd.DataFrame({
+        s.ID: df[s.ID],
+        s.GROUP: df.Specie.str.strip(),
+        'country': df.Country.str.strip(),
+        'breed': df['Breed/Most common name'].str.strip(),
+        s.ADULT_MASS: female.fillna(sex_mean) * 1000,
+        'adult_mass_source': np.where(female.notna(), 'female',
+                                      np.where(sex_mean.notna(), 'male', None)),
+        s.NEONATE_MASS: df[['Birth weight males', 'Birth weight females']].mean(axis=1) * 1000,
+        s.LITTER_SIZE: df['Litter size AVG'],
+        s.LITTERS_PER_YEAR_REPORTED: np.nan,  # FAO reports only the interval
+        s.INTERBIRTH_INTERVAL: df['Parturition interval (day) AVG'],
+    })
+    # Again on the final values (female adult vs. mean neonate), which can
+    # combine values that passed the per-sex check.
+    out = f.neonate_vs_adult(out, s.NEONATE_MASS, s.ADULT_MASS, max_ratio, log,
+                             rule=f'neonate >= {max_ratio:.3g} x adult')
+    out.loc[out[s.ADULT_MASS].isna(), 'adult_mass_source'] = None
+    return out.reset_index(drop=True), log
