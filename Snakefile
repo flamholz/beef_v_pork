@@ -12,7 +12,7 @@
 configfile: "config.yaml"
 
 PY = "python"
-FIGURES = ["calculation", "young_mass_rate"]
+FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff"]
 
 
 rule all:

@@ -10,7 +10,8 @@ from _common import ensure_dir, load_config  # noqa: E402
 from lifehist import plot  # noqa: E402
 
 FIGURES = {'calculation': plot.calculation_figure,
-           'young_mass_rate': plot.young_mass_rate_figure}
+           'young_mass_rate': plot.young_mass_rate_figure,
+           'litter_tradeoff': plot.litter_tradeoff_figure}
 
 
 def main():
