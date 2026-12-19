@@ -202,6 +202,20 @@ rule gleam:
         "{PY} scripts/gleam.py --config {input.config} --out {output}"
 
 
+rule vetted:
+    # Vetted commercial beef cattle and pig records (USDA MARC; Danish and
+    # Irish recorded herds), drawn on the calculation figure (not fitted).
+    input:
+        records=config["raw"]["vetted"],
+        sources=config["raw"]["vetted_sources"],
+        config="config.yaml",
+        code=["scripts/vetted.py", "src/lifehist/vetted.py"],
+    output:
+        "results/vetted_livestock.csv",
+    shell:
+        "{PY} scripts/vetted.py --config {input.config} --out {output}"
+
+
 rule plot:
     input:
         mammals="results/derived/mammals.csv",
@@ -209,6 +223,7 @@ rule plot:
         fits="results/fits.csv",
         all_fits="tables/all_fits.csv",
         gleam="results/gleam.csv",
+        vetted="results/vetted_livestock.csv",
         config="config.yaml",
         code=["scripts/plot.py", "src/lifehist/plot.py"],
     output:
@@ -219,7 +234,8 @@ rule plot:
     shell:
         "{PY} scripts/plot.py {wildcards.fig} --config {input.config} "
         "--mammals {input.mammals} --livestock {input.livestock} "
-        "--fits {input.fits} --all-fits {input.all_fits} --gleam {input.gleam} --out {output}"
+        "--fits {input.fits} --all-fits {input.all_fits} --gleam {input.gleam} "
+        "--vetted {input.vetted} --out {output}"
 
 
 rule check_outputs:
@@ -231,6 +247,7 @@ rule check_outputs:
         "tables/all_fits.csv",
         "tables/livestock_breeds_vs_wild_trend.csv",
         "results/gleam.csv",
+        "results/vetted_livestock.csv",
         tests="tests/test_outputs.py",
     output:
         touch("results/checks.ok"),

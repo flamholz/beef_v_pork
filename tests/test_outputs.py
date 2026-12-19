@@ -213,3 +213,17 @@ def test_gleam_reference(cfg):
     assert (lo[cattle.index] == hi[cattle.index]).all()
     assert cattle.parturitions_per_yr.between(0.5, 1).all()
     assert g.loc[g.species == 'Pig', 'litter_size_lo'].eq(cfg['gleam']['pig_litter_size'][0]).all()
+
+
+def test_vetted_reference():
+    v = load('vetted_livestock.csv').set_index('record_id')
+    assert v.species.value_counts().to_dict() == {'Cattle': 12, 'Pig': 2}
+    assert (v[s.YOUNG_MASS_RATE] > 0).all()
+    # Ratios to the wild phylogenetic RMA trend, as computed by hand from the
+    # sources: USDA MARC cows ~1.1-1.3, Danish and Irish sows ~3.3-3.6.
+    a, b = 0.410423, 0.846143
+    ratio = v[s.YOUNG_MASS_RATE] / (a * v[s.ADULT_MASS] ** b)
+    assert ratio['marc5_hereford'] == pytest.approx(1.25, abs=0.01)
+    assert ratio['marc1_jersey'] == pytest.approx(1.26, abs=0.01)
+    assert ratio['dk_danbred'] == pytest.approx(3.61, abs=0.01)
+    assert ratio['ie_lw_lr'] == pytest.approx(3.31, abs=0.01)

@@ -26,6 +26,8 @@ def main():
                                        'and talk figures)')
     ap.add_argument('--gleam', help='results/gleam.csv: GLEAM regional defaults '
                                     '(calculation figure)')
+    ap.add_argument('--vetted', help='results/vetted_livestock.csv: vetted commercial '
+                                     'records (calculation figure)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
@@ -35,6 +37,8 @@ def main():
         kwargs['all_fits'] = pd.read_csv(args.all_fits)
     if args.figure == 'calculation' and args.gleam:
         kwargs['gleam'] = pd.read_csv(args.gleam)
+    if args.figure == 'calculation' and args.vetted:
+        kwargs['vetted'] = pd.read_csv(args.vetted)
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
                                pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)
     ensure_dir(args.out)

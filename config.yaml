@@ -9,6 +9,11 @@ raw:
   fao: data/121926_FAO_DAD-IS_export.csv
   # GLEAM 2.0 Supplement S1 (FAO): herd parameters by region and system.
   gleam: data/downloads/GLEAM_2.0_Supplement_S1.xlsx
+  # Vetted commercial beef cattle and pig records from developed-country
+  # recorded data, one source value per row, with citations; hand-assembled
+  # from the sources in vetted_sources (see src/lifehist/vetted.py).
+  vetted: data/vetted_livestock.csv
+  vetted_sources: data/vetted_livestock_sources.csv
 
 # Datasets the pipeline downloads (rule download) into the raw paths above.
 # sha256 is of the file written (for a zip, the extracted member): if the

@@ -9,6 +9,7 @@ How much offspring mass does a mammal produce per year, and how does that scale 
 - **The scaling comes almost entirely from neonate mass (∝ M^0.91–0.94),** reduced slightly because larger mammals produce fewer young per year (∝ M^−0.19 in wild mammals).
 - **Of the livestock, only pigs clearly out-produce wild mammals of the same size.** Against the ordinary fit, cattle, sheep and goats are 1.5–1.6× above the wild trend and pigs 4×. Against the steeper phylogenetic fit, cattle fall slightly below the wild trend (0.8×), sheep and goats sit on it (1.0–1.1×), and pigs remain well above it (2.6×).
 - **FAO GLEAM regional defaults give the same picture independently of the breed data.** GLEAM cattle sit at 0.7–1.0× the phylogenetic trend, and pigs above it (about 1.5–2.5× for 10–12 piglets per litter).
+- **A small vetted set of commercial beef cattle and pigs points the same way.** Cows from USDA breed evaluations sit at 1.1–1.3× the phylogenetic trend, and Danish and Irish sows at 3.3–3.6×. These figures use female weight only.
 - **Accounting for relatedness widens the plausible range of the exponent to about 0.62–0.85,** depending on the fitting method. The species are not independent data points (Pagel's λ ≈ 0.86–0.96).
 
 ## Data and calculation
@@ -20,6 +21,7 @@ Young mass rate (g/yr) = neonate mass × litter size × litters per year.
 | AnAge + PanTHERIA, merged | wild placental species | 841 (20 orders) | 2 g – 145 t |
 | FAO DAD-IS | livestock breeds | 364 (108 cattle, 64 goat, 51 pig, 141 sheep); 348 also have adult mass | 15 kg – 1,170 kg |
 | FAO GLEAM 2.0 (reference only, not fitted) | region × production system | 47 (19 cattle, 28 pig) | 68 kg – 822 kg |
+| Vetted commercial records (reference only, not fitted) | breed group or national herd | 14 (12 beef cattle, 2 pig) | 238 kg – 616 kg (female) |
 
 - **Litters per year.** For wild mammals, the reported value is used when available (751 species). Otherwise it is 365 / interbirth interval (90 species). These are marked in the figures: open circles, or triangles in the presentation figure. The interval-based value overestimates for seasonal breeders. For livestock it is always 365 / parturition interval.
 - **Adult mass.** Wild-mammal masses are one value per species that doesn't distinguish the sexes. PanTHERIA standardizes its values to both sexes; AnAge doesn't say. Livestock adult mass is therefore the mean of the male and female weights where both are reported (`fao.adult_mass: sex_mean`), so both groups are on the same basis.
@@ -94,6 +96,37 @@ The pig ranges are the medians over regions at 6 and 14 piglets per litter.
 - **Cattle:** GLEAM agrees with the DAD-IS breeds. Cattle sit on or slightly below the phylogenetic trend (DAD-IS median 0.78).
 - **Pigs:** with 10–12 piglets per litter, GLEAM pigs come out at 1.5–2.5× the phylogenetic trend. That is lower than the DAD-IS median (2.56) but still clearly above the wild-mammal expectation, and even at only 6 piglets per litter they are near or above it (medians 0.9–1.2).
 
+### Independent check: vetted commercial beef cattle and pigs
+
+To test the livestock result on measured data, `data/vetted_livestock.csv` holds a small hand-assembled set of commercial records from developed countries. It favours beef cattle, since the question is meat production. Each source value is one row, in the units the source reports, with its table or section; citations are in `data/vetted_livestock_sources.csv`. The `vetted` rule converts the values to the pipeline's units (`results/vetted_livestock.csv`). The records are drawn as stars on panel E of `figures/fecundity_calculation.png` and are not used in any fit.
+
+- **Beef cattle, USDA Meat Animal Research Center breed evaluations.** Each row is one group of first-cross cows (sire breed × Hereford, Angus or composite dams), with cow weight, calving rate and calf birth weight measured on the same cows.
+  - 1990s cows (Cycle V): mature weight from the fitted growth curve (Freetly, Kuehn & Cundiff 2011, *J. Anim. Sci.* 89:2373). Calf crop born and birth weight at ages 3–7, 1995–99 (Germplasm Evaluation Progress Report No. 19, Table 9). Hereford, Angus, Brahman, Boran, Tuli and Belgian Blue sires.
+  - 1970s cows (Cycle I): weight at 7.5 years, and calf crop born and birth weight at ages 4–8 (Progress Report No. 9, Tables 5 and 6). Hereford × Angus, Jersey, South Devon, Limousin, Simmental and Charolais sires.
+- **Pigs: national herd reproduction combined with sow and piglet weights from studies in the same country.** Litters per sow per year and piglets born alive per litter are 2025 national figures presented at InterPIG (reported by Teagasc).
+  - Denmark: sow weight 2 days after farrowing (multiparous DanBred sows, Pedersen et al. 2019); piglet birth weight from 12 commercial herds (Riddersholm et al. 2021).
+  - Ireland: sow weight at weaning and piglet birth weight from the untreated control group of a Teagasc Moorepark trial (Arnaud et al. 2023).
+
+| Vetted records | N | Female mass | Ratio, phylogenetic RMA (median) | Ratio, ODR (median) |
+|---|---|---|---|---|
+| Beef cows, 1990s (USDA MARC Cycle V) | 6 | 515–598 kg | 1.13–1.28 (1.24) | 2.11–2.38 (2.31) |
+| Beef cows, 1970s (USDA MARC Cycle I) | 6 | 485–616 kg | 1.22–1.28 (1.26) | 2.29–2.39 (2.36) |
+| Danish sows (DanBred) | 1 | 238 kg | 3.61 | 6.10 |
+| Irish sows (Large White × Landrace) | 1 | 242 kg | 3.31 | 5.60 |
+
+What the vetted set shows:
+
+- **Beef cattle:** the cows sit slightly above the phylogenetic trend, the same at 1970s and 1990s genetics. That is a little higher than GLEAM beef cattle (median 0.90) and the DAD-IS cattle (0.78), partly because adult mass here is the cow's weight rather than the mean of the sexes.
+- **Pigs:** these modern hyper-prolific herds are further above the trend than GLEAM or the DAD-IS median (2.56). Each sow produces about 9–10% of her own weight per litter, at more than two litters a year.
+
+Caveats specific to this set:
+
+- **Female mass only.** None of the sources reports male weights, so these points are not on the same mass basis as the DAD-IS breeds. Using the mean of the sexes would lower every ratio. As a rough guess (not from the sources), males weighing 1.3–1.7× the females would lower the ratios by about 10–20%.
+- **Heavy terminal sires.** The calves were sired by Charolais and crossbred Belgian Blue bulls (1990s) or Brown Swiss bulls (1970s), which raises their birth weights.
+- **Young sows.** The sows average 2–3 parities and are lighter than fully grown sows, which raises their ratios.
+- **Mixed years for pigs.** Reproduction is from 2025 and weights from 2016–2023. Only piglets born alive are counted.
+- **Gaps.** Spain and the Netherlands have national reproduction figures but no sow weight we could verify, so they are not included.
+
 ## Accounting for relatedness
 
 Closely related species share traits, so treating 841 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped, and livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species (N = 810):
@@ -111,7 +144,7 @@ Closely related species share traits, so treating 841 species as independent dat
 
 1. **Seasonal breeders.** 365 / interbirth interval assumes breeding all year. Among species that report both values, it overestimates litters per year by a median of about 3× for fast breeders. It is used for 90 wild species (mainly rodents, carnivores and primates), which biases their young mass rate upward.
 2. **Averages, not individuals.** All traits are species or breed averages, and litters per year applies to a female while she is breeding. Young mass rate is therefore a per-breeding-female rate, not a lifetime or population average.
-3. **Remaining data errors.** Some livestock records are still implausible. For example, one cattle breed lists a female weight of 2,085 kg (male 255 kg), probably 208.5 kg; its mean-of-sexes mass is 1,170 kg. Many of the breeds furthest above the trend rest on impossible parturition intervals, sows listed at market weight, or values copied across a country's breeds. See `docs/livestock_top_breeds_verification.md`. Species medians barely change when these are removed, and GLEAM gives similar species-level results.
+3. **Remaining data errors.** Some livestock records are still implausible. For example, one cattle breed lists a female weight of 2,085 kg (male 255 kg), probably 208.5 kg; its mean-of-sexes mass is 1,170 kg. Many of the breeds furthest above the trend rest on impossible parturition intervals, sows listed at market weight, or values copied across a country's breeds. See `docs/livestock_top_breeds_verification.md`. Species medians barely change when these are removed, and GLEAM and the vetted commercial records give similar species-level results.
 4. **Name matching.** AnAge and PanTHERIA are merged by species name, after converting names to the Upham et al. (2019) taxonomy. Synonyms that taxonomy does not cover remain separate records.
 5. **Livestock mass basis.** Using the female's weight for livestock instead (`fao.adult_mass: female`; `tables/livestock_mass_sensitivity.md`) would put livestock on a lighter basis than the wild species, and raises each ratio to the wild trend by 5–30%. Against the phylogenetic trend: cattle 0.78 → 1.00, sheep 1.09 → 1.29, goats 1.01 → 1.14, pigs 2.56 → 2.73. The livestock-only exponent would rise from 0.765 to 0.787. Pigs are the clear outlier either way.
 6. **Uncertainty from averaging** — for example, disagreement between AnAge and PanTHERIA, or between male and female birth weights — is not yet carried into the fits.
@@ -123,4 +156,4 @@ snakemake -c1                   # everything, including downloading AnAge, PanTH
 pytest tests -m "not outputs"   # unit tests
 ```
 
-The phylogenetic fits need R with ape, phylolm and phytools. Data sources: AnAge Build 15 (July 2023), PanTHERIA 1.0 and FAO GLEAM 2.0 Supplement S1 (data reference year 2010), all downloaded by the pipeline and checked against pinned checksums (`config.yaml`); FAO DAD-IS export (downloaded 19 December 2026, `data/121926_FAO_DAD-IS_export.csv`), and Upham, Esselstyn & Jetz 2019, *PLoS Biol* 17:e3000494 (tree and taxonomy in `data/upham2019/`).
+The phylogenetic fits need R with ape, phylolm and phytools. Data sources: AnAge Build 15 (July 2023), PanTHERIA 1.0 and FAO GLEAM 2.0 Supplement S1 (data reference year 2010), all downloaded by the pipeline and checked against pinned checksums (`config.yaml`); FAO DAD-IS export (downloaded 19 December 2026, `data/121926_FAO_DAD-IS_export.csv`), the vetted commercial records (`data/vetted_livestock.csv`, sources in `data/vetted_livestock_sources.csv`), and Upham, Esselstyn & Jetz 2019, *PLoS Biol* 17:e3000494 (tree and taxonomy in `data/upham2019/`).

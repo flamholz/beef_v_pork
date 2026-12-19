@@ -142,7 +142,7 @@ def add_gleam(ax, gleam, pal):
                    linewidth=0.7, zorder=5, **style)
         handles.append(plt.Line2D([], [], ls='', marker=style['marker'], markersize=4.5,
                                   color=pal['Cattle'], markeredgecolor=GLEAM_EDGE,
-                                  label=f'{system} cattle ({len(d)} regions)'))
+                                  label=f'GLEAM {system} cattle ({len(d)})'))
     pigs = gleam[gleam.species == 'Pig'].drop_duplicates(['system', s.ADULT_MASS, lo, hi])
     for _, r in pigs.iterrows():
         x = r[s.ADULT_MASS] * GLEAM_PIG_NUDGE[r.system]
@@ -152,7 +152,27 @@ def add_gleam(ax, gleam, pal):
     if len(pigs):
         ls = gleam.loc[gleam.species == 'Pig', ['litter_size_lo', 'litter_size_hi']].iloc[0]
         handles.append(plt.Line2D([], [], color=pal['Pig'], lw=2,
-                                  label=f'pigs, 3 systems\n({ls.iloc[0]:g}–{ls.iloc[1]:g} piglets/litter)'))
+                                  label=f'GLEAM pigs, 3 systems\n({ls.iloc[0]:g}–{ls.iloc[1]:g} piglets/litter)'))
+    return handles
+
+
+# Vetted commercial records (results/vetted_livestock.csv) on panel E: a star
+# per record, coloured by species. Adult mass is the female weight only.
+VETTED_STYLE = dict(marker='*', s=70, edgecolor=GLEAM_EDGE, linewidth=0.6, zorder=6)
+VETTED_LABELS = {'Cattle': 'vetted beef cows, USDA\nMARC ({n}; female mass)',
+                 'Pig': 'vetted sows, DK & IE\n({n}; female mass)'}
+
+
+def add_vetted(ax, vetted, pal):
+    """Draw vetted records on ax; returns legend handles."""
+    handles = []
+    for species, d in vetted.groupby('species', sort=False):
+        ax.scatter(d[s.ADULT_MASS], d[s.YOUNG_MASS_RATE], facecolor=pal[species],
+                   **VETTED_STYLE)
+        label = VETTED_LABELS.get(species, f'{species} ({{n}})').format(n=len(d))
+        handles.append(plt.Line2D([], [], ls='', marker='*', markersize=8.5,
+                                  color=pal[species], markeredgecolor=GLEAM_EDGE,
+                                  markeredgewidth=0.6, label=label))
     return handles
 
 
@@ -166,7 +186,7 @@ def _source_key(color, reported='litters/yr reported',
 
 
 def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=None,
-                       gleam=None):
+                       gleam=None, vetted=None):
     """The calculation as two equations, one per row:
 
         A litter size  x  B litters/yr  =  C young/yr
@@ -175,7 +195,9 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
     With all_fits (tables/all_fits.csv), panel E also shows the phylogenetic
     fits (PGLS and phylogenetic RMA on the Upham et al. 2019 tree). With gleam
     (results/gleam.csv), panel E also shows FAO GLEAM regional cattle and pig
-    defaults for comparison.
+    defaults for comparison. With vetted (results/vetted_livestock.csv),
+    panel E also shows the vetted commercial beef cattle and pig records
+    (female adult mass).
     """
     pal = palette(livestock_species)
     fig = plt.figure(figsize=(12, 8.6))
@@ -206,14 +228,21 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
                        _fit_row(fits, s.YOUNG_MASS_RATE).exponent)
         ax_out.set_xlim(lims[0])
         ax_out.set_ylim(lims[1])
-    if gleam is not None and len(gleam):
+    have_gleam = gleam is not None and len(gleam)
+    have_vetted = vetted is not None and len(vetted)
+    if have_gleam or have_vetted:
         lims = ax_out.get_xlim(), ax_out.get_ylim()
         fits_legend = ax_out.get_legend()
-        handles = add_gleam(ax_out, gleam, pal)
+        handles = []
+        if have_gleam:
+            handles += add_gleam(ax_out, gleam, pal)
+        if have_vetted:
+            handles += add_vetted(ax_out, vetted, pal)
+        title = 'FAO GLEAM defaults' if not have_vetted else 'reference data'
         # Below the N / R box in the top-left corner.
         ax_out.legend(handles=handles, fontsize=6, loc='upper left',
                       bbox_to_anchor=(0.0, 0.87), framealpha=0.85,
-                      title='FAO GLEAM defaults', title_fontsize=6.5)
+                      title=title, title_fontsize=6.5)
         if fits_legend is not None:
             ax_out.add_artist(fits_legend)
         ax_out.set_xlim(lims[0])
