@@ -456,10 +456,12 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
         ax.plot(xs, trend.prefactor * xs ** trend.exponent, color=TALK_TEXT,
                 lw=1, ls='--', zorder=2)
 
+        # Livestock litters/yr are all estimated (365 / parturition interval),
+        # so triangles, scaled up like TALK_ESTIMATED.
         dom = ok(livestock)
         for name, groups, color in TALK_GROUPS:
             d = dom[dom[s.GROUP].isin(groups)]
-            ax.scatter(d[s.ADULT_MASS], d[s.YOUNG_MASS_RATE], s=9, color=color,
+            ax.scatter(d[s.ADULT_MASS], d[s.YOUNG_MASS_RATE], marker='^', s=15, color=color,
                        edgecolor='w', linewidth=0.3, rasterized=True, zorder=3)
 
         # Direct labels, placed by hand around each cluster (data coordinates).
