@@ -24,6 +24,8 @@ def main():
     ap.add_argument('--fits', required=True)
     ap.add_argument('--all-fits', help='tables/all_fits.csv: phylogenetic fits (calculation '
                                        'and talk figures)')
+    ap.add_argument('--gleam', help='results/gleam.csv: GLEAM regional defaults '
+                                    '(calculation figure)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
@@ -31,6 +33,8 @@ def main():
     kwargs = {}
     if args.figure in ('calculation', 'young_mass_rate_talk') and args.all_fits:
         kwargs['all_fits'] = pd.read_csv(args.all_fits)
+    if args.figure == 'calculation' and args.gleam:
+        kwargs['gleam'] = pd.read_csv(args.gleam)
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
                                pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)
     ensure_dir(args.out)

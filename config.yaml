@@ -7,6 +7,8 @@ raw:
   # from https://www.fao.org/dad-is/data/data-export/en on 2026-12-19. DAD-IS
   # is unversioned, so the pipeline reads this dated snapshot.
   fao: data/121926_FAO_DAD-IS_export.csv
+  # GLEAM 2.0 Supplement S1 (FAO): herd parameters by region and system.
+  gleam: data/downloads/GLEAM_2.0_Supplement_S1.xlsx
 
 # Datasets the pipeline downloads (rule download) into the raw paths above.
 # sha256 is of the file written (for a zip, the extracted member): if the
@@ -25,8 +27,22 @@ downloads:
     # Jones et al. 2009, Ecology 90:2648. Identical to the copy in data/.
     url: https://esapubs.org/archive/ecol/E090/184/PanTHERIA_1-0_WR05_Aug2008.txt
     sha256: 36e64314cae0394a966a63b949504d1975ac5c5629e05e36c1b139b3348f044a
+  gleam:
+    # FAO Global Livestock Environmental Assessment Model 2.0 (data reference
+    # year 2010), Supplement S1: regional default herd parameters. Downloaded
+    # 2026-12-19. Model description: GLEAM 2.0, revision 5, July 2018.
+    url: https://www.fao.org/fileadmin/user_upload/gleam/docs/GLEAM_2.0_Supplement_S1.xlsx
+    sha256: 6dc18e15b65a55c8792aaae63f4d39ab2b10c63f422246eb9c92b4df391186cc
 
 days_per_year: 365.0
+
+# GLEAM regional defaults, drawn for comparison on the calculation figure
+# (panel E); they are not fitted. Cattle: dairy and beef herds; pigs:
+# backyard, intermediate and industrial systems. Adult mass follows
+# fao.adult_mass. GLEAM's published tables give no pig litter size, so pigs
+# are drawn as a range over pig_litter_size (piglets per litter).
+gleam:
+  pig_litter_size: [6, 14]
 
 fao:
   species: [Cattle, Pig, Goat, Sheep]

@@ -194,3 +194,22 @@ def test_livestock_export_ranked(livestock, cfg):
     assert blocks.nunique() == out[s.GROUP].nunique()
     for _, g in out.groupby(s.GROUP):
         assert g[key].is_monotonic_decreasing
+
+
+def test_gleam_reference(cfg):
+    path = os.path.join(RESULTS, 'gleam.csv')
+    if not os.path.exists(path):
+        pytest.skip('results/gleam.csv not built; run snakemake')
+    g = pd.read_csv(path, keep_default_na=False, na_values=[''])
+    counts = g.groupby(['species', 'system']).size().to_dict()
+    # GLEAM 2.0 S1: 10 dairy regions, 9 beef (no Russian beef herd), 9 backyard
+    # and 9 intermediate pig regions (none for North America), 10 industrial.
+    assert counts == {('Cattle', 'beef'): 9, ('Cattle', 'dairy'): 10, ('Pig', 'backyard'): 9,
+                      ('Pig', 'industrial'): 10, ('Pig', 'intermediate'): 9}
+    assert 'North America' in set(g.region)
+    lo, hi = g.young_mass_rate_lo_g_per_yr, g.young_mass_rate_hi_g_per_yr
+    assert (lo > 0).all() and (lo <= hi).all()
+    cattle = g[g.species == 'Cattle']
+    assert (lo[cattle.index] == hi[cattle.index]).all()
+    assert cattle.parturitions_per_yr.between(0.5, 1).all()
+    assert g.loc[g.species == 'Pig', 'litter_size_lo'].eq(cfg['gleam']['pig_litter_size'][0]).all()

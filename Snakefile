@@ -28,7 +28,7 @@ rule all:
 
 
 rule download:
-    # Fetch AnAge / PanTHERIA and verify the pinned checksum (config: downloads).
+    # Fetch AnAge / PanTHERIA / GLEAM and verify the pinned checksum (config: downloads).
     output:
         "data/downloads/{path}",
     params:
@@ -189,12 +189,26 @@ rule livestock_export:
         "--all-fits {input.all_fits} --out {output}"
 
 
+rule gleam:
+    # FAO GLEAM 2.0 regional cattle and pig defaults, drawn on the calculation
+    # figure as an independent reference for the DAD-IS breeds (not fitted).
+    input:
+        raw=config["raw"]["gleam"],
+        config="config.yaml",
+        code=["scripts/gleam.py", "src/lifehist/gleam.py"],
+    output:
+        "results/gleam.csv",
+    shell:
+        "{PY} scripts/gleam.py --config {input.config} --out {output}"
+
+
 rule plot:
     input:
         mammals="results/derived/mammals.csv",
         livestock="results/derived/livestock.csv",
         fits="results/fits.csv",
         all_fits="tables/all_fits.csv",
+        gleam="results/gleam.csv",
         config="config.yaml",
         code=["scripts/plot.py", "src/lifehist/plot.py"],
     output:
@@ -205,7 +219,7 @@ rule plot:
     shell:
         "{PY} scripts/plot.py {wildcards.fig} --config {input.config} "
         "--mammals {input.mammals} --livestock {input.livestock} "
-        "--fits {input.fits} --all-fits {input.all_fits} --out {output}"
+        "--fits {input.fits} --all-fits {input.all_fits} --gleam {input.gleam} --out {output}"
 
 
 rule check_outputs:
@@ -216,6 +230,7 @@ rule check_outputs:
         expand("results/filter_log/{db}.csv", db=["anage", "pantheria", "fao", "merged_mammals"]),
         "tables/all_fits.csv",
         "tables/livestock_breeds_vs_wild_trend.csv",
+        "results/gleam.csv",
         tests="tests/test_outputs.py",
     output:
         touch("results/checks.ok"),
