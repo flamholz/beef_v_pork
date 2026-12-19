@@ -1,15 +1,14 @@
 #!/usr/bin/env Rscript
-# Power-law fits of each trait vs. adult mass, with and without a
-# taxonomy-based phylogeny.
+# Power-law fits of each trait vs. adult mass, with and without accounting for
+# relatedness on a published phylogeny (the Upham et al. 2019 tree).
 #
 # Usage: Rscript scripts/phylo_fit.R tips.csv traits(comma-separated) out.csv \
-#            [tree.tre domestication_myr]
+#            tree.tre domestication_myr
 #
-# tips.csv: one row per tip with columns tip, order, family, genus, source
-# ("wild" or "livestock"), adult_mass_g and the traits. With a tree file, also
-# tree_tip (the tree's tip label) and domestic (TRUE for livestock); domestic
-# tips are attached as sister to their wild form's tip, domestication_myr ago.
-# Without a tree file, a tree is built from the taxonomy (see below).
+# tips.csv: one row per tip with columns tip, source ("wild" or "livestock"),
+# tree_tip (the tree's tip label), domestic (TRUE for livestock), adult_mass_g
+# and the traits. Domestic tips are attached as sister to their wild form's
+# tip, domestication_myr ago.
 #
 # For each trait and data subset, fits log(trait) ~ log(adult mass) four ways
 # on the same tips:
@@ -17,8 +16,6 @@
 #   PGLS           phylogenetic least squares, Pagel's lambda estimated (phylolm)
 #   RMA            reduced major axis, ignoring relatedness
 #   phylo. RMA     phylogenetic RMA, lambda estimated (phytools::phyl.RMA)
-# The tree is built from order/family/genus/tip, with Grafen's branch lengths
-# (each node's height = number of tips below it - 1, scaled to total height 1).
 
 suppressMessages({
   library(ape)
@@ -27,33 +24,14 @@ suppressMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) %in% c(3, 5))
+stopifnot(length(args) == 5)
 tips <- read.csv(args[1], stringsAsFactors = FALSE, check.names = FALSE)
 traits <- strsplit(args[2], ",")[[1]]
 out_path <- args[3]
-published_tree <- NULL
-if (length(args) == 5) {
-  published_tree <- read.nexus(args[4])
-  domestication_myr <- as.numeric(args[5])
-  stopifnot(is.ultrametric(published_tree, tol = 1e-6))
-}
-tree_name <- if (is.null(published_tree)) "taxonomy" else "upham2019"
-
-clean <- function(x) gsub("[^A-Za-z0-9]+", "_", x)
-
-taxonomy_tree <- function(d) {
-  # Prefix each level with its parent so names are unique across the tree
-  # (e.g. a genus name used in two families).
-  tax <- data.frame(
-    order = clean(d$order),
-    family = paste(clean(d$order), clean(d$family), sep = "."),
-    genus = paste(clean(d$family), clean(d$genus), sep = "."),
-    tip = d$label,
-    stringsAsFactors = TRUE
-  )
-  tree <- as.phylo(~ order / family / genus / tip, data = tax)
-  compute.brlen(tree, method = "Grafen")
-}
+published_tree <- read.nexus(args[4])
+domestication_myr <- as.numeric(args[5])
+stopifnot(is.ultrametric(published_tree, tol = 1e-6))
+tree_name <- "upham2019"
 
 published_subtree <- function(d) {
   # Attach each domestic tip next to its wild form, then keep only our tips.
@@ -69,17 +47,13 @@ published_subtree <- function(d) {
 }
 
 fit_one <- function(d) {
-  if (is.null(published_tree)) {
-    d$label <- clean(d$tip)
-  } else {
-    d$domestic <- as.logical(d$domestic)
-    d$label <- ifelse(d$domestic, paste0(d$tree_tip, "_domestic"), d$tree_tip)
-  }
+  d$domestic <- as.logical(d$domestic)
+  d$label <- ifelse(d$domestic, paste0(d$tree_tip, "_domestic"), d$tree_tip)
   stopifnot(!anyDuplicated(d$label))
   d$lx <- log(d$adult_mass_g)
   d$ly <- log(d$y)
   rownames(d) <- d$label
-  tree <- if (is.null(published_tree)) taxonomy_tree(d) else published_subtree(d)
+  tree <- published_subtree(d)
 
   ols <- summary(lm(ly ~ lx, data = d))$coefficients
   r <- cor(d$lx, d$ly)
@@ -126,8 +100,7 @@ subsets <- list(
 rows <- list()
 for (trait in traits) {
   for (subset in names(subsets)) {
-    cols <- c("tip", "order", "family", "genus", "adult_mass_g",
-              if (!is.null(published_tree)) c("tree_tip", "domestic"))
+    cols <- c("tip", "adult_mass_g", "tree_tip", "domestic")
     d <- tips[subsets[[subset]], c(cols, trait)]
     names(d)[ncol(d)] <- "y"
     d <- d[is.finite(d$adult_mass_g) & is.finite(d$y) & d$adult_mass_g > 0 & d$y > 0, ]

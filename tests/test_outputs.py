@@ -172,8 +172,8 @@ def test_all_fits_table_complete(cfg):
     for trait in FIT_TRAITS:
         d = t[t.trait == trait]
         assert len(d[d.method == 'ODR']) == 3
-        for tree in ['taxonomy', 'upham2019']:
-            assert len(d[d.tree == tree]) == 2 * 4   # 2 subsets x 4 methods
+        assert set(d.tree) == {'none', 'upham2019'}
+        assert len(d[d.tree == 'upham2019']) == 2 * 4   # 2 subsets x 4 methods
     assert t.prefactor.gt(0).all() and t.exponent.notna().all()
     ci = t.exponent_lo.notna()
     assert (t.exponent_lo[ci] <= t.exponent[ci]).all() and (t.exponent[ci] <= t.exponent_hi[ci]).all()

@@ -1,8 +1,9 @@
-"""Inputs and reporting for the taxonomy-based phylogenetic fits (scripts/phylo_fit.R).
+"""Inputs and reporting for the phylogenetic fits (scripts/phylo_fit.R) on the
+Upham et al. 2019 tree.
 
-The tree itself is built in R from the order/family/genus/tip columns of the
-table made here. Livestock breeds have no phylogeny, so each livestock species
-is one tip: the geometric mean of each trait over its breeds.
+Wild species are matched to the tree's tips by name. Livestock breeds have no
+phylogeny, so each livestock species is one tip (the geometric mean of each
+trait over its breeds), attached in R as sister to its wild form.
 """
 
 import numpy as np
@@ -84,12 +85,10 @@ def match_upham(tips, upham_taxonomy):
 def phylo_markdown(fits):
     lines = [
         'Exponent b of Y = a · M^b vs. adult body mass M, with and without accounting '
-        'for relatedness, on two trees. "taxonomy": built from order/family/genus/species '
-        "with Grafen's branch lengths, a rough proxy for a phylogeny. \"upham2019\": the "
-        'Upham et al. 2019 maximum clade credibility tree (5,911 species, branch lengths '
-        'in Myr); species not found in it are dropped, so N is a little smaller. '
-        'Livestock: one tip per species (geometric mean over breeds), on the Upham tree '
-        'attached as sister to its wild form. '
+        'for relatedness, on the Upham et al. 2019 maximum clade credibility tree '
+        '(5,911 species, branch lengths in Myr); species not found in it are dropped. '
+        'Livestock: one tip per species (geometric mean over breeds), attached as '
+        'sister to its wild form. '
         'OLS/PGLS regress log Y on log M; RMA and phylogenetic RMA are symmetric, like '
         "the ODR fits in power_law_fits.md. λ: Pagel's lambda (0 = no phylogenetic "
         'signal in the residuals, 1 = Brownian motion on the tree). ± is 1.96 SE. '

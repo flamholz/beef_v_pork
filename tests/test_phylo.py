@@ -53,33 +53,6 @@ def test_tip_table_rejects_missing_taxonomy():
         phylo.tip_table(w, pigs(), TAXONOMY)
 
 
-@pytest.mark.skipif(shutil.which('Rscript') is None, reason='R not installed')
-def test_r_script_recovers_known_slope(tmp_path):
-    rng = np.random.default_rng(3)
-    rows = []
-    for o in range(4):                     # 4 orders x 3 families x 3 genera x 3 species
-        for f in range(3):
-            for g in range(3):
-                for sp in range(3):
-                    lm = rng.uniform(0, 14)
-                    rows.append(dict(tip=f'G{o}{f}{g} s{sp}', order=f'O{o}', family=f'F{o}{f}',
-                                     genus=f'G{o}{f}{g}', source='wild', adult_mass_g=np.exp(lm),
-                                     trait=np.exp(-2 + 0.75 * lm + rng.normal(0, 0.2))))
-    tips = pd.DataFrame(rows)
-    tips.loc[0, 'source'] = 'livestock'
-    tips_path, out = tmp_path / 'tips.csv', tmp_path / 'fits.csv'
-    tips.to_csv(tips_path, index=False)
-    subprocess.run(['Rscript', os.path.join(REPO_DIR, 'scripts', 'phylo_fit.R'),
-                    str(tips_path), 'trait', str(out)], check=True, capture_output=True)
-    fits = pd.read_csv(out).set_index('subset')
-    assert list(fits.index) == ['wild', 'wild + livestock']
-    f = fits.loc['wild + livestock']
-    assert f.n == len(tips)
-    for col in ['ols_slope', 'pgls_slope', 'rma_slope', 'prma_slope']:
-        assert f[col] == pytest.approx(0.75, abs=0.03), col
-    assert 0 <= f.pgls_lambda <= 1
-
-
 UPHAM = pd.DataFrame({
     'Species_Name': ['Sapajus_apella', 'Sus_scrofa', 'Mus_musculus'],
     'tiplabel': ['Sapajus_apella_CEBIDAE_PRIMATES', 'Sus_scrofa_SUIDAE_CETARTIODACTYLA',
@@ -148,3 +121,7 @@ def test_r_script_with_published_tree_and_domestic_tip(tmp_path):
     assert fits.loc['wild', 'n'] == 64 and fits.loc['wild + livestock', 'n'] == 65
     for col in ['ols_slope', 'pgls_slope', 'rma_slope', 'prma_slope']:
         assert fits.loc['wild + livestock', col] == pytest.approx(0.75, abs=0.05), col
+    # A tree file is required (there is no taxonomy-built fallback any more).
+    no_tree = subprocess.run(['Rscript', os.path.join(REPO_DIR, 'scripts', 'phylo_fit.R'),
+                              str(tips_path), 'trait', str(out)], capture_output=True)
+    assert no_tree.returncode != 0

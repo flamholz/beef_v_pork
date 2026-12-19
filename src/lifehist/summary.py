@@ -5,13 +5,13 @@ method; values a method doesn't produce are left empty.
 
   method     tree        subsets                       livestock as   interval
   ODR        none        wild, livestock, combined     breeds         bootstrap percentile
-  OLS        taxonomy,   wild, wild + livestock        species means  +/- 1.96 SE
-  PGLS       upham2019   (one tip per livestock                       +/- 1.96 SE
+  OLS        upham2019   wild, wild + livestock        species means  +/- 1.96 SE
+  PGLS                   (one tip per livestock                       +/- 1.96 SE
   RMA                     species)                                    none
   phylo. RMA                                                          none
 
 OLS and RMA ignore relatedness but are run on the same tips as PGLS and
-phylo. RMA (for upham2019, species not in the tree are dropped), so each pair
+phylo. RMA (species not in the tree are dropped), so each pair
 is directly comparable. The prefactor is the fitted value at adult mass 1 g.
 """
 
@@ -63,7 +63,7 @@ def phylo_rows(fits):
 
 
 METHOD_ORDER = ['ODR', 'OLS', 'PGLS', 'RMA', 'phylo. RMA']
-TREE_ORDER = ['none', 'taxonomy', 'upham2019']
+TREE_ORDER = ['none', 'upham2019']
 SUBSET_ORDER = ['wild', 'livestock', 'combined', 'wild + livestock']
 
 

@@ -8,7 +8,7 @@ How much offspring mass does a mammal produce per year, and how does that scale 
 - **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.8×), and a 500 kg mammal about 3%.
 - **The scaling comes almost entirely from neonate mass (∝ M^0.91–0.94),** reduced slightly because larger mammals produce fewer young per year (∝ M^−0.19 in wild mammals).
 - **Of the livestock, only pigs clearly out-produce wild mammals of the same size.** Against the ordinary fit, cattle, sheep and goats are 1.5–1.6× above the wild trend and pigs 4×. Against the steeper phylogenetic fit, cattle fall slightly below the wild trend (0.8×), sheep and goats sit on it (1.0–1.1×), and pigs remain well above it (2.6×).
-- **Accounting for relatedness widens the plausible range of the exponent to about 0.62–0.85,** depending on the fitting method. The species are not independent data points (Pagel's λ ≈ 0.86–0.97).
+- **Accounting for relatedness widens the plausible range of the exponent to about 0.62–0.85,** depending on the fitting method. The species are not independent data points (Pagel's λ ≈ 0.86–0.96).
 
 ## Data and calculation
 
@@ -67,21 +67,15 @@ Against the ODR fit, the ruminants sit within the typical 2.5-fold scatter of wi
 
 ## Accounting for relatedness
 
-Closely related species share traits, so treating 841 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on two trees:
+Closely related species share traits, so treating 841 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped, and livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species (N = 810):
 
-- a tree built from the taxonomy;
-- the Upham et al. (2019) mammal tree, a maximum clade credibility tree.
+| OLS | PGLS (λ) | RMA | Phylogenetic RMA |
+|---|---|---:|---:|
+| 0.700 ± 0.018 | 0.625 ± 0.036 (0.86) | 0.745 | 0.849 |
 
-Livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species:
-
-| Tree | N | OLS | PGLS (λ) | RMA | Phylogenetic RMA |
-|---|---:|---|---|---:|---:|
-| Taxonomy | 845 | 0.700 ± 0.017 | 0.646 ± 0.034 (0.89) | 0.745 | 0.849 |
-| Upham 2019 | 810 | 0.700 ± 0.018 | 0.625 ± 0.036 (0.86) | 0.745 | 0.849 |
-
-- **Phylogenetic signal is strong** (λ = 0.86–0.89), and the standard errors roughly double once relatedness is accounted for.
-- **The two trees give nearly identical results**, so the conclusion doesn't depend on the details of the tree.
-- **The two kinds of fit now diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.73. The regression-type fit (PGLS) then gives 0.62–0.65, and the symmetric fit (phylogenetic RMA) 0.85. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.85**.
+- **Phylogenetic signal is strong** (λ = 0.86), and the standard errors roughly double once relatedness is accounted for.
+- **The result doesn't depend on the details of the tree.** An earlier version also fitted on a rough tree built from the taxonomy (order, family, genus), and gave nearly the same young-mass-rate exponents (PGLS 0.65 vs 0.63; phylogenetic RMA 0.85 on both).
+- **The two kinds of fit now diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.73. The regression-type fit (PGLS) then gives 0.62–0.63, and the symmetric fit (phylogenetic RMA) 0.85. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.85**.
 - **The bootstrap intervals in the main fit are too narrow** for the same reason.
 
 ## Caveats

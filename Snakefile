@@ -105,30 +105,18 @@ rule phylo_tips:
         upham_taxonomy=config["upham2019"]["taxonomy"],
         code=["scripts/phylo.py", "src/lifehist/phylo.py"],
     output:
-        taxonomy="results/phylo/tips_taxonomy.csv",
-        upham="results/phylo/tips_upham2019.csv",
+        "results/phylo/tips_upham2019.csv",
     shell:
         "{PY} scripts/phylo.py tips --config {input.config} --mammals {input.mammals} "
-        "--livestock {input.livestock} --out {output.taxonomy} --upham-out {output.upham}"
+        "--livestock {input.livestock} --out {output}"
 
 
 PHYLO_TRAITS = "neonate_mass_g,litter_size,litters_per_year,young_per_year,young_mass_rate_g_per_yr"
 
 
-rule phylo_fit_taxonomy:
-    # OLS/PGLS and RMA/phylo. RMA on a tree built from taxonomy. Needs R with
-    # ape, phylolm and phytools.
-    input:
-        tips="results/phylo/tips_taxonomy.csv",
-        code="scripts/phylo_fit.R",
-    output:
-        "results/phylo/fits_taxonomy.csv",
-    shell:
-        "Rscript scripts/phylo_fit.R {input.tips} {PHYLO_TRAITS} {output}"
-
-
 rule phylo_fit_upham:
-    # Same fits on the Upham et al. 2019 tree.
+    # OLS/PGLS and RMA/phylo. RMA on the Upham et al. 2019 tree. Needs R with
+    # ape, phylolm and phytools.
     input:
         tips="results/phylo/tips_upham2019.csv",
         tree=config["upham2019"]["tree"],
@@ -143,7 +131,7 @@ rule phylo_fit_upham:
 
 rule phylo_table:
     input:
-        fits=["results/phylo/fits_taxonomy.csv", "results/phylo/fits_upham2019.csv"],
+        fits="results/phylo/fits_upham2019.csv",
         code=["scripts/phylo.py", "src/lifehist/phylo.py"],
     output:
         "tables/phylo_fits.md",
@@ -152,10 +140,10 @@ rule phylo_table:
 
 
 rule all_fits:
-    # Every fit (ODR + bootstrap; OLS, PGLS, RMA, phylo. RMA on both trees) in one CSV.
+    # Every fit (ODR + bootstrap; OLS, PGLS, RMA, phylo. RMA on the Upham tree) in one CSV.
     input:
         odr="results/fits.csv",
-        phylo=["results/phylo/fits_taxonomy.csv", "results/phylo/fits_upham2019.csv"],
+        phylo="results/phylo/fits_upham2019.csv",
         code=["scripts/summary.py", "src/lifehist/summary.py"],
     output:
         "tables/all_fits.csv",

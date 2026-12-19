@@ -92,9 +92,9 @@ bootstrap:
   ci: 95      # percent
   seed: 0
 
-# Taxonomy of the livestock species, for the taxonomy-based tree used in the
-# phylogenetic fits. Each becomes one tip ("<binomial> (domestic)"): the
-# geometric mean over its breeds, placed in the same genus as the wild form.
+# Taxonomy of the livestock species for the phylogenetic fits. Each becomes one
+# tip ("<binomial> (domestic)"): the geometric mean over its breeds, attached
+# to the Upham et al. 2019 tree as sister to the wild form (by binomial).
 fao_taxonomy:
   Cattle: {order: Artiodactyla, family: Bovidae, genus: Bos, binomial: Bos taurus}
   Sheep: {order: Artiodactyla, family: Bovidae, genus: Ovis, binomial: Ovis aries}
