@@ -177,3 +177,20 @@ def test_all_fits_table_complete(cfg):
     assert t.prefactor.gt(0).all() and t.exponent.notna().all()
     ci = t.exponent_lo.notna()
     assert (t.exponent_lo[ci] <= t.exponent[ci]).all() and (t.exponent[ci] <= t.exponent_hi[ci]).all()
+
+
+def test_livestock_export_ranked(livestock, cfg):
+    path = os.path.join(REPO_DIR, 'tables', 'livestock_breeds_vs_wild_trend.csv')
+    if not os.path.exists(path):
+        pytest.skip('livestock export not built; run snakemake')
+    out = pd.read_csv(path)
+    has_rate = (livestock[s.ADULT_MASS] > 0) & (livestock[s.YOUNG_MASS_RATE] > 0)
+    assert sorted(out[s.ID]) == sorted(livestock.loc[has_rate, s.ID])
+    assert set(out[s.GROUP]) == set(cfg['fao']['species'])
+    key = 'ratio_vs_phylo_RMA'
+    assert (out[key] > 0).all()
+    # Each species is one contiguous block, breeds sorted by ratio within it.
+    blocks = out[s.GROUP].ne(out[s.GROUP].shift()).cumsum()
+    assert blocks.nunique() == out[s.GROUP].nunique()
+    for _, g in out.groupby(s.GROUP):
+        assert g[key].is_monotonic_decreasing

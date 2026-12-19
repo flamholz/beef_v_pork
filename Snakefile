@@ -23,6 +23,7 @@ rule all:
         "tables/phylo_fits.md",
         "tables/all_fits.csv",
         "tables/livestock_mass_sensitivity.md",
+        "tables/livestock_breeds_vs_wild_trend.csv",
         "results/checks.ok",
 
 
@@ -170,6 +171,24 @@ rule livestock_mass_sensitivity:
         "--table {output.table}"
 
 
+rule livestock_export:
+    # Filtered livestock breeds, grouped by taxonomy, ranked by young mass rate
+    # relative to the wild-mammal trend (phylo. RMA; ODR ratio also given).
+    input:
+        livestock="results/derived/livestock.csv",
+        fits="results/fits.csv",
+        all_fits="tables/all_fits.csv",
+        config="config.yaml",
+        code=["scripts/livestock_export.py", "src/lifehist/livestock_export.py",
+              "src/lifehist/sensitivity.py"],
+    output:
+        "tables/livestock_breeds_vs_wild_trend.csv",
+    shell:
+        "{PY} scripts/livestock_export.py --config {input.config} "
+        "--livestock {input.livestock} --fits {input.fits} "
+        "--all-fits {input.all_fits} --out {output}"
+
+
 rule plot:
     input:
         mammals="results/derived/mammals.csv",
@@ -196,6 +215,7 @@ rule check_outputs:
         "results/fits.csv",
         expand("results/filter_log/{db}.csv", db=["anage", "pantheria", "fao", "merged_mammals"]),
         "tables/all_fits.csv",
+        "tables/livestock_breeds_vs_wild_trend.csv",
         tests="tests/test_outputs.py",
     output:
         touch("results/checks.ok"),
