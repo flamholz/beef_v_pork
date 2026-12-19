@@ -105,18 +105,84 @@ filters:
     Goat: 10
     Sheep: 10
 
-  # FAO only: a parturition interval (birth to next birth) can't be shorter
-  # than one pregnancy plus some time to conceive again. Intervals <=
-  # gestation_d + interval_margin_d are removed. This catches:
+  # FAO only: a breed's average parturition interval (birth to next birth)
+  # can't be at or below one pregnancy (fao_gestation_d) plus the shortest
+  # time from giving birth to the next conception (min_rebreed_d). That sum is
+  # the physiological minimum for an individual female; a breed average at or
+  # below it would need every female to conceive at the first opportunity.
+  # (E.g. sows could in theory farrow 2.6 times/yr; the North American average
+  # was 2.3: Kraeling & Webel 2015, below.) This catches:
   #   - intervals entered in months (e.g. cattle "12"-"20")
   #   - impossible values (e.g. cattle 45-268 d)
   #   - pregnancy length entered as the interval (e.g. 28 sheep breeds at
   #     exactly 150 d, mostly Mongolian; DAD-IS has no gestation field).
   # Not applied to wild mammals, whose intervals come from the literature
   # (some voles really do give birth every ~17-20 d).
-  # The 15-d margin is a judgment call: in sheep and goats it falls in a clear
-  # gap above the cluster of pregnancy-length values.
-  interval_margin_d: 15
+  min_rebreed_d:
+    # Uterine involution complete ~25 d postpartum in healthy dairy cows:
+    #   T. Dai et al., Animals 13, 3693 (2023), doi:10.3390/ani13233693.
+    Cattle: 25
+    # Shortest reported uterine involution in ewes, 21 d (Fernandes et al.
+    # 2013), as reviewed by M. S. Medan, T. EL-Daek, Open Vet. J. 5, 18-22
+    # (2015), who themselves found 28-35 d in Barbary ewes.
+    Sheep: 21
+    # Uterine involution macroscopically complete by ~28 d post-partum:
+    #   J. P. C. Greyling, C. H. van Niekerk, Small Rumin. Res. 4(3) (1991)
+    #   (Boer goats); A. H. Tielgy et al., Can. Vet. J. 23, 138-140 (1982).
+    Goat: 28
+    # ~21 d lactation (less than 3 weeks "leads to suboptimal reproductive
+    # performance") plus the minimum weaning-to-estrus interval of 4 d, which
+    # "is reached at approximately 3 weeks of lactation": R. R. Kraeling,
+    # S. K. Webel, J. Anim. Sci. Biotechnol. 6, 3 (2015),
+    # doi:10.1186/2049-1891-6-3.
+    Pig: 25
+
+  # FAO only: commercial pig lines listed at market weight. A sow of one of
+  # these lines (breed or transboundary name contains one of the names) listed
+  # under min_sow_kg is not a breeding sow: first-parity commercial sows weigh
+  # 190-240 kg in late gestation (585 gilts; J. S. Kim, X. Yang, S. K. Baidoo,
+  # Asian-Australas. J. Anim. Sci. 29, 768-774 (2016),
+  # doi:10.5713/ajas.15.0907). Both adult weights are removed. A plain mass
+  # cutoff would remove genuinely small native pigs.
+  commercial_pig_lines:
+    names: [Yorkshire, Large White, Landrace, Duroc, Pietrain, Piétrain, Hampshire]
+    min_sow_kg: 150
+
+  # FAO only: female weight more than this multiple of the male weight is a
+  # data-entry error (e.g. a cow at 2,085 kg vs. a bull at 255 kg). Both adult
+  # weights are removed. Judgment threshold: in the DAD-IS export the 99th
+  # percentile of female/male weight is 1.1-1.6 depending on species, and some
+  # native pig, goat and sheep breeds list females up to 1.7x the male.
+  max_female_to_male_mass: 2.0
+
+  # FAO only: female weight more than this multiple of the species' median
+  # female weight in DAD-IS is removed (a backstop for typos). Judgment
+  # threshold: in the 19 Dec 2026 export only one record exceeds 3x (the
+  # 2,085 kg cow above). Not applied on the low side: dwarf breeds are real
+  # (e.g. Malnad Gidda cows ~100 kg).
+  max_female_mass_to_species_median: 4.0
+
+  # FAO only: records with identical values for every input used (adult mass,
+  # neonate mass, litter size, parturition interval) within a species count
+  # once; later records are dropped and logged. In the 19 Dec 2026 export
+  # these include KAYA-Yorkshire / Kaya-Landrace and Jadoni / Jadoni White
+  # (Korea), Manchega / Manchega (variedad Negra) (Spain), Botswana Karakul /
+  # Namibia Swakara, and American Alpine / British Alpine and Boer / Kalahari
+  # (Brazil).
+  drop_duplicate_records: true
+
+# Quality flags in tables/livestock_breeds_vs_wild_trend.csv (qc_flags). These
+# do not remove anything.
+qc_flags:
+  # template_interval: the same parturition interval for at least this many
+  # breeds of one species in one country, which suggests a country-wide
+  # default rather than a breed measurement (but also catches honest round
+  # numbers, e.g. 28 Turkish sheep breeds at 365 d).
+  template_interval_min_breeds: 3
+  # heavy_litter: litter mass (neonate mass x litter size) above this fraction
+  # of adult (female) mass. 0.14 is about the 95th percentile (0.135) for
+  # Ernest 2003 species over 20 kg; some prolific breeds really exceed it.
+  max_litter_mass_fraction: 0.14
 
 fao_gestation_d:
   # Pregnancy length per livestock species: geometric mean of AnAge and

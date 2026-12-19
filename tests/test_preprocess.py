@@ -130,8 +130,8 @@ def test_fao_filters(cfg):
         ['Sheep', 'X', 'S', 60, 50, 4, 4, 12, 10],                    # litter > 10; interval in months?
         ['Sheep', 'X', 'P', 60, 50, 4, 4, 1.5, 150],                  # interval = pregnancy length
         ['Cattle', 'X', 'C', 500, 30, 30, 29, 1, 0],                  # female neonate >= 0.9 adult; interval 0
-        ['Cattle', 'X', 'OK', 500, 400, 30, 30, 3.0, 293.8],          # boundaries kept
-        ['Pig', 'X', 'Pg', 200, 150, 1.4, 1.2, 12, 130.0],            # pig: <= 115.1 + 15
+        ['Cattle', 'X', 'OK', 500, 400, 30, 30, 3.0, 303.8],          # boundaries kept
+        ['Pig', 'X', 'Pg', 200, 150, 1.4, 1.2, 12, 140.0],            # pig: <= 115.1 + 25
     ]), with_mass(cfg, 'female'))
     c = clean.set_index(s.ID)
     assert np.isnan(c.loc['Cattle|Iraq|Karradi', s.LITTER_SIZE])
@@ -147,13 +147,13 @@ def test_fao_filters(cfg):
     assert c.loc['Cattle|X|C', s.NEONATE_MASS] == 30_000
     assert np.isnan(c.loc['Cattle|X|C', s.INTERBIRTH_INTERVAL])
     ok = c.loc['Cattle|X|OK']
-    assert ok[s.LITTER_SIZE] == 3.0 and ok[s.INTERBIRTH_INTERVAL] == 293.8
+    assert ok[s.LITTER_SIZE] == 3.0 and ok[s.INTERBIRTH_INTERVAL] == 303.8
 
     rules = log.to_frame().groupby('rule').size().to_dict()
     assert rules == {'Cattle litter size > 3': 1, 'Litter size AVG > 30': 1,
                      'Sheep litter size > 10': 1,
-                     'Sheep interval <= gestation 149.2 + 15 d': 2,
-                     'Pig interval <= gestation 115.1 + 15 d': 1,
+                     'Sheep interval <= gestation 149.2 + 21 d': 2,
+                     'Pig interval <= gestation 115.1 + 25 d': 1,
                      'nonpositive': 1, 'neonate >= 0.333 x adult (same sex)': 2}
 
 
@@ -171,3 +171,48 @@ def test_fao_neonate_at_most_a_third_of_adult(cfg):
     assert c.loc['Cattle|X|Mixed', 'adult_mass_source'] is None
     rules = log.to_frame().groupby('rule').size().to_dict()
     assert rules == {'neonate >= 0.333 x adult (same sex)': 4, 'neonate >= 0.333 x adult': 2}
+
+
+def test_fao_adult_weight_filters(cfg):
+    raw = fao([
+        ['Pig', 'Korea', 'KAYA-Yorkshire', 115, 105, 1.3, 1.3, 12, 160],  # market weight
+        ['Pig', 'Korea', 'Jeju Black', 115, 105, 1.0, 1.0, 8, 160],       # native: kept
+        ['Pig', 'X', 'Big Landrace', 300, 240, 1.4, 1.4, 12, 160],         # real sow: kept
+        ['Cattle', 'India', 'Typo', 255, 2085, 20, 20, 1, 400],           # female > 2x male
+        ['Cattle', 'X', 'Ok', 600, 450, 35, 35, 1, 400],
+        ['Cattle', 'Y', 'Ok2', 700, 500, 35, 35, 1, 400],
+        ['Cattle', 'Z', 'Heavy', np.nan, 2100, 35, 35, 1, 400],           # > 4x median female
+    ])
+    raw['Transboundary name'] = ['', '', '', '', '', '', '']
+    clean, log = pp.preprocess_fao(raw, with_mass(cfg, 'female'))
+    c = clean.set_index(s.ID)
+    assert np.isnan(c.loc['Pig|Korea|KAYA-Yorkshire', s.ADULT_MASS])
+    assert c.loc['Pig|Korea|Jeju Black', s.ADULT_MASS] == 105_000
+    assert c.loc['Pig|X|Big Landrace', s.ADULT_MASS] == 240_000
+    assert np.isnan(c.loc['Cattle|India|Typo', s.ADULT_MASS])        # both weights removed
+    assert c.loc['Cattle|X|Ok', s.ADULT_MASS] == 450_000
+    assert np.isnan(c.loc['Cattle|Z|Heavy', s.ADULT_MASS])
+    rules = log.to_frame().groupby('rule').size().to_dict()
+    assert rules == {'commercial pig line, sow < 150 kg': 2, 'female > 2 x male weight': 2,
+                     'female > 4 x species median weight': 1}
+
+
+def test_fao_commercial_line_matched_by_transboundary_name(cfg):
+    raw = fao([['Pig', 'Korea', 'NHSO', 115, 105, 0.65, 0.65, 16, 160]])
+    raw['Transboundary name'] = ['Large White']
+    clean, _ = pp.preprocess_fao(raw, with_mass(cfg, 'female'))
+    assert np.isnan(clean[s.ADULT_MASS][0])
+
+
+def test_fao_drops_later_exact_duplicates(cfg):
+    clean, log = pp.preprocess_fao(fao([
+        ['Goat', 'Brazil', 'Boer', 90, 60, 3.5, 3.5, 1.8, 240],
+        ['Goat', 'Brazil', 'Kalahari', 90, 60, 3.5, 3.5, 1.8, 240],   # same values: dropped
+        ['Sheep', 'Brazil', 'Boerish', 90, 60, 3.5, 3.5, 1.8, 240],   # other species: kept
+        ['Goat', 'X', 'Sparse1', 90, 60, np.nan, np.nan, 1.8, 240],  # incomplete: kept
+        ['Goat', 'X', 'Sparse2', 90, 60, np.nan, np.nan, 1.8, 240],
+    ]), with_mass(cfg, 'female'))
+    assert clean[s.ID].tolist() == ['Goat|Brazil|Boer', 'Sheep|Brazil|Boerish',
+                                    'Goat|X|Sparse1', 'Goat|X|Sparse2']
+    assert log.to_frame().set_index('rule').loc[
+        'duplicate of an earlier record (same species, same values)', s.ID] == 'Goat|Brazil|Kalahari'

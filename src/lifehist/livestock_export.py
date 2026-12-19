@@ -6,6 +6,9 @@ own adult mass: ratio > 1 means more young mass per year than a wild mammal
 of that mass is expected to produce. Rows are grouped taxonomically (order,
 then family, then species); within each level, groups are ordered by their
 median ratio, and breeds by their own ratio, highest first.
+A qc_flags column (config qc_flags) marks suspect breeds without removing
+them: template_interval (an interval shared by many breeds of one species in
+one country) and heavy_litter (litter mass a large fraction of adult mass).
 Sorting uses full precision; for export, round_sig rounds only the derived
 columns (derived_cols), never the measured ones.
 """
@@ -26,11 +29,33 @@ def ratio_col(label):
     return 'ratio_vs_' + label.replace('. ', '_').replace(' ', '_')
 
 
-def rank_breeds(livestock, taxonomy, trends, rank_trend=RANK_TREND):
+def qc_flags(livestock, qcfg):
+    """';'-joined quality flags per breed ('' if none), from config qc_flags.
+
+    template_interval: the breed's parturition interval is shared by at least
+      template_interval_min_breeds breeds of its species in its country
+      (counted over all breeds with an interval, not only those plotted).
+    heavy_litter: neonate mass x litter size > max_litter_mass_fraction x adult mass.
+    """
+    iv = livestock[s.INTERBIRTH_INTERVAL]
+    shared = livestock.groupby([s.GROUP, 'country', s.INTERBIRTH_INTERVAL])[s.ID].transform('size')
+    template = iv.notna() & (shared.reindex(livestock.index)
+                             >= qcfg['template_interval_min_breeds'])
+    litter_mass = livestock[s.NEONATE_MASS] * livestock[s.LITTER_SIZE]
+    heavy = litter_mass > qcfg['max_litter_mass_fraction'] * livestock[s.ADULT_MASS]
+    flags = pd.DataFrame({'template_interval': template, 'heavy_litter': heavy})
+    return flags.apply(lambda r: ';'.join(c for c in flags if r[c]), axis=1)
+
+
+def rank_breeds(livestock, taxonomy, trends, rank_trend=RANK_TREND, qc=None):
     """livestock: derived livestock table; taxonomy: config fao_taxonomy;
-    trends: [(label, prefactor, exponent)] as from sensitivity.wild_trends."""
+    trends: [(label, prefactor, exponent)] as from sensitivity.wild_trends;
+    qc: config qc_flags, to add a qc_flags column (computed over all breeds)."""
     if rank_trend not in [t[0] for t in trends]:
         raise ValueError(f'no {rank_trend!r} trend to rank by')
+    livestock = livestock.copy()
+    if qc is not None:
+        livestock['qc_flags'] = qc_flags(livestock, qc)
     d = livestock[(livestock[s.ADULT_MASS] > 0) & (livestock[s.YOUNG_MASS_RATE] > 0)].copy()
     missing = set(d[s.GROUP]) - set(taxonomy)
     if missing:
@@ -54,7 +79,7 @@ def rank_breeds(livestock, taxonomy, trends, rank_trend=RANK_TREND):
 
     ratios = [ratio_col(t[0]) for t in trends]
     cols = (TAXON_COLS + [s.GROUP, 'country', 'breed', s.ID] + ratios
-            + ['log10_' + key] + TRAIT_COLS)
+            + ['log10_' + key, 'qc_flags'] + TRAIT_COLS)
     return d[[c for c in cols if c in d]].reset_index(drop=True)
 
 

@@ -160,19 +160,11 @@ def preprocess_fao(raw, cfg):
     neonate_mass_g is the mean of the male and female birth weights, since
     young of both sexes are born.
 
-    TODO (duplicate records, not yet handled): in the 19 Dec 2026 export, 6
-    pairs of breeds (12 of the 348 with a young mass rate) have identical
-    values for every input we use (adult mass, neonate mass, litter size,
-    litters/yr, parturition interval), so each pair counts twice in the fits:
-      Pig    Korea: KAYA-Yorkshire / Kaya-Landrace (top-ranked, 6.3x trend)
-      Pig    Korea: Jadoni / Jadoni White
-      Sheep  Spain: Manchega / Manchega (variedad Negra)
-      Sheep  Botswana Karakul / Namibia Swakara (Karakul)
-      Goat   Brazil: American Alpine / British Alpine
-      Goat   Brazil: Boer / Kalahari
-    Some are plausibly the same stock (Karakul/Swakara, Manchega varieties);
-    others look copied between distinct breeds. Options: drop exact
-    duplicates within a species, or flag them in the livestock export.
+    Filters (thresholds and sources in config.yaml filters): neonate vs.
+    adult mass per sex, litter size caps, minimum parturition interval
+    (gestation + min_rebreed_d), commercial pig lines at market weight,
+    female weight > max_female_to_male_mass x male, female weight far above
+    the species median, and exact duplicate records (later ones dropped).
     """
     log = f.FilterLog('fao')
     fcfg = cfg['filters']
@@ -198,11 +190,12 @@ def preprocess_fao(raw, cfg):
         df = f.max_value(df, 'Litter size AVG', max_ls, log,
                          where=df.Specie == species,
                          rule=f'{species} litter size > {max_ls}')
-    margin = fcfg['interval_margin_d']
     for species, gestation in cfg['fao_gestation_d'].items():
-        df = f.at_or_below(df, 'Parturition interval (day) AVG', gestation + margin, log,
+        rebreed = fcfg['min_rebreed_d'][species]
+        df = f.at_or_below(df, 'Parturition interval (day) AVG', gestation + rebreed, log,
                            where=df.Specie == species,
-                           rule=f'{species} interval <= gestation {gestation} + {margin} d')
+                           rule=f'{species} interval <= gestation {gestation} + {rebreed} d')
+    df = _fao_adult_weight_filters(df, fcfg, log)
 
     adult_mass, adult_source = livestock_adult_mass(
         df['Weight males'], df['Weight females'], cfg['fao'].get('adult_mass', 'female'))
@@ -223,4 +216,48 @@ def preprocess_fao(raw, cfg):
     out = f.neonate_vs_adult(out, s.NEONATE_MASS, s.ADULT_MASS, max_ratio, log,
                              rule=f'neonate >= {max_ratio:.3g} x adult')
     out.loc[out[s.ADULT_MASS].isna(), 'adult_mass_source'] = None
+    if fcfg.get('drop_duplicate_records', False):
+        out = drop_duplicate_records(out, log)
     return out.reset_index(drop=True), log
+
+
+ADULT_WEIGHTS = ['Weight males', 'Weight females']
+
+
+def _fao_adult_weight_filters(df, fcfg, log):
+    """Remove implausible adult weights (kg) in the raw FAO columns."""
+    male, female = df['Weight males'], df['Weight females']
+
+    # Commercial pig lines listed at market weight: both weights removed.
+    lines = fcfg['commercial_pig_lines']
+    pattern = '|'.join(lines['names'])
+    names = df['Breed/Most common name'].fillna('')
+    if 'Transboundary name' in df:
+        names = names + ' ' + df['Transboundary name'].fillna('')
+    commercial = (df.Specie == 'Pig') & names.str.contains(pattern, case=False)
+    df = f.set_nan(df, commercial & (female < lines['min_sow_kg']), ADULT_WEIGHTS,
+                   f'commercial pig line, sow < {lines["min_sow_kg"]} kg', log)
+
+    # Female much heavier than male: can't tell which is wrong, remove both.
+    k = fcfg['max_female_to_male_mass']
+    male, female = df['Weight males'], df['Weight females']
+    df = f.set_nan(df, female > k * male, ADULT_WEIGHTS, f'female > {k:g} x male weight', log)
+
+    # Female far above the species median (median over all of the species' records).
+    k = fcfg['max_female_mass_to_species_median']
+    female = df['Weight females']
+    median = female.groupby(df.Specie).transform('median')
+    return f.set_nan(df, female > k * median, ['Weight females'],
+                     f'female > {k:g} x species median weight', log)
+
+
+DUPLICATE_KEY = [s.GROUP, s.ADULT_MASS, s.NEONATE_MASS, s.LITTER_SIZE, s.INTERBIRTH_INTERVAL]
+
+
+def drop_duplicate_records(out, log):
+    """Drop records whose values for every input used (DUPLICATE_KEY, all
+    present) repeat an earlier record of the same species; the first is kept."""
+    complete = out[DUPLICATE_KEY].notna().all(axis=1)
+    dup = (out.loc[complete, DUPLICATE_KEY].duplicated(keep='first')
+           .reindex(out.index, fill_value=False).astype(bool))
+    return f.drop_rows(out, dup, 'duplicate of an earlier record (same species, same values)', log)

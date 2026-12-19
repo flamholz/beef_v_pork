@@ -11,4 +11,4 @@ Exponent b of Y = a · M^b vs. adult body mass M, with and without accounting fo
 | Young per year | wild | upham2019 | 640 | -0.268 ± 0.017 | -0.136 ± 0.034 | 0.92 | -0.77 | -0.347 | -0.23 | – |
 | Young per year | wild + livestock | upham2019 | 644 | -0.266 ± 0.017 | -0.136 ± 0.035 | 0.92 | -0.77 | -0.346 | -0.23 | – |
 | Young mass rate (g/yr) | wild | upham2019 | 491 | 0.684 ± 0.022 | 0.617 ± 0.040 | 0.90 | +0.94 | 0.726 | +0.78 | 0.780 |
-| Young mass rate (g/yr) | wild + livestock | upham2019 | 495 | 0.686 ± 0.022 | 0.617 ± 0.040 | 0.89 | +0.94 | 0.729 | +0.78 | 0.784 |
+| Young mass rate (g/yr) | wild + livestock | upham2019 | 495 | 0.686 ± 0.022 | 0.617 ± 0.040 | 0.89 | +0.94 | 0.729 | +0.78 | 0.783 |

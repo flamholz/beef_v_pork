@@ -80,10 +80,9 @@ def test_livestock_species_and_limits(livestock, cfg):
     for sp, max_ls in cfg['filters']['max_litter_size_by_species'].items():
         ls = livestock.loc[livestock[s.GROUP] == sp, s.LITTER_SIZE].dropna()
         assert (ls <= max_ls).all(), sp
-    margin = cfg['filters']['interval_margin_d']
     for sp, gestation in cfg['fao_gestation_d'].items():
         iv = livestock.loc[livestock[s.GROUP] == sp, s.INTERBIRTH_INTERVAL].dropna()
-        assert (iv > gestation + margin).all(), sp
+        assert (iv > gestation + cfg['filters']['min_rebreed_d'][sp]).all(), sp
 
 
 def test_livestock_adult_mass_follows_config(livestock, cfg):

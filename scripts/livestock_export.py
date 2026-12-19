@@ -22,7 +22,8 @@ def main():
 
     cfg = load_config(args.config)
     trends = wild_trends(pd.read_csv(args.fits), pd.read_csv(args.all_fits))
-    out = rank_breeds(pd.read_csv(args.livestock), cfg['fao_taxonomy'], trends)
+    out = rank_breeds(pd.read_csv(args.livestock), cfg['fao_taxonomy'], trends,
+                      qc=cfg.get('qc_flags'))
     ensure_dir(args.out)
     round_sig(out, derived_cols(out)).to_csv(args.out, index=False)
     print(f'{len(out)} livestock breeds -> {args.out}')

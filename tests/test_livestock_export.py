@@ -64,3 +64,18 @@ def test_only_derived_columns_rounded():
     assert not set(cols) & set(s.MEASURED)
     r = round_sig(out, cols).iloc[0]
     assert r[s.ADULT_MASS] == 56250.0 and r[s.YOUNG_MASS_RATE] == 1200.0
+
+
+def test_qc_flags():
+    from lifehist.livestock_export import qc_flags
+    d = pd.DataFrame({
+        s.ID: list('abcde'), s.GROUP: ['Sheep'] * 4 + ['Goat'],
+        'country': ['T', 'T', 'T', 'U', 'T'],
+        s.INTERBIRTH_INTERVAL: [365, 365, 365, 365, 365],
+        s.NEONATE_MASS: [4000, 4000, 4000, 9000, 4000],
+        s.LITTER_SIZE: [1, 1, 1, 1, 1],
+        s.ADULT_MASS: [60000] * 5,
+    })
+    flags = qc_flags(d, {'template_interval_min_breeds': 3, 'max_litter_mass_fraction': 0.14})
+    # a-c: 3 Turkish sheep share 365 d; d: 9 kg lamb is 15% of a 60 kg ewe; e: one goat.
+    assert flags.tolist() == ['template_interval'] * 3 + ['heavy_litter', '']

@@ -1,349 +1,329 @@
-order,family,genus,binomial,group,country,breed,record_id,ratio_vs_ODR,ratio_vs_phylo_RMA,log10_ratio_vs_phylo_RMA,adult_mass_g,adult_mass_source,neonate_mass_g,litter_size,litters_per_year_reported,interbirth_interval_d,litters_per_year,litters_per_year_source,young_per_year,young_mass_rate_g_per_yr
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,KAYA-Yorkshire,Pig|Republic of Korea|KAYA-Yorkshire,11.0,8.7,0.94,105000.0,female,1225.0,15.0,,140.0,2.6,interval,39.0,48000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Kaya-Landrace,Pig|Republic of Korea|Kaya-Landrace,11.0,8.7,0.94,105000.0,female,1225.0,15.0,,140.0,2.6,interval,39.0,48000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Jeju Gilgal Black Pig,Pig|Republic of Korea|Jeju Gilgal Black Pig,7.8,6.3,0.8,104000.0,female,1300.0,10.7,,147.0,2.5,interval,27.0,35000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Moura,Pig|Brazil|Moura,7.5,6.2,0.79,89000.0,female,1750.0,7.0,,150.0,2.4,interval,17.0,30000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,KAYA-Duroc,Pig|Republic of Korea|KAYA-Duroc,7.1,5.8,0.76,105000.0,female,1225.0,10.0,,140.0,2.6,interval,26.0,32000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Ecuador,CERDO CRIOLLO CHIMBORAZO,Pig|Ecuador|CERDO CRIOLLO CHIMBORAZO,6.6,5.7,0.76,46000.0,female,1119.0,6.0,,149.0,2.4,interval,15.0,16000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Jadoni,Pig|Republic of Korea|Jadoni,6.6,5.2,0.72,160000.0,female,1450.0,11.5,,152.0,2.4,interval,28.0,40000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Jadoni White,Pig|Republic of Korea|Jadoni White,6.6,5.2,0.72,160000.0,female,1450.0,11.5,,152.0,2.4,interval,28.0,40000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,NHSO-Yorkshire,Pig|Republic of Korea|NHSO-Yorkshire,6.0,4.9,0.69,105000.0,female,650.0,16.0,,140.0,2.6,interval,42.0,27000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Large White Yorkshire,Pig|Malaysia|Large White Yorkshire,5.6,4.4,0.65,170000.0,female,1700.0,10.0,,174.0,2.1,interval,21.0,36000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Sorocaba,Pig|Brazil|Sorocaba,5.3,4.4,0.64,90000.0,female,1100.0,8.0,,150.0,2.4,interval,19.0,21000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Landrace,Pig|Malaysia|Landrace,5.5,4.3,0.64,170000.0,female,1650.0,10.0,,174.0,2.1,interval,21.0,35000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Austria,Landrasse,Pig|Austria|Landrasse,5.5,4.2,0.62,265000.0,female,1800.0,12.0,,166.0,2.2,interval,26.0,47000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Duroc,Pig|Malaysia|Duroc,5.3,4.1,0.62,200000.0,female,1800.0,9.5,,166.0,2.2,interval,21.0,38000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Piau,Pig|Brazil|Piau,5.1,4.1,0.62,120000.0,female,1150.0,9.0,,150.0,2.4,interval,22.0,25000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Monteiro,Pig|Brazil|Monteiro,4.5,3.9,0.59,45000.0,female,900.0,6.0,,180.0,2.0,interval,12.0,11000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Bulgaria,Danish Landrace,Pig|Bulgaria|Danish Landrace,4.9,3.8,0.58,220000.0,female,1400.0,11.7,,162.0,2.3,interval,26.0,37000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Large White,Pig|Brazil|Large White,4.7,3.6,0.56,250000.0,female,1200.0000000000002,12.0,,135.0,2.7,interval,32.0,39000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Negra Canaria,Pig|Spain|Negra Canaria,4.3,3.5,0.54,130000.0,female,1275.0,8.0,,165.0,2.2,interval,18.0,23000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Hampshire,Pig|Brazil|Hampshire,4.4,3.4,0.54,200000.0,female,1200.0000000000002,10.0,,140.0,2.6,interval,26.0,31000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Mexico,Ts´üdi Xirgo,Pig|Mexico|Ts´üdi Xirgo,4.1,3.4,0.53,92500.0,male,1050.0,8.0,,182.0,2.0,interval,16.0,17000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Sancheong Heukdwaeji,Pig|Republic of Korea|Sancheong Heukdwaeji,3.9,3.2,0.5,110000.0,female,1000.0,9.0,,180.0,2.0,interval,18.0,18000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Canastra,Pig|Brazil|Canastra,3.8,3.2,0.5,95000.0,female,1100.0,6.0,,150.0,2.4,interval,15.0,16000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Tatú,Pig|Brazil|Tatú,3.7,3.1,0.49,75000.0,female,775.0,7.0,,150.0,2.4,interval,17.0,13000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Caruncho,Pig|Brazil|Caruncho,3.8,3.1,0.49,80000.0,female,950.0,6.0,,150.0,2.4,interval,15.0,14000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Duroc,Pig|Brazil|Duroc,3.9,3.0,0.48,250000.0,female,1200.0000000000002,10.0,,135.0,2.7,interval,27.0,32000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Chato Murciano,Pig|Spain|Chato Murciano,3.7,2.9,0.47,145000.0,female,1500.0,8.0,,210.0,1.7,interval,14.0,21000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Nilo,Pig|Brazil|Nilo,3.5,2.9,0.46,100000.0,female,900.0,7.0,,150.0,2.4,interval,17.0,15000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Portugal,Malhado de Alcobaça,Pig|Portugal|Malhado de Alcobaça,3.7,2.8,0.45,212000.0,female,1320.0,9.5,,169.0,2.2,interval,21.0,27000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Porco Celta,Pig|Spain|Porco Celta,3.5,2.7,0.44,155000.0,female,1175.0,9.6,,201.0,1.8,interval,17.0,20000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Pirapitinga,Pig|Brazil|Pirapitinga,3.3,2.7,0.43,110000.0,female,900.0,7.0,,150.0,2.4,interval,17.0,15000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Linia 990,Pig|Poland|Linia 990,3.4,2.6,0.41,275000.0,female,1500.0,9.3,,168.0,2.2,interval,20.0,30000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Thuoc Nhieu,Pig|Viet Nam|Thuoc Nhieu,3.0,2.5,0.39,95000.0,female,649.9999999999999,9.5,,180.0,2.0,interval,19.0,13000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Porc Negre Mallorquí,Pig|Spain|Porc Negre Mallorquí,2.9,2.3,0.37,120000.0,female,1000.0,7.0,,180.0,2.0,interval,14.0,14000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Poland China,Pig|Brazil|Poland China,2.9,2.3,0.36,240000.0,female,1100.0,8.0,,135.0,2.7,interval,22.0,24000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Berkshire,Pig|Brazil|Berkshire,2.9,2.3,0.35,230000.0,female,1100.0,8.0,,140.0,2.6,interval,21.0,23000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Gochu Asturcelta,Pig|Spain|Gochu Asturcelta,2.9,2.2,0.35,200000.0,female,1399.0,8.0,,200.0,1.8,interval,15.0,20000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Puławska,Pig|Poland|Puławska,2.9,2.2,0.35,265000.0,female,1200.0000000000002,11.0,,190.0,1.9,interval,21.0,25000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Lang Hong,Pig|Viet Nam|Lang Hong,2.6,2.2,0.35,58000.0,female,480.0,11.0,,250.0,1.5,interval,16.0,7700.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Ba Xuyen,Pig|Viet Nam|Ba Xuyen,2.7,2.2,0.34,125000.0,female,760.0,9.0,,180.0,2.0,interval,18.0,14000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Korean native pig Chungcheongbuk-do strain,Pig|Republic of Korea|Korean native pig Chungcheongbuk-do strain,2.6,2.1,0.33,100000.0,female,800.0,7.0,,180.0,2.0,interval,14.0,11000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Muong Te,Pig|Viet Nam|Muong Te,2.4,2.0,0.31,51820.0,female,500.0,7.54,,212.0,1.7,interval,13.0,6500.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,H'mong,Pig|Viet Nam|H'mong,2.3,1.9,0.29,52060.0,female,530.0,7.22,,227.5,1.6,interval,12.0,6100.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Canastrão,Pig|Brazil|Canastrão,2.4,1.9,0.28,180000.0,female,1100.0,6.0,,150.0,2.4,interval,15.0,16000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Tap Na,Pig|Viet Nam|Tap Na,2.3,1.9,0.28,57980.0,female,520.0,7.3,,210.0,1.7,interval,13.0,6600.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Hung,Pig|Viet Nam|Hung,2.2,1.9,0.28,56260.0,female,515.0,7.32,,214.5,1.7,interval,12.0,6400.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Meo,Pig|Viet Nam|Meo,2.2,1.9,0.27,50540.0,female,495.0,7.0,,217.5,1.7,interval,12.0,5800.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,India,Niang Megha,Pig|India|Niang Megha,2.1,1.8,0.25,68000.0,female,655.0,6.09,,207.05,1.8,interval,11.0,7000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Złotnicka Pstra,Pig|Poland|Złotnicka Pstra,1.6,1.3,0.099,240000.0,female,750.0,9.57,,199.0,1.8,interval,18.0,13000.0
-Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Muong Khuong,Pig|Viet Nam|Muong Khuong,1.3,1.0,0.014,100000.0,female,700.0,6.0,,280.0,1.3,interval,7.8,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,INRA 401,Sheep|France|INRA 401,4.2,3.5,0.55,70000.0,female,4500.0,2.242,,260.0,1.4,interval,3.1,14000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Dorper,Sheep|Brazil|Dorper,4.1,3.4,0.53,75000.0,female,4750.0,2.0,,240.0,1.5,interval,3.0,14000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Merina,Sheep|Spain|Merina,3.4,2.8,0.45,73000.0,female,4500.0,1.4,,195.0,1.9,interval,2.6,12000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Crioula,Sheep|Brazil|Crioula,3.2,2.8,0.44,42000.0,female,3250.0,1.5,,240.0,1.5,interval,2.3,7400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Bolivia (Plurinational State of),Criollo,Sheep|Bolivia (Plurinational State of)|Criollo,3.1,2.8,0.44,26100.0,female,2800.0,1.2,,240.0,1.5,interval,1.8,5100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Blackhead Persian,Sheep|United Republic of Tanzania|Blackhead Persian,3.1,2.7,0.44,30000.0,female,3000.0,1.4,,270.0,1.4,interval,1.9,5700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Rabo Largo,Sheep|Brazil|Rabo Largo,3.1,2.7,0.43,35000.0,female,2850.0,1.5,,250.0,1.5,interval,2.2,6200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Ideal,Sheep|Brazil|Ideal,3.1,2.6,0.41,60000.0,female,3400.0,2.0,,270.0,1.4,interval,2.7,9200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Sjeviot,Sheep|Norway|Sjeviot,3.1,2.6,0.41,67000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Churra,Sheep|Spain|Churra,3.0,2.5,0.4,65000.0,female,3655.000000000001,1.48,,210.0,1.7,interval,2.6,9400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Ile de France,Sheep|Brazil|Ile de France,3.0,2.5,0.39,80000.0,female,3750.0,2.0,,250.0,1.5,interval,2.9,11000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Ethiopia,Horro,Sheep|Ethiopia|Horro,2.8,2.4,0.39,38200.0,female,2900.0,1.35,,234.0,1.6,interval,2.1,6100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Manchega,Sheep|Spain|Manchega,2.9,2.4,0.38,75000.0,female,4490.0,1.5,,240.0,1.5,interval,2.3,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Manchega (variedad Negra),Sheep|Spain|Manchega (variedad Negra),2.9,2.4,0.38,75000.0,female,4490.0,1.5,,240.0,1.5,interval,2.3,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Santa Ines,Sheep|Brazil|Santa Ines,2.8,2.4,0.37,75000.0,female,3300.0,2.0,,240.0,1.5,interval,3.0,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Rygja,Sheep|Norway|Rygja,2.8,2.4,0.37,75000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Malaysia,Barbados Blackbelly,Sheep|Malaysia|Barbados Blackbelly,2.7,2.3,0.37,40000.0,female,2300.0,1.8,,250.0,1.5,interval,2.6,6000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Steigar,Sheep|Norway|Steigar,2.8,2.3,0.36,77000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Sukuma,Sheep|United Republic of Tanzania|Sukuma,2.6,2.3,0.36,30000.0,female,1600.0,2.2,,270.0,1.4,interval,3.0,4800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Portugal,Churra da Terra Quente,Sheep|Portugal|Churra da Terra Quente,2.7,2.3,0.36,60000.0,female,3350.0,2.0,,300.0,1.2,interval,2.4,8200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Sakız,Sheep|Türkiye|Sakız,2.7,2.3,0.36,52700.0,female,3000.0,2.0,,300.0,1.2,interval,2.4,7300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Grivette,Sheep|France|Grivette,2.7,2.3,0.35,70000.0,female,4000.0,1.988,,320.0,1.1,interval,2.3,9100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Black Belly,Sheep|Brazil|Black Belly,2.6,2.3,0.35,50000.0,female,3500.0,1.5,,276.0,1.3,interval,2.0,6900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Kasulu,Sheep|United Republic of Tanzania|Kasulu,2.5,2.2,0.35,30000.0,female,2099.9999999999995,1.7,,280.0,1.3,interval,2.2,4700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Suffolk,Sheep|Brazil|Suffolk,2.7,2.2,0.35,90000.0,female,3750.0,2.0,,250.0,1.5,interval,2.9,11000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Norsk pelssau,Sheep|Norway|Norsk pelssau,2.6,2.2,0.34,62000.0,female,4000.0,2.0,,365.0,1.0,interval,2.0,8000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Poll Dorset,Sheep|Brazil|Poll Dorset,2.6,2.2,0.34,78000.0,female,3250.0,2.0,,250.0,1.5,interval,2.9,9500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Gammelnorsk spaelsau,Sheep|Norway|Gammelnorsk spaelsau,2.6,2.2,0.34,63000.0,female,4000.0,2.0,,365.0,1.0,interval,2.0,8000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Ripollesa,Sheep|Spain|Ripollesa,2.5,2.1,0.33,50000.0,female,3900.0,1.3,,280.0,1.3,interval,1.7,6600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Hampshire,Sheep|Brazil|Hampshire,2.6,2.1,0.33,80000.0,female,3250.0,2.0,,250.0,1.5,interval,2.9,9500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Żelaźnieńska,Sheep|Poland|Żelaźnieńska,2.5,2.1,0.33,65000.0,female,4600.0,1.75,,365.0,1.0,interval,1.8,8000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Juraschaf,Sheep|Austria|Juraschaf,2.6,2.1,0.33,83000.0,female,3950.0,2.0,,297.0,1.2,interval,2.5,9700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Texel,Sheep|Brazil|Texel,2.5,2.1,0.32,85000.0,female,3350.0,2.0,,250.0,1.5,interval,2.9,9800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,East African Blackheaded,Sheep|United Republic of Tanzania|East African Blackheaded,2.4,2.1,0.32,27500.0,female,2460.0,1.4,,310.0,1.2,interval,1.6,4100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Karagouniko,Sheep|Greece|Karagouniko,2.4,2.1,0.31,57000.0,female,4850.0,1.45,,365.0,1.0,interval,1.4,7000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Polypay,Sheep|Brazil|Polypay,2.5,2.0,0.31,85000.0,female,2750.0,2.0,,210.0,1.7,interval,3.5,9600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Zakynthos,Sheep|Greece|Zakynthos,2.5,2.0,0.31,75000.0,female,4560.000000000001,1.9,,365.0,1.0,interval,1.9,8700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Frizarta,Sheep|Greece|Frizarta,2.4,2.0,0.31,63300.0,female,4165.0,1.8,,365.0,1.0,interval,1.8,7500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karya,Sheep|Türkiye|Karya,2.3,2.0,0.3,45500.0,female,4000.0,1.43,,365.0,1.0,interval,1.4,5700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Morada Nova,Sheep|Brazil|Morada Nova,2.3,2.0,0.3,40000.0,female,2250.0,1.5,,240.0,1.5,interval,2.3,5100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Uhruska,Sheep|Poland|Uhruska,2.3,1.9,0.29,65000.0,female,5250.0,1.4,,365.0,1.0,interval,1.4,7300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Romanovka,Sheep|Slovakia|Romanovka,2.2,1.9,0.28,45000.0,female,2600.0,2.1,,365.0,1.0,interval,2.1,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Skopelos,Sheep|Greece|Skopelos,2.2,1.9,0.28,51000.0,female,3750.0,1.6,,365.0,1.0,interval,1.6,6000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Somali Brasileiro,Sheep|Brazil|Somali Brasileiro,2.2,1.9,0.28,42000.0,female,2350.0,1.5,,250.0,1.5,interval,2.2,5100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovenia,belokranjska pramenka,Sheep|Slovenia|belokranjska pramenka,2.2,1.9,0.28,50000.0,female,4700.0,1.17,,341.0,1.1,interval,1.3,5900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Mali,Macina,Sheep|Mali|Macina,2.1,1.9,0.27,31500.0,female,2700.0,1.03,,251.0,1.5,interval,1.5,4000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Netherlands (Kingdom of the),Texelaar,Sheep|Netherlands (Kingdom of the)|Texelaar,2.2,1.9,0.27,70000.0,female,4100.0,1.83,,365.0,1.0,interval,1.8,7500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Lacaune,Sheep|Brazil|Lacaune,2.2,1.8,0.27,75000.0,female,3000.0,2.0,,280.0,1.3,interval,2.6,7800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karacabey Merino,Sheep|Türkiye|Karacabey Merino,2.2,1.8,0.26,72000.0,female,4400.0,1.4,,300.0,1.2,interval,1.7,7500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Polska owca górska,Sheep|Poland|Polska owca górska,2.1,1.8,0.25,47000.0,female,4200.0,1.2,,350.0,1.0,interval,1.3,5300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Rava,Sheep|France|Rava,2.1,1.8,0.25,67000.0,female,3500.0,1.614,,300.0,1.2,interval,2.0,6900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Akkaraman,Sheep|Türkiye|Akkaraman,2.1,1.8,0.25,50000.0,female,4550.000000000001,1.2,,365.0,1.0,interval,1.2,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Pırlak,Sheep|Türkiye|Pırlak,2.0,1.8,0.24,48000.0,female,3750.0,1.4,,365.0,1.0,interval,1.4,5200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Cariri,Sheep|Brazil|Cariri,2.0,1.7,0.24,45000.0,female,2250.0,1.5,,250.0,1.5,interval,2.2,4900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Burkina Faso,Mossi,Sheep|Burkina Faso|Mossi,1.9,1.7,0.24,25800.0,female,2175.0,1.02,,255.0,1.4,interval,1.5,3200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Romney Marsh,Sheep|Brazil|Romney Marsh,2.0,1.7,0.23,70000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Zom,Sheep|Türkiye|Zom,2.0,1.7,0.23,46000.0,female,4200.0,1.17,,365.0,1.0,interval,1.2,4900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Czechia,Bergschaf,Sheep|Czechia|Bergschaf,2.0,1.7,0.23,70000.0,female,3400.0,2.0,,365.0,1.0,interval,2.0,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Niger,Bali-Bali,Sheep|Niger|Bali-Bali,1.9,1.7,0.23,40000.0,female,3300.0,1.09,,300.0,1.2,interval,1.3,4400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Koridel,Sheep|Poland|Koridel,2.0,1.7,0.23,65000.0,female,4250.0,1.5,,365.0,1.0,interval,1.5,6400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Tahirova,Sheep|Türkiye|Tahirova,2.0,1.7,0.22,57000.0,female,3600.0,1.58,,365.0,1.0,interval,1.6,5700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Vychodofrízska,Sheep|Slovakia|Vychodofrízska,2.0,1.7,0.22,65000.0,female,3500.0,1.8,,365.0,1.0,interval,1.8,6300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Anadolu Merinosu,Sheep|Türkiye|Anadolu Merinosu,2.0,1.7,0.22,55000.0,female,4250.0,1.3,,365.0,1.0,interval,1.3,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Sönmez,Sheep|Türkiye|Sönmez,2.0,1.7,0.22,65000.0,female,3685.0,1.7,,365.0,1.0,interval,1.7,6300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Orta Anadolu Merinosu,Sheep|Türkiye|Orta Anadolu Merinosu,2.0,1.7,0.22,61000.0,female,4250.0,1.4,,365.0,1.0,interval,1.4,6000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Iceland,Icelandic Leadersheep,Sheep|Iceland|Icelandic Leadersheep,1.9,1.6,0.21,55000.0,female,3200.0,1.7,,365.0,1.0,interval,1.7,5400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Montenegro,Sjenicka rasa,Sheep|Montenegro|Sjenicka rasa,1.9,1.6,0.21,75000.0,female,3750.0,1.25,,250.0,1.5,interval,1.8,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Çine Çaparı,Sheep|Türkiye|Çine Çaparı,1.9,1.6,0.21,38000.0,female,3750.0,1.07,,365.0,1.0,interval,1.1,4000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hasak,Sheep|Türkiye|Hasak,1.8,1.5,0.19,60000.0,female,4650.0,1.18,,365.0,1.0,interval,1.2,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Australian Merino,Sheep|Brazil|Australian Merino,1.9,1.5,0.19,80000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Border Leicester,Sheep|Brazil|Border Leicester,1.9,1.5,0.19,80000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Corriedale,Sheep|Brazil|Corriedale,1.9,1.5,0.19,80000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Kenya,Masai,Sheep|Kenya|Masai,1.7,1.5,0.19,32000.0,female,2700.0,1.05,,310.0,1.2,interval,1.2,3300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Türkgeldi,Sheep|Türkiye|Türkgeldi,1.8,1.5,0.18,50000.0,female,3400.0,1.38,,365.0,1.0,interval,1.4,4700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Zimbabwe,Tswana,Sheep|Zimbabwe|Tswana,1.7,1.5,0.18,31700.0,female,3200.0,1.02,,365.0,1.0,interval,1.0,3300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Boutsiko,Sheep|Greece|Boutsiko,1.7,1.5,0.18,40000.0,female,3400.0,1.15,,365.0,1.0,interval,1.2,3900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Gökçeada,Sheep|Türkiye|Gökçeada,1.8,1.5,0.18,48000.0,female,3750.0,1.2,,365.0,1.0,interval,1.2,4500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Viet Nam,Phan Rang sheep,Sheep|Viet Nam|Phan Rang sheep,1.7,1.5,0.18,38900.0,female,2000.0,1.25,,240.0,1.5,interval,1.9,3800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Kıvırcık,Sheep|Türkiye|Kıvırcık,1.8,1.5,0.18,50000.0,female,3850.0,1.2,,365.0,1.0,interval,1.2,4600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Czechia,Sumavka,Sheep|Czechia|Sumavka,1.8,1.5,0.17,55000.0,female,3550.0,1.4,,365.0,1.0,interval,1.4,5000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Albania,Ruda,Sheep|Albania|Ruda,1.7,1.5,0.17,50000.0,female,2250.0,1.2,,214.0,1.7,interval,2.0,4600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Tuj,Sheep|Türkiye|Tuj,1.7,1.5,0.17,47000.0,female,3655.000000000001,1.2,,365.0,1.0,interval,1.2,4400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karakas,Sheep|Türkiye|Karakas,1.7,1.5,0.17,45000.0,female,3699.999999999999,1.14,,365.0,1.0,interval,1.1,4200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Indonesia,Garut,Sheep|Indonesia|Garut,1.7,1.5,0.17,37000.0,female,1400.0,1.7,,240.0,1.5,interval,2.6,3600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Botswana,Karakul,Sheep|Botswana|Karakul,1.7,1.5,0.17,47500.0,female,3350.0,1.1,,308.0,1.2,interval,1.3,4400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Namibia,Swakara (Karakul),Sheep|Namibia|Swakara (Karakul),1.7,1.5,0.17,47500.0,female,3350.0,1.1,,308.0,1.2,interval,1.3,4400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Acıpayam,Sheep|Türkiye|Acıpayam,1.7,1.5,0.16,60000.0,female,4000.0,1.3,,365.0,1.0,interval,1.3,5200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Latxa,Sheep|Spain|Latxa,1.7,1.5,0.16,55000.0,female,4000.0,1.21,,365.0,1.0,interval,1.2,4800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Merina de Grazalema,Sheep|Spain|Merina de Grazalema,1.7,1.5,0.16,67000.0,female,3905.0,1.4,,355.0,1.0,interval,1.4,5600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Wielkopolska,Sheep|Poland|Wielkopolska,1.7,1.4,0.15,70000.0,female,4200.0,1.36,,365.0,1.0,interval,1.4,5700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Lacaune,Sheep|Slovakia|Lacaune,1.7,1.4,0.15,70000.0,female,3350.0,1.7,,365.0,1.0,interval,1.7,5700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Kangal Akkaraman,Sheep|Türkiye|Kangal Akkaraman,1.7,1.4,0.15,68000.0,female,4600.0,1.2,,365.0,1.0,interval,1.2,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Maasai,Sheep|United Republic of Tanzania|Maasai,1.6,1.4,0.15,32000.0,female,2550.0,1.05,,320.0,1.1,interval,1.2,3100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Lesvos,Sheep|Greece|Lesvos,1.6,1.4,0.15,50000.0,female,3750.0,1.15,,365.0,1.0,interval,1.2,4300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Gambia,West African Dwarf,Sheep|Gambia|West African Dwarf,1.5,1.4,0.14,22500.0,female,1650.0,1.29,,338.0,1.1,interval,1.4,2300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Kalarritiko,Sheep|Greece|Kalarritiko,1.6,1.4,0.14,45000.0,female,3250.0,1.2,,364.0,1.0,interval,1.2,3900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Merino,Sheep|Slovakia|Merino,1.6,1.4,0.14,55000.0,female,3250.0,1.4,,365.0,1.0,interval,1.4,4600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Kenya,Blackhead Persian,Sheep|Kenya|Blackhead Persian,1.5,1.3,0.13,31400.0,female,2410.0,1.04,,316.0,1.2,interval,1.2,2900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Katsika,Sheep|Greece|Katsika,1.6,1.3,0.13,51000.0,female,3250.0,1.3,,365.0,1.0,interval,1.3,4200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Tiroler Bergschaf,Sheep|Austria|Tiroler Bergschaf,1.6,1.3,0.13,90000.0,female,2150.0,2.0,,240.0,1.5,interval,3.0,6500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Ivesi,Sheep|Türkiye|Ivesi,1.6,1.3,0.13,65000.0,female,4449.999999999999,1.14,,365.0,1.0,interval,1.1,5100.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karagül,Sheep|Türkiye|Karagül,1.5,1.3,0.13,38000.0,female,3200.0,1.04,,365.0,1.0,interval,1.0,3300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Suffolk,Sheep|Slovakia|Suffolk,1.6,1.3,0.12,70000.0,female,3800.0,1.4,,365.0,1.0,interval,1.4,5300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Norduz,Sheep|Türkiye|Norduz,1.6,1.3,0.12,60000.0,female,4279.999999999999,1.1,,365.0,1.0,interval,1.1,4700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Malya,Sheep|Türkiye|Malya,1.6,1.3,0.12,58000.0,female,3800.0,1.2,,365.0,1.0,interval,1.2,4600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hasmer,Sheep|Türkiye|Hasmer,1.6,1.3,0.12,63000.0,female,4050.0,1.2,,365.0,1.0,interval,1.2,4900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Pilioritiko,Sheep|Greece|Pilioritiko,1.5,1.3,0.12,43000.0,female,3250.0,1.1,,365.0,1.0,interval,1.1,3600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Ramlıç,Sheep|Türkiye|Ramlıç,1.5,1.3,0.11,63000.0,female,4234.999999999999,1.13,,365.0,1.0,interval,1.1,4800.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Bergamasca,Sheep|Brazil|Bergamasca,1.6,1.3,0.11,75000.0,female,3000.0,1.5,,300.0,1.2,interval,1.8,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hamdani,Sheep|Türkiye|Hamdani,1.5,1.3,0.11,58000.0,female,4300.000000000001,1.04,,365.0,1.0,interval,1.0,4500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Karakul Schaf,Sheep|Austria|Karakul Schaf,1.5,1.3,0.11,45000.0,female,3300.0,1.1,,365.0,1.0,interval,1.1,3600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Güney Karaman,Sheep|Türkiye|Güney Karaman,1.5,1.3,0.11,50000.0,female,3900.000000000001,1.01,,365.0,1.0,interval,1.0,3900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Ile de France,Sheep|Slovakia|Ile de France,1.5,1.3,0.1,75000.0,female,3850.0,1.4,,365.0,1.0,interval,1.4,5400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Herik,Sheep|Türkiye|Herik,1.5,1.3,0.1,47000.0,female,3400.0,1.1,,365.0,1.0,interval,1.1,3700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Ouessant,Sheep|France|Ouessant,1.4,1.3,0.1,13000.0,female,1300.0,1.05,,365.0,1.0,interval,1.0,1400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Berrichon du Cher,Sheep|Slovakia|Berrichon du Cher,1.5,1.3,0.099,75000.0,female,3800.0,1.4,,365.0,1.0,interval,1.4,5300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Kamieniecka,Sheep|Poland|Kamieniecka,1.5,1.2,0.095,65000.0,female,3300.0,1.37,,350.0,1.0,interval,1.4,4700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Dağlıç,Sheep|Türkiye|Dağlıç,1.4,1.2,0.094,46000.0,female,3450.0,1.04,,365.0,1.0,interval,1.0,3600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Charollais,Sheep|Slovakia|Charollais,1.5,1.2,0.093,80000.0,female,3800.0,1.45,,365.0,1.0,interval,1.4,5500.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Sarakatsaniko,Sheep|Greece|Sarakatsaniko,1.4,1.2,0.09,41000.0,female,3250.0,1.0,,365.0,1.0,interval,1.0,3200.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Morkaraman,Sheep|Türkiye|Morkaraman,1.4,1.2,0.082,53900.0,female,3730.0,1.06,,365.0,1.0,interval,1.1,4000.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Oxford down,Sheep|Slovakia|Oxford down,1.4,1.1,0.058,90000.0,female,3850.0,1.45,,365.0,1.0,interval,1.4,5600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Montenegro,Pivska pramenka,Sheep|Montenegro|Pivska pramenka,1.4,1.1,0.056,71000.0,female,3849.999999999999,1.15,,350.0,1.0,interval,1.2,4600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Somalia,Somali,Sheep|Somalia|Somali,1.3,1.1,0.053,31700.0,female,2700.0,1.04,,420.0,0.87,interval,0.9,2400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Wrzosówka,Sheep|Poland|Wrzosówka,1.3,1.1,0.051,36000.0,female,1500.0,1.79,,365.0,1.0,interval,1.8,2700.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Waldschaf,Sheep|Austria|Waldschaf,1.3,1.1,0.048,47000.0,female,1500.0,1.8,,300.0,1.2,interval,2.2,3300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Zošľachtená valaška,Sheep|Slovakia|Zošľachtená valaška,1.3,1.1,0.036,50000.0,female,3350.0,1.0,,365.0,1.0,interval,1.0,3400.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Tanzania Long-Tailed,Sheep|United Republic of Tanzania|Tanzania Long-Tailed,1.2,1.0,0.013,26000.0,female,1350.0,1.2,,310.0,1.2,interval,1.4,1900.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Bhutan,Jakar,Sheep|Bhutan|Jakar,1.2,1.0,0.0092,34000.0,male,2300.0,1.0,,360.0,1.0,interval,1.0,2300.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Lacaune,Sheep|Austria|Lacaune,0.73,0.6,-0.22,75000.0,female,1600.0,1.6,,365.0,1.0,interval,1.6,2600.0
-Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Leine,Sheep|Poland|Leine,0.62,0.52,-0.28,67000.0,female,1450.0000000000002,1.4,,365.0,1.0,interval,1.4,2000.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Katjang,Goat|Malaysia|Katjang,3.4,3.1,0.49,20000.0,female,1400.0,2.2,,240.0,1.5,interval,3.3,4700.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Oman,Dhofari,Goat|Oman|Dhofari,3.4,3.0,0.48,28000.0,female,2900.0,1.4,,250.0,1.5,interval,2.0,5900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Malya,Goat|United Republic of Tanzania|Malya,2.9,2.5,0.4,35000.0,female,2500.0,1.8,,280.0,1.3,interval,2.3,5900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,India,Berari,Goat|India|Berari,2.8,2.5,0.39,36000.0,female,2410.0,1.6,,240.0,1.5,interval,2.4,5900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Ghana,West African Dwarf,Goat|Ghana|West African Dwarf,2.6,2.4,0.39,15400.0,female,1320.0,1.62,,260.0,1.4,interval,2.3,3000.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Papua New Guinea,Papua New Guinea Goat,Goat|Papua New Guinea|Papua New Guinea Goat,2.6,2.3,0.36,30000.0,female,2400.0,1.3,,238.0,1.5,interval,2.0,4800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Majorera,Goat|Spain|Majorera,2.6,2.3,0.36,40000.0,female,3300.0,1.8,,365.0,1.0,interval,1.8,5900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Newala,Goat|United Republic of Tanzania|Newala,2.6,2.3,0.36,27000.0,female,1350.0,2.2,,250.0,1.5,interval,3.2,4300.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Bhuj,Goat|Brazil|Bhuj,2.7,2.3,0.36,68000.0,female,3000.0,2.0,,246.0,1.5,interval,3.0,8900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Ujiji,Goat|United Republic of Tanzania|Ujiji,2.4,2.2,0.34,27000.0,female,1350.0,2.1,,250.0,1.5,interval,3.1,4100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Halep,Goat|Türkiye|Halep,2.6,2.2,0.34,55000.0,female,3600.0,1.6,,292.0,1.2,interval,2.0,7200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Jamnapari,Goat|Malaysia|Jamnapari,2.5,2.1,0.32,65000.0,female,4000.0,1.25,,230.0,1.6,interval,2.0,7900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Alpine,Goat|Brazil|Alpine,2.3,1.9,0.29,55000.0,female,2650.0,2.0,,299.0,1.2,interval,2.4,6500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Murciana,Goat|Brazil|Murciana,2.3,1.9,0.28,52000.0,female,2500.0,2.0,,299.0,1.2,interval,2.4,6100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Czechia,Hneda kratkosrsta,Goat|Czechia|Hneda kratkosrsta,2.2,1.9,0.27,50000.0,female,2900.0,2.0,,365.0,1.0,interval,2.0,5800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Slovenska sanska koza,Goat|Slovenia|Slovenska sanska koza,2.2,1.9,0.27,60000.0,female,3700.0,1.8,,366.0,1.0,interval,1.8,6600.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Savanna,Goat|Brazil|Savanna,2.2,1.9,0.27,65000.0,female,2900.0,2.0,,300.0,1.2,interval,2.4,7100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Anglo-Nubian,Goat|United Republic of Tanzania|Anglo-Nubian,2.2,1.9,0.27,62000.0,female,2950.0,1.7,,270.0,1.4,interval,2.3,6800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Cyprus,Machaeras,Goat|Cyprus|Machaeras,2.1,1.8,0.26,55000.0,female,3200.0,1.89,,365.0,1.0,interval,1.9,6000.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Bangladesh,Bengal,Goat|Bangladesh|Bengal,2.0,1.8,0.26,26000.0,female,995.0,1.84,,200.0,1.8,interval,3.4,3300.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,American Alpine,Goat|Brazil|American Alpine,2.1,1.8,0.25,60000.0,female,2650.0,2.0,,308.0,1.2,interval,2.4,6300.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,British Alpine,Goat|Brazil|British Alpine,2.1,1.8,0.25,60000.0,female,2650.0,2.0,,308.0,1.2,interval,2.4,6300.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Burska koza,Goat|Slovenia|Burska koza,2.1,1.8,0.25,75000.0,female,3550.0,1.8,,313.0,1.2,interval,2.1,7500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Slovenska srnasta koza,Goat|Slovenia|Slovenska srnasta koza,2.0,1.7,0.23,55000.0,female,3550.0,1.57,,364.0,1.0,interval,1.6,5600.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Boer,Goat|Malaysia|Boer,1.9,1.6,0.22,55000.0,female,3500.0,1.5,,350.0,1.0,interval,1.6,5500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Anglo-Nubian,Goat|Brazil|Anglo-Nubian,1.9,1.6,0.22,60000.0,female,2800.0,2.0,,350.0,1.0,interval,2.1,5800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Türk Saanen,Goat|Türkiye|Türk Saanen,1.8,1.6,0.19,49000.0,female,2950.0,1.6,,365.0,1.0,interval,1.6,4700.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Bolivia (Plurinational State of),Criollo,Goat|Bolivia (Plurinational State of)|Criollo,1.7,1.5,0.19,25800.0,female,2700.0,1.14,,396.0,0.92,interval,1.1,2800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Czechia,Bila kratkosrsta,Goat|Czechia|Bila kratkosrsta,1.8,1.5,0.18,55000.0,female,2900.0,1.75,,365.0,1.0,interval,1.8,5100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Greece,Skopelos,Goat|Greece|Skopelos,1.8,1.5,0.18,56000.0,female,3250.0,1.57,,365.0,1.0,interval,1.6,5100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Iceland,Icelandic goat,Goat|Iceland|Icelandic goat,1.7,1.4,0.16,42000.0,female,3250.0,1.2,,365.0,1.0,interval,1.2,3900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Sukuma,Goat|United Republic of Tanzania|Sukuma,1.6,1.4,0.16,30000.0,female,1700.0000000000002,1.4,,290.0,1.3,interval,1.8,3000.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Payoya,Goat|Spain|Payoya,1.7,1.4,0.16,68000.0,female,3115.0,1.78,,360.0,1.0,interval,1.8,5600.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Toggenburg,Goat|Brazil|Toggenburg,1.7,1.4,0.16,55000.0,female,2650.0,2.0,,407.0,0.9,interval,1.8,4800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Honamlı,Goat|Türkiye|Honamlı,1.7,1.4,0.15,64000.0,female,3900.0,1.35,,365.0,1.0,interval,1.4,5300.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Boer,Goat|Brazil|Boer,1.7,1.4,0.14,95000.0,female,2900.0,2.0,,300.0,1.2,interval,2.4,7100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Kalahari,Goat|Brazil|Kalahari,1.7,1.4,0.14,95000.0,female,2900.0,2.0,,300.0,1.2,interval,2.4,7100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Moxotó,Goat|Brazil|Moxotó,1.6,1.4,0.14,35000.0,female,2100.0,1.5,,360.0,1.0,interval,1.5,3200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Saanen,Goat|United Republic of Tanzania|Saanen,1.6,1.3,0.13,61000.0,female,2599.9999999999995,1.4,,275.0,1.3,interval,1.9,4800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Montenegro,Domaca Balkanska,Goat|Montenegro|Domaca Balkanska,1.5,1.3,0.12,40000.0,female,2600.0,1.3,,360.0,1.0,interval,1.3,3400.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Indonesia,Peranakan Etawah,Goat|Indonesia|Peranakan Etawah,1.5,1.3,0.11,60000.0,female,2750.0,1.1,,240.0,1.5,interval,1.7,4600.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Ankara,Goat|Türkiye|Ankara,1.4,1.3,0.1,35000.0,female,2600.0,1.13,,365.0,1.0,interval,1.1,2900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Luguru,Goat|United Republic of Tanzania|Luguru,1.5,1.3,0.099,42000.0,female,2150.0,1.3,,302.0,1.2,interval,1.6,3400.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Bermeya,Goat|Spain|Bermeya,1.5,1.2,0.093,54000.0,female,3250.0,1.25,,365.0,1.0,interval,1.2,4100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Blanca Celtibérica,Goat|Spain|Blanca Celtibérica,1.4,1.2,0.09,50000.0,female,2599.9999999999995,1.2,,300.0,1.2,interval,1.5,3800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Saanen,Goat|Brazil|Saanen,1.5,1.2,0.088,70000.0,female,2650.0,2.0,,394.0,0.93,interval,1.9,4900.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Marota,Goat|Brazil|Marota,1.4,1.2,0.084,30000.0,female,1700.0000000000002,1.5,,370.0,0.99,interval,1.5,2500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Caninde,Goat|Brazil|Caninde,1.3,1.2,0.075,30000.0,female,1800.0,1.5,,400.0,0.91,interval,1.4,2500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Repartida,Goat|Brazil|Repartida,1.3,1.2,0.074,30000.0,female,1750.0,1.5,,390.0,0.94,interval,1.4,2500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Pinzgauer Strahlenziege,Goat|Austria|Pinzgauer Strahlenziege,1.4,1.2,0.072,60000.0,female,2100.0,2.0,,365.0,1.0,interval,2.0,4200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Gogo,Goat|United Republic of Tanzania|Gogo,1.3,1.1,0.049,28000.0,female,1250.0,1.3,,270.0,1.4,interval,1.8,2200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Steirische Scheckenziege,Goat|Austria|Steirische Scheckenziege,1.3,1.1,0.049,55000.0,female,2000.0,1.86,,365.0,1.0,interval,1.9,3700.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Blobe Ziege,Goat|Austria|Blobe Ziege,1.3,1.1,0.045,65000.0,female,2100.0,2.0,,365.0,1.0,interval,2.0,4200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Anglo-Nubian,Goat|Malaysia|Anglo-Nubian,1.3,1.1,0.029,60000.0,female,3500.0,1.43,,480.0,0.76,interval,1.1,3800.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Pare White,Goat|United Republic of Tanzania|Pare White,1.2,1.1,0.024,27000.0,female,1150.0,1.2,,250.0,1.5,interval,1.8,2000.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Gurgueia,Goat|Brazil|Gurgueia,1.2,1.1,0.023,35000.0,female,1799.9999999999998,1.5,,400.0,0.91,interval,1.4,2500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Kıl Keçi,Goat|Türkiye|Kıl Keçi,1.2,1.0,0.02,50000.0,female,2940.0,1.1,,365.0,1.0,interval,1.1,3200.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Alpine,Goat|Malaysia|Alpine,1.1,0.97,-0.013,60000.0,female,3450.0,1.0,,365.0,1.0,interval,1.0,3400.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Azul,Goat|Brazil|Azul,1.1,0.95,-0.022,40000.0,female,1799.9999999999998,1.5,,400.0,0.91,interval,1.4,2500.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Kenya,Somali,Goat|Kenya|Somali,1.1,0.92,-0.036,35000.0,female,2400.0,1.06,,432.0,0.84,interval,0.9,2100.0
-Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Pfauenziege,Goat|Austria|Pfauenziege,1.0,0.88,-0.053,55000.0,female,2100.0,1.4,,365.0,1.0,interval,1.4,2900.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Republic of Korea,Jersey,Cattle|Republic of Korea|Jersey,3.3,2.5,0.39,385000.0,female,27200.0,1.5,,400.0,0.91,interval,1.4,37000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Mongolia,Hereford,Cattle|Mongolia|Hereford,3.0,2.2,0.34,544000.0,female,36000.0,1.0,,300.0,1.2,interval,1.2,44000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Niger,Azawak,Cattle|Niger|Azawak,2.7,2.1,0.31,292000.0,female,22785.0,1.0,,330.0,1.1,interval,1.1,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Mongolia,Kazakh white head,Cattle|Mongolia|Kazakh white head,2.7,2.0,0.3,550000.0,female,32500.0,1.0,,300.0,1.2,interval,1.2,40000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Pustertaler Sprinzen,Cattle|Austria|Pustertaler Sprinzen,2.6,1.9,0.27,700000.0,female,45000.0,1.0,,365.0,1.0,interval,1.0,45000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Binjharpuri,Cattle|India|Binjharpuri,2.3,1.8,0.25,207050.0,female,18625.0,1.0,,410.0,0.89,interval,0.89,17000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Iceland,Icelandic,Cattle|Iceland|Icelandic,2.4,1.8,0.25,470000.0,female,33500.0,1.0,,390.0,0.94,interval,0.94,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Marchigiana,Cattle|Brazil|Marchigiana,2.4,1.8,0.25,600000.0,female,41000.0,1.0,,395.0,0.92,interval,0.92,38000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Pinzgauer,Cattle|Austria|Pinzgauer,2.4,1.7,0.24,650000.0,female,43500.0,1.0,,398.0,0.92,interval,0.92,40000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Mongolia,Black and White,Cattle|Mongolia|Black and White,2.4,1.7,0.24,650000.0,female,32500.0,1.0,,300.0,1.2,interval,1.2,40000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Limousin,Cattle|Brazil|Limousin,2.4,1.7,0.24,650000.0,female,40500.0,1.0,,375.0,0.97,interval,0.97,39000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Galloway,Cattle|Austria|Galloway,2.3,1.7,0.23,470000.0,female,30000.0,1.0,,365.0,1.0,interval,1.0,30000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Red Poll,Cattle|Brazil|Red Poll,2.3,1.7,0.23,500000.0,female,36500.0,1.0,,425.0,0.86,interval,0.86,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Ayrshire,Cattle|Brazil|Ayrshire,2.3,1.7,0.23,550000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Bolivia (Plurinational State of),Saavedreño,Cattle|Bolivia (Plurinational State of)|Saavedreño,2.2,1.7,0.22,425000.0,female,30400.0,1.0,,405.0,0.9,interval,0.9,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Canchim,Cattle|Brazil|Canchim,2.3,1.7,0.22,550000.0,female,36000.0,1.0,,395.0,0.92,interval,0.92,33000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Holstein,Cattle|Ukraine|Holstein,2.3,1.7,0.22,650000.0,female,42500.0,1.0,,410.0,0.89,interval,0.89,38000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Volinian Beef,Cattle|Ukraine|Volinian Beef,2.2,1.6,0.22,525000.0,female,30000.0,1.0,,345.0,1.1,interval,1.1,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Swiss,Cattle|Ukraine|Swiss,2.2,1.6,0.22,550000.0,female,36500.0,1.0,,405.0,0.9,interval,0.9,33000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Flemish,Cattle|Brazil|Flemish,2.3,1.6,0.21,750000.0,female,45000.0,1.0,,395.0,0.92,interval,0.92,42000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ayrshire,Cattle|Ukraine|Ayrshire,2.2,1.6,0.21,500000.0,female,30000.0,1.0,,365.0,1.0,interval,1.0,30000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Nelore,Cattle|Malaysia|Nelore,2.2,1.6,0.21,400000.0,female,29000.0,1.0,,420.0,0.87,interval,0.87,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Crioulo Lageano,Cattle|Brazil|Crioulo Lageano,2.2,1.6,0.21,430000.0,female,29000.0,1.0,,397.0,0.92,interval,0.92,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Hereford,Cattle|Slovakia|Hereford,2.2,1.6,0.21,550000.0,female,33500.0,1.0,,380.0,0.96,interval,0.96,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Tux-Zillertaler,Cattle|Austria|Tux-Zillertaler,2.2,1.6,0.2,550000.0,female,36500.0,1.0,,416.0,0.88,interval,0.88,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Aberdeen Angus,Cattle|Slovakia|Aberdeen Angus,2.2,1.6,0.2,600000.0,female,35500.0,1.0,,380.0,0.96,interval,0.96,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Dinamarquesa Vermelha,Cattle|Brazil|Dinamarquesa Vermelha,2.2,1.6,0.2,675000.0,female,40000.0,1.0,,395.0,0.92,interval,0.92,37000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Slovenský strakatý,Cattle|Slovakia|Slovenský strakatý,2.2,1.6,0.19,650000.0,female,40500.0,1.0,,414.0,0.88,interval,0.88,36000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Poland,Polska czerwona (RP),Cattle|Poland|Polska czerwona (RP),2.1,1.6,0.19,500000.0,female,33500.0,1.0,,421.0,0.87,interval,0.87,29000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Piemontese,Cattle|Slovakia|Piemontese,2.1,1.6,0.19,600000.0,female,36500.0,1.0,,400.0,0.91,interval,0.91,33000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Österreichisches Braunvieh,Cattle|Austria|Österreichisches Braunvieh,2.1,1.6,0.19,650000.0,female,40300.0,1.0,,415.0,0.88,interval,0.88,35000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Maine Anjou,Cattle|Brazil|Maine Anjou,2.2,1.6,0.19,850000.0,female,49000.0,1.0,,410.0,0.89,interval,0.89,44000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ukrainian Whiteheaded,Cattle|Ukraine|Ukrainian Whiteheaded,2.1,1.5,0.19,475000.0,female,28000.0,1.0,,370.0,0.99,interval,0.99,28000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Beef Simmental,Cattle|Slovakia|Beef Simmental,2.1,1.5,0.19,670000.0,female,37500.0,1.0,,380.0,0.96,interval,0.96,36000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Australian Milking Zebu,Cattle|Malaysia|Australian Milking Zebu,2.0,1.5,0.19,380000.0,female,26500.0,1.0,,420.0,0.87,interval,0.87,23000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Holsteinské,Cattle|Slovakia|Holsteinské,2.1,1.5,0.19,630000.0,female,41000.0,1.0,,438.0,0.83,interval,0.83,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pitangueiras,Cattle|Brazil|Pitangueiras,2.1,1.5,0.18,550000.0,female,34000.0,1.0,,409.0,0.89,interval,0.89,30000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Motu,Cattle|India|Motu,1.9,1.5,0.18,137260.0,female,11840.0,1.0,,422.0,0.86,interval,0.86,10000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Viet Nam,Bo Vang,Cattle|Viet Nam|Bo Vang,1.9,1.5,0.18,175000.0,female,14500.0,1.0,,430.0,0.85,interval,0.85,12000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Fleckvieh,Cattle|Austria|Fleckvieh,2.1,1.5,0.17,800000.0,female,42750.0,1.0,,392.0,0.93,interval,0.93,40000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Simbrasil,Cattle|Brazil|Simbrasil,2.0,1.5,0.17,650000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Mafriwal,Cattle|Malaysia|Mafriwal,2.0,1.5,0.17,450000.0,female,29000.0,1.0,,420.0,0.87,interval,0.87,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Czechia,Ceska Cervinka,Cattle|Czechia|Ceska Cervinka,2.0,1.5,0.17,520000.0,female,28500.0,1.0,,370.0,0.99,interval,0.99,28000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Bonsmara,Cattle|South Africa|Bonsmara,2.0,1.5,0.16,618000.0,female,35500.0,1.0,,407.0,0.9,interval,0.9,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Charolês,Cattle|Brazil|Charolês,2.0,1.5,0.16,850000.0,female,43500.0,1.0,,389.0,0.94,interval,0.94,41000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Bonsmara,Cattle|Brazil|Bonsmara,2.0,1.4,0.16,600000.0,female,33000.0,1.0,,389.0,0.94,interval,0.94,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pinzgauer,Cattle|Brazil|Pinzgauer,2.0,1.4,0.16,670000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Slovenský pinzgauský,Cattle|Slovakia|Slovenský pinzgauský,2.0,1.4,0.16,580000.0,female,33500.0,1.0,,406.0,0.9,interval,0.9,30000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Devon,Cattle|Brazil|Devon,2.0,1.4,0.16,500000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Braford,Cattle|Brazil|Braford,2.0,1.4,0.16,650000.0,female,35000.0,1.0,,389.0,0.94,interval,0.94,33000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pantaneiro,Cattle|Brazil|Pantaneiro,1.9,1.4,0.15,300000.0,female,23000.0,1.0,,472.0,0.77,interval,0.77,18000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Republic of Korea,NIAS-Hanwoo,Cattle|Republic of Korea|NIAS-Hanwoo,1.9,1.4,0.15,430000.0,female,25800.0,1.0,,400.0,0.91,interval,0.91,24000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Swiss Brown,Cattle|Slovakia|Swiss Brown,2.0,1.4,0.15,630000.0,female,39000.0,1.0,,449.0,0.81,interval,0.81,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Limousine,Cattle|Slovakia|Limousine,2.0,1.4,0.15,650000.0,female,35000.0,1.0,,395.0,0.92,interval,0.92,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Simmental,Cattle|Brazil|Simmental,2.0,1.4,0.15,675000.0,female,36000.0,1.0,,395.0,0.92,interval,0.92,33000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ukrainian Grey,Cattle|Ukraine|Ukrainian Grey,1.9,1.4,0.15,500000.0,female,27000.0,1.0,,375.0,0.97,interval,0.97,26000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Blonel,Cattle|Brazil|Blonel,1.9,1.4,0.15,625000.0,female,33500.0,1.0,,395.0,0.92,interval,0.92,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Lincoln Red,Cattle|Brazil|Lincoln Red,1.9,1.4,0.14,700000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Blonde D'aquitaine,Cattle|Slovakia|Blonde D'aquitaine,1.9,1.4,0.14,750000.0,female,37000.0,1.0,,380.0,0.96,interval,0.96,36000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Salers,Cattle|Brazil|Salers,1.9,1.4,0.14,750000.0,female,36500.0,1.0,,376.0,0.97,interval,0.97,35000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Hereford,Cattle|Brazil|Hereford,1.9,1.4,0.14,650000.0,female,33500.0,1.0,,389.0,0.94,interval,0.94,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Charolais,Cattle|Slovakia|Charolais,1.9,1.4,0.14,750000.0,female,38500.0,1.0,,400.0,0.91,interval,0.91,35000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Nguni,Cattle|South Africa|Nguni,1.9,1.4,0.14,476000.0,female,27000.0,1.0,,400.0,0.91,interval,0.91,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Chianina,Cattle|Brazil|Chianina,1.9,1.4,0.14,825000.0,female,47000.0,1.0,,457.0,0.8,interval,0.8,38000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Dagri,Cattle|India|Dagri,1.7,1.4,0.13,169630.0,female,14875.0,1.0,,500.0,0.73,interval,0.73,11000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,South Devon,Cattle|Brazil|South Devon,1.9,1.4,0.13,650000.0,female,33500.0,1.0,,395.0,0.92,interval,0.92,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Shorthorn,Cattle|Brazil|Shorthorn,1.9,1.4,0.13,650000.0,female,36000.0,1.0,,425.0,0.86,interval,0.86,31000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Holstein,Cattle|Brazil|Holstein,1.9,1.3,0.13,680000.0,female,34500.0,1.0,,395.0,0.92,interval,0.92,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Lavinia,Cattle|Brazil|Lavinia,1.8,1.3,0.13,500000.0,female,35000.0,1.0,,510.0,0.72,interval,0.72,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Portugal,Salers,Cattle|Portugal|Salers,1.9,1.3,0.13,700000.0,female,39000.0,1.0,,439.0,0.83,interval,0.83,32000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Brangus,Cattle|Brazil|Brangus,1.8,1.3,0.13,550000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Local Indian Dairy,Cattle|Malaysia|Local Indian Dairy,1.8,1.3,0.13,330000.0,female,20100.0,1.0,,408.0,0.89,interval,0.89,18000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Indubrasil,Cattle|Brazil|Indubrasil,1.8,1.3,0.13,520000.0,female,33500.0,1.0,,478.0,0.76,interval,0.76,26000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Normando,Cattle|Brazil|Normando,1.8,1.3,0.12,750000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Montenegro,Buša,Cattle|Montenegro|Buša,1.7,1.3,0.12,270000.0,female,15000.0,1.0,,365.0,1.0,interval,1.0,15000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Sindi,Cattle|Brazil|Sindi,1.7,1.3,0.11,415000.0,female,25500.0,1.0,,450.0,0.81,interval,0.81,21000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Hariana,Cattle|India|Hariana,1.7,1.3,0.11,325000.0,female,22500.0,1.0,,483.0,0.76,interval,0.76,17000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Bali Cattle,Cattle|Malaysia|Bali Cattle,1.7,1.3,0.11,300000.0,female,17000.0,1.0,,390.0,0.94,interval,0.94,16000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Aberdeen Angus,Cattle|Ukraine|Aberdeen Angus,1.7,1.3,0.099,550000.0,female,26000.0,1.0,,377.0,0.97,interval,0.97,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Sahiwal,Cattle|Malaysia|Sahiwal,1.7,1.3,0.098,350000.0,female,22250.0,1.0,,460.0,0.79,interval,0.79,18000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Sahiwal,Cattle|India|Sahiwal,1.6,1.2,0.092,327000.0,female,21500.0,1.0,,475.0,0.77,interval,0.77,17000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Poland,Polska czarno-biała (ZB),Cattle|Poland|Polska czarno-biała (ZB),1.7,1.2,0.09,620000.0,female,32500.0,1.0,,438.0,0.83,interval,0.83,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Afrikaner,Cattle|South Africa|Afrikaner,1.7,1.2,0.079,640000.0,female,33000.0,1.0,,445.0,0.82,interval,0.82,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Spain,Tudanca,Cattle|Spain|Tudanca,1.6,1.2,0.079,450000.0,female,22500.0,1.0,,400.0,0.91,interval,0.91,21000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Aberdeen Angus,Cattle|Brazil|Aberdeen Angus,1.6,1.2,0.07,650000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Holstein Friesian,Cattle|Malaysia|Holstein Friesian,1.6,1.2,0.063,500000.0,female,26500.0,1.0,,450.0,0.81,interval,0.81,21000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Brahman,Cattle|Brazil|Brahman,1.6,1.1,0.059,695000.0,female,34000.0,1.0,,450.0,0.81,interval,0.81,28000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Tabapua,Cattle|Brazil|Tabapua,1.5,1.1,0.046,640000.0,female,32000.0,1.0,,466.0,0.78,interval,0.78,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Khariar,Cattle|India|Khariar,1.4,1.1,0.045,156000.0,female,11675.0,1.0,,512.0,0.71,interval,0.71,8300.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Himachali Pahari,Cattle|India|Himachali Pahari,1.4,1.1,0.042,185580.0,female,14149.999999999998,1.0,,546.0,0.67,interval,0.67,9500.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Cheurfa,Cattle|Algeria|Cheurfa,1.4,1.1,0.041,200000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Gir,Cattle|Brazil|Gir,1.5,1.1,0.032,520000.0,female,26500.0,1.0,,468.0,0.78,interval,0.78,21000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Mocho Nacional,Cattle|Brazil|Mocho Nacional,1.5,1.1,0.03,500000.0,female,30000.0,1.0,,549.0,0.66,interval,0.66,20000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Blonde d'Aquitaine,Cattle|Brazil|Blonde d'Aquitaine,1.5,1.1,0.025,850000.0,female,33500.0,1.0,,410.0,0.89,interval,0.89,30000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Nagori,Cattle|India|Nagori,1.4,1.0,0.01,318000.0,female,16900.0,1.0,,461.0,0.79,interval,0.79,13000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Guzerá,Cattle|Brazil|Guzerá,1.4,1.0,0.0025,660000.0,female,31000.0,1.0,,487.0,0.75,interval,0.75,23000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Galloway,Cattle|Brazil|Galloway,1.4,0.99,-0.0029,700000.0,female,26000.0,1.0,,395.0,0.92,interval,0.92,24000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Nelore,Cattle|Brazil|Nelore,1.4,0.98,-0.0079,735000.0,female,31500.0,1.0,,466.0,0.78,interval,0.78,25000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Thutho,Cattle|India|Thutho,1.3,0.98,-0.01,280000.0,female,15200.0,1.0,,480.0,0.76,interval,0.76,12000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Girolando,Cattle|Brazil|Girolando,1.4,0.97,-0.014,800000.0,male,31000.0,1.0,,435.0,0.84,interval,0.84,26000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Guelmoise,Cattle|Algeria|Guelmoise,1.2,0.94,-0.027,245000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Zambia,Barotse,Cattle|Zambia|Barotse,1.2,0.85,-0.07,455000.0,female,25000.0,1.0,,620.0,0.59,interval,0.59,15000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Chélifienne,Cattle|Algeria|Chélifienne,1.1,0.84,-0.075,282000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Shweta Kapila,Cattle|India|Shweta Kapila,0.97,0.74,-0.13,276600.0,female,10600.0,1.0,,446.4,0.82,interval,0.82,8700.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Sétifienne,Cattle|Algeria|Sétifienne,0.75,0.58,-0.24,273000.0,female,10000.0,1.0,,547.0,0.67,interval,0.67,6700.0
-Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,PODA THURPU,Cattle|India|PODA THURPU,0.49,0.33,-0.48,2085000.0,female,18310.000000000004,1.0,,358.8,1.0,interval,1.0,19000.0
+order,family,genus,binomial,group,country,breed,record_id,ratio_vs_ODR,ratio_vs_phylo_RMA,log10_ratio_vs_phylo_RMA,qc_flags,adult_mass_g,adult_mass_source,neonate_mass_g,litter_size,litters_per_year_reported,interbirth_interval_d,litters_per_year,litters_per_year_source,young_per_year,young_mass_rate_g_per_yr
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Jeju Gilgal Black Pig,Pig|Republic of Korea|Jeju Gilgal Black Pig,7.8,6.3,0.8,,104000.0,female,1300.0,10.7,,147.0,2.5,interval,27.0,35000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Moura,Pig|Brazil|Moura,7.5,6.2,0.79,template_interval,89000.0,female,1750.0,7.0,,150.0,2.4,interval,17.0,30000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Ecuador,CERDO CRIOLLO CHIMBORAZO,Pig|Ecuador|CERDO CRIOLLO CHIMBORAZO,6.6,5.7,0.76,heavy_litter,46000.0,female,1119.0,6.0,,149.0,2.4,interval,15.0,16000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Jadoni,Pig|Republic of Korea|Jadoni,6.6,5.2,0.72,,160000.0,female,1450.0,11.5,,152.0,2.4,interval,28.0,40000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Large White Yorkshire,Pig|Malaysia|Large White Yorkshire,5.6,4.4,0.65,,170000.0,female,1700.0,10.0,,174.0,2.1,interval,21.0,36000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Sorocaba,Pig|Brazil|Sorocaba,5.3,4.4,0.64,template_interval,90000.0,female,1100.0,8.0,,150.0,2.4,interval,19.0,21000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Landrace,Pig|Malaysia|Landrace,5.5,4.3,0.64,,170000.0,female,1650.0,10.0,,174.0,2.1,interval,21.0,35000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Austria,Landrasse,Pig|Austria|Landrasse,5.5,4.2,0.62,,265000.0,female,1800.0,12.0,,166.0,2.2,interval,26.0,47000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Malaysia,Duroc,Pig|Malaysia|Duroc,5.3,4.1,0.62,,200000.0,female,1800.0,9.5,,166.0,2.2,interval,21.0,38000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Piau,Pig|Brazil|Piau,5.1,4.1,0.62,template_interval,120000.0,female,1150.0,9.0,,150.0,2.4,interval,22.0,25000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Monteiro,Pig|Brazil|Monteiro,4.5,3.9,0.59,,45000.0,female,900.0,6.0,,180.0,2.0,interval,12.0,11000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Bulgaria,Danish Landrace,Pig|Bulgaria|Danish Landrace,4.9,3.8,0.58,,220000.0,female,1400.0,11.7,,162.0,2.3,interval,26.0,37000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Negra Canaria,Pig|Spain|Negra Canaria,4.3,3.5,0.54,,130000.0,female,1275.0,8.0,,165.0,2.2,interval,18.0,23000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Mexico,Ts´üdi Xirgo,Pig|Mexico|Ts´üdi Xirgo,4.1,3.4,0.53,,92500.0,male,1050.0,8.0,,182.0,2.0,interval,16.0,17000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Sancheong Heukdwaeji,Pig|Republic of Korea|Sancheong Heukdwaeji,3.9,3.2,0.5,,110000.0,female,1000.0,9.0,,180.0,2.0,interval,18.0,18000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Canastra,Pig|Brazil|Canastra,3.8,3.2,0.5,template_interval,95000.0,female,1100.0,6.0,,150.0,2.4,interval,15.0,16000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Tatú,Pig|Brazil|Tatú,3.7,3.1,0.49,template_interval,75000.0,female,775.0,7.0,,150.0,2.4,interval,17.0,13000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Caruncho,Pig|Brazil|Caruncho,3.8,3.1,0.49,template_interval,80000.0,female,950.0,6.0,,150.0,2.4,interval,15.0,14000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Chato Murciano,Pig|Spain|Chato Murciano,3.7,2.9,0.47,,145000.0,female,1500.0,8.0,,210.0,1.7,interval,14.0,21000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Nilo,Pig|Brazil|Nilo,3.5,2.9,0.46,template_interval,100000.0,female,900.0,7.0,,150.0,2.4,interval,17.0,15000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Portugal,Malhado de Alcobaça,Pig|Portugal|Malhado de Alcobaça,3.7,2.8,0.45,,212000.0,female,1320.0,9.5,,169.0,2.2,interval,21.0,27000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Porco Celta,Pig|Spain|Porco Celta,3.5,2.7,0.44,,155000.0,female,1175.0,9.6,,201.0,1.8,interval,17.0,20000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Pirapitinga,Pig|Brazil|Pirapitinga,3.3,2.7,0.43,template_interval,110000.0,female,900.0,7.0,,150.0,2.4,interval,17.0,15000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Linia 990,Pig|Poland|Linia 990,3.4,2.6,0.41,,275000.0,female,1500.0,9.3,,168.0,2.2,interval,20.0,30000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Thuoc Nhieu,Pig|Viet Nam|Thuoc Nhieu,3.0,2.5,0.39,,95000.0,female,649.9999999999999,9.5,,180.0,2.0,interval,19.0,13000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Porc Negre Mallorquí,Pig|Spain|Porc Negre Mallorquí,2.9,2.3,0.37,,120000.0,female,1000.0,7.0,,180.0,2.0,interval,14.0,14000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Spain,Gochu Asturcelta,Pig|Spain|Gochu Asturcelta,2.9,2.2,0.35,,200000.0,female,1399.0,8.0,,200.0,1.8,interval,15.0,20000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Puławska,Pig|Poland|Puławska,2.9,2.2,0.35,,265000.0,female,1200.0000000000002,11.0,,190.0,1.9,interval,21.0,25000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Lang Hong,Pig|Viet Nam|Lang Hong,2.6,2.2,0.35,,58000.0,female,480.0,11.0,,250.0,1.5,interval,16.0,7700.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Ba Xuyen,Pig|Viet Nam|Ba Xuyen,2.7,2.2,0.34,,125000.0,female,760.0,9.0,,180.0,2.0,interval,18.0,14000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Republic of Korea,Korean native pig Chungcheongbuk-do strain,Pig|Republic of Korea|Korean native pig Chungcheongbuk-do strain,2.6,2.1,0.33,,100000.0,female,800.0,7.0,,180.0,2.0,interval,14.0,11000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Muong Te,Pig|Viet Nam|Muong Te,2.4,2.0,0.31,,51820.0,female,500.0,7.54,,212.0,1.7,interval,13.0,6500.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,H'mong,Pig|Viet Nam|H'mong,2.3,1.9,0.29,,52060.0,female,530.0,7.22,,227.5,1.6,interval,12.0,6100.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Brazil,Canastrão,Pig|Brazil|Canastrão,2.4,1.9,0.28,template_interval,180000.0,female,1100.0,6.0,,150.0,2.4,interval,15.0,16000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Tap Na,Pig|Viet Nam|Tap Na,2.3,1.9,0.28,,57980.0,female,520.0,7.3,,210.0,1.7,interval,13.0,6600.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Hung,Pig|Viet Nam|Hung,2.2,1.9,0.28,,56260.0,female,515.0,7.32,,214.5,1.7,interval,12.0,6400.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Meo,Pig|Viet Nam|Meo,2.2,1.9,0.27,,50540.0,female,495.0,7.0,,217.5,1.7,interval,12.0,5800.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,India,Niang Megha,Pig|India|Niang Megha,2.1,1.8,0.25,,68000.0,female,655.0,6.09,,207.05,1.8,interval,11.0,7000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Poland,Złotnicka Pstra,Pig|Poland|Złotnicka Pstra,1.6,1.3,0.099,,240000.0,female,750.0,9.57,,199.0,1.8,interval,18.0,13000.0
+Artiodactyla,Suidae,Sus,Sus scrofa,Pig,Viet Nam,Muong Khuong,Pig|Viet Nam|Muong Khuong,1.3,1.0,0.014,,100000.0,female,700.0,6.0,,280.0,1.3,interval,7.8,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,INRA 401,Sheep|France|INRA 401,4.2,3.5,0.55,heavy_litter,70000.0,female,4500.0,2.242,,260.0,1.4,interval,3.1,14000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Dorper,Sheep|Brazil|Dorper,4.1,3.4,0.53,template_interval,75000.0,female,4750.0,2.0,,240.0,1.5,interval,3.0,14000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Merina,Sheep|Spain|Merina,3.4,2.8,0.45,,73000.0,female,4500.0,1.4,,195.0,1.9,interval,2.6,12000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Crioula,Sheep|Brazil|Crioula,3.2,2.8,0.44,template_interval,42000.0,female,3250.0,1.5,,240.0,1.5,interval,2.3,7400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Bolivia (Plurinational State of),Criollo,Sheep|Bolivia (Plurinational State of)|Criollo,3.1,2.8,0.44,,26100.0,female,2800.0,1.2,,240.0,1.5,interval,1.8,5100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Blackhead Persian,Sheep|United Republic of Tanzania|Blackhead Persian,3.1,2.7,0.44,,30000.0,female,3000.0,1.4,,270.0,1.4,interval,1.9,5700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Rabo Largo,Sheep|Brazil|Rabo Largo,3.1,2.7,0.43,template_interval,35000.0,female,2850.0,1.5,,250.0,1.5,interval,2.2,6200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Ideal,Sheep|Brazil|Ideal,3.1,2.6,0.41,,60000.0,female,3400.0,2.0,,270.0,1.4,interval,2.7,9200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Sjeviot,Sheep|Norway|Sjeviot,3.1,2.6,0.41,template_interval;heavy_litter,67000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Churra,Sheep|Spain|Churra,3.0,2.5,0.4,template_interval,65000.0,female,3655.000000000001,1.48,,210.0,1.7,interval,2.6,9400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Ile de France,Sheep|Brazil|Ile de France,3.0,2.5,0.39,template_interval,80000.0,female,3750.0,2.0,,250.0,1.5,interval,2.9,11000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Ethiopia,Horro,Sheep|Ethiopia|Horro,2.8,2.4,0.39,,38200.0,female,2900.0,1.35,,234.0,1.6,interval,2.1,6100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Manchega,Sheep|Spain|Manchega,2.9,2.4,0.38,template_interval,75000.0,female,4490.0,1.5,,240.0,1.5,interval,2.3,10000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Santa Ines,Sheep|Brazil|Santa Ines,2.8,2.4,0.37,template_interval,75000.0,female,3300.0,2.0,,240.0,1.5,interval,3.0,10000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Rygja,Sheep|Norway|Rygja,2.8,2.4,0.37,template_interval,75000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Malaysia,Barbados Blackbelly,Sheep|Malaysia|Barbados Blackbelly,2.7,2.3,0.37,,40000.0,female,2300.0,1.8,,250.0,1.5,interval,2.6,6000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Steigar,Sheep|Norway|Steigar,2.8,2.3,0.36,template_interval,77000.0,female,5000.0,2.0,,365.0,1.0,interval,2.0,10000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Sukuma,Sheep|United Republic of Tanzania|Sukuma,2.6,2.3,0.36,,30000.0,female,1600.0,2.2,,270.0,1.4,interval,3.0,4800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Portugal,Churra da Terra Quente,Sheep|Portugal|Churra da Terra Quente,2.7,2.3,0.36,,60000.0,female,3350.0,2.0,,300.0,1.2,interval,2.4,8200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Sakız,Sheep|Türkiye|Sakız,2.7,2.3,0.36,,52700.0,female,3000.0,2.0,,300.0,1.2,interval,2.4,7300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Grivette,Sheep|France|Grivette,2.7,2.3,0.35,,70000.0,female,4000.0,1.988,,320.0,1.1,interval,2.3,9100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Black Belly,Sheep|Brazil|Black Belly,2.6,2.3,0.35,,50000.0,female,3500.0,1.5,,276.0,1.3,interval,2.0,6900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Kasulu,Sheep|United Republic of Tanzania|Kasulu,2.5,2.2,0.35,,30000.0,female,2099.9999999999995,1.7,,280.0,1.3,interval,2.2,4700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Suffolk,Sheep|Brazil|Suffolk,2.7,2.2,0.35,template_interval,90000.0,female,3750.0,2.0,,250.0,1.5,interval,2.9,11000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Norsk pelssau,Sheep|Norway|Norsk pelssau,2.6,2.2,0.34,template_interval,62000.0,female,4000.0,2.0,,365.0,1.0,interval,2.0,8000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Poll Dorset,Sheep|Brazil|Poll Dorset,2.6,2.2,0.34,template_interval,78000.0,female,3250.0,2.0,,250.0,1.5,interval,2.9,9500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Norway,Gammelnorsk spaelsau,Sheep|Norway|Gammelnorsk spaelsau,2.6,2.2,0.34,template_interval,63000.0,female,4000.0,2.0,,365.0,1.0,interval,2.0,8000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Ripollesa,Sheep|Spain|Ripollesa,2.5,2.1,0.33,,50000.0,female,3900.0,1.3,,280.0,1.3,interval,1.7,6600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Hampshire,Sheep|Brazil|Hampshire,2.6,2.1,0.33,template_interval,80000.0,female,3250.0,2.0,,250.0,1.5,interval,2.9,9500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Żelaźnieńska,Sheep|Poland|Żelaźnieńska,2.5,2.1,0.33,template_interval,65000.0,female,4600.0,1.75,,365.0,1.0,interval,1.8,8000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Juraschaf,Sheep|Austria|Juraschaf,2.6,2.1,0.33,,83000.0,female,3950.0,2.0,,297.0,1.2,interval,2.5,9700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Texel,Sheep|Brazil|Texel,2.5,2.1,0.32,template_interval,85000.0,female,3350.0,2.0,,250.0,1.5,interval,2.9,9800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,East African Blackheaded,Sheep|United Republic of Tanzania|East African Blackheaded,2.4,2.1,0.32,,27500.0,female,2460.0,1.4,,310.0,1.2,interval,1.6,4100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Karagouniko,Sheep|Greece|Karagouniko,2.4,2.1,0.31,template_interval,57000.0,female,4850.0,1.45,,365.0,1.0,interval,1.4,7000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Polypay,Sheep|Brazil|Polypay,2.5,2.0,0.31,,85000.0,female,2750.0,2.0,,210.0,1.7,interval,3.5,9600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Zakynthos,Sheep|Greece|Zakynthos,2.5,2.0,0.31,template_interval,75000.0,female,4560.000000000001,1.9,,365.0,1.0,interval,1.9,8700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Frizarta,Sheep|Greece|Frizarta,2.4,2.0,0.31,template_interval,63300.0,female,4165.0,1.8,,365.0,1.0,interval,1.8,7500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karya,Sheep|Türkiye|Karya,2.3,2.0,0.3,template_interval,45500.0,female,4000.0,1.43,,365.0,1.0,interval,1.4,5700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Morada Nova,Sheep|Brazil|Morada Nova,2.3,2.0,0.3,template_interval,40000.0,female,2250.0,1.5,,240.0,1.5,interval,2.3,5100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Uhruska,Sheep|Poland|Uhruska,2.3,1.9,0.29,template_interval,65000.0,female,5250.0,1.4,,365.0,1.0,interval,1.4,7300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Romanovka,Sheep|Slovakia|Romanovka,2.2,1.9,0.28,template_interval,45000.0,female,2600.0,2.1,,365.0,1.0,interval,2.1,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Skopelos,Sheep|Greece|Skopelos,2.2,1.9,0.28,template_interval,51000.0,female,3750.0,1.6,,365.0,1.0,interval,1.6,6000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Somali Brasileiro,Sheep|Brazil|Somali Brasileiro,2.2,1.9,0.28,template_interval,42000.0,female,2350.0,1.5,,250.0,1.5,interval,2.2,5100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovenia,belokranjska pramenka,Sheep|Slovenia|belokranjska pramenka,2.2,1.9,0.28,,50000.0,female,4700.0,1.17,,341.0,1.1,interval,1.3,5900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Mali,Macina,Sheep|Mali|Macina,2.1,1.9,0.27,,31500.0,female,2700.0,1.03,,251.0,1.5,interval,1.5,4000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Netherlands (Kingdom of the),Texelaar,Sheep|Netherlands (Kingdom of the)|Texelaar,2.2,1.9,0.27,,70000.0,female,4100.0,1.83,,365.0,1.0,interval,1.8,7500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Lacaune,Sheep|Brazil|Lacaune,2.2,1.8,0.27,,75000.0,female,3000.0,2.0,,280.0,1.3,interval,2.6,7800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karacabey Merino,Sheep|Türkiye|Karacabey Merino,2.2,1.8,0.26,,72000.0,female,4400.0,1.4,,300.0,1.2,interval,1.7,7500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Polska owca górska,Sheep|Poland|Polska owca górska,2.1,1.8,0.25,,47000.0,female,4200.0,1.2,,350.0,1.0,interval,1.3,5300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Rava,Sheep|France|Rava,2.1,1.8,0.25,,67000.0,female,3500.0,1.614,,300.0,1.2,interval,2.0,6900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Akkaraman,Sheep|Türkiye|Akkaraman,2.1,1.8,0.25,template_interval,50000.0,female,4550.000000000001,1.2,,365.0,1.0,interval,1.2,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Pırlak,Sheep|Türkiye|Pırlak,2.0,1.8,0.24,template_interval,48000.0,female,3750.0,1.4,,365.0,1.0,interval,1.4,5200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Cariri,Sheep|Brazil|Cariri,2.0,1.7,0.24,template_interval,45000.0,female,2250.0,1.5,,250.0,1.5,interval,2.2,4900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Burkina Faso,Mossi,Sheep|Burkina Faso|Mossi,1.9,1.7,0.24,,25800.0,female,2175.0,1.02,,255.0,1.4,interval,1.5,3200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Romney Marsh,Sheep|Brazil|Romney Marsh,2.0,1.7,0.23,template_interval,70000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Zom,Sheep|Türkiye|Zom,2.0,1.7,0.23,template_interval,46000.0,female,4200.0,1.17,,365.0,1.0,interval,1.2,4900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Czechia,Bergschaf,Sheep|Czechia|Bergschaf,2.0,1.7,0.23,template_interval,70000.0,female,3400.0,2.0,,365.0,1.0,interval,2.0,6800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Niger,Bali-Bali,Sheep|Niger|Bali-Bali,1.9,1.7,0.23,,40000.0,female,3300.0,1.09,,300.0,1.2,interval,1.3,4400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Koridel,Sheep|Poland|Koridel,2.0,1.7,0.23,template_interval,65000.0,female,4250.0,1.5,,365.0,1.0,interval,1.5,6400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Tahirova,Sheep|Türkiye|Tahirova,2.0,1.7,0.22,template_interval,57000.0,female,3600.0,1.58,,365.0,1.0,interval,1.6,5700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Vychodofrízska,Sheep|Slovakia|Vychodofrízska,2.0,1.7,0.22,template_interval,65000.0,female,3500.0,1.8,,365.0,1.0,interval,1.8,6300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Anadolu Merinosu,Sheep|Türkiye|Anadolu Merinosu,2.0,1.7,0.22,template_interval,55000.0,female,4250.0,1.3,,365.0,1.0,interval,1.3,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Sönmez,Sheep|Türkiye|Sönmez,2.0,1.7,0.22,template_interval,65000.0,female,3685.0,1.7,,365.0,1.0,interval,1.7,6300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Orta Anadolu Merinosu,Sheep|Türkiye|Orta Anadolu Merinosu,2.0,1.7,0.22,template_interval,61000.0,female,4250.0,1.4,,365.0,1.0,interval,1.4,6000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Iceland,Icelandic Leadersheep,Sheep|Iceland|Icelandic Leadersheep,1.9,1.6,0.21,,55000.0,female,3200.0,1.7,,365.0,1.0,interval,1.7,5400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Montenegro,Sjenicka rasa,Sheep|Montenegro|Sjenicka rasa,1.9,1.6,0.21,,75000.0,female,3750.0,1.25,,250.0,1.5,interval,1.8,6800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Çine Çaparı,Sheep|Türkiye|Çine Çaparı,1.9,1.6,0.21,template_interval,38000.0,female,3750.0,1.07,,365.0,1.0,interval,1.1,4000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hasak,Sheep|Türkiye|Hasak,1.8,1.5,0.19,template_interval,60000.0,female,4650.0,1.18,,365.0,1.0,interval,1.2,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Australian Merino,Sheep|Brazil|Australian Merino,1.9,1.5,0.19,template_interval,80000.0,female,2250.0,2.0,,240.0,1.5,interval,3.0,6800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Kenya,Masai,Sheep|Kenya|Masai,1.7,1.5,0.19,,32000.0,female,2700.0,1.05,,310.0,1.2,interval,1.2,3300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Türkgeldi,Sheep|Türkiye|Türkgeldi,1.8,1.5,0.18,template_interval,50000.0,female,3400.0,1.38,,365.0,1.0,interval,1.4,4700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Zimbabwe,Tswana,Sheep|Zimbabwe|Tswana,1.7,1.5,0.18,,31700.0,female,3200.0,1.02,,365.0,1.0,interval,1.0,3300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Boutsiko,Sheep|Greece|Boutsiko,1.7,1.5,0.18,template_interval,40000.0,female,3400.0,1.15,,365.0,1.0,interval,1.2,3900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Gökçeada,Sheep|Türkiye|Gökçeada,1.8,1.5,0.18,template_interval,48000.0,female,3750.0,1.2,,365.0,1.0,interval,1.2,4500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Viet Nam,Phan Rang sheep,Sheep|Viet Nam|Phan Rang sheep,1.7,1.5,0.18,,38900.0,female,2000.0,1.25,,240.0,1.5,interval,1.9,3800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Kıvırcık,Sheep|Türkiye|Kıvırcık,1.8,1.5,0.18,template_interval,50000.0,female,3850.0,1.2,,365.0,1.0,interval,1.2,4600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Czechia,Sumavka,Sheep|Czechia|Sumavka,1.8,1.5,0.17,template_interval,55000.0,female,3550.0,1.4,,365.0,1.0,interval,1.4,5000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Albania,Ruda,Sheep|Albania|Ruda,1.7,1.5,0.17,,50000.0,female,2250.0,1.2,,214.0,1.7,interval,2.0,4600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Tuj,Sheep|Türkiye|Tuj,1.7,1.5,0.17,template_interval,47000.0,female,3655.000000000001,1.2,,365.0,1.0,interval,1.2,4400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karakas,Sheep|Türkiye|Karakas,1.7,1.5,0.17,template_interval,45000.0,female,3699.999999999999,1.14,,365.0,1.0,interval,1.1,4200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Indonesia,Garut,Sheep|Indonesia|Garut,1.7,1.5,0.17,template_interval,37000.0,female,1400.0,1.7,,240.0,1.5,interval,2.6,3600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Botswana,Karakul,Sheep|Botswana|Karakul,1.7,1.5,0.17,,47500.0,female,3350.0,1.1,,308.0,1.2,interval,1.3,4400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Acıpayam,Sheep|Türkiye|Acıpayam,1.7,1.5,0.16,template_interval,60000.0,female,4000.0,1.3,,365.0,1.0,interval,1.3,5200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Latxa,Sheep|Spain|Latxa,1.7,1.5,0.16,template_interval,55000.0,female,4000.0,1.21,,365.0,1.0,interval,1.2,4800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Spain,Merina de Grazalema,Sheep|Spain|Merina de Grazalema,1.7,1.5,0.16,,67000.0,female,3905.0,1.4,,355.0,1.0,interval,1.4,5600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Wielkopolska,Sheep|Poland|Wielkopolska,1.7,1.4,0.15,template_interval,70000.0,female,4200.0,1.36,,365.0,1.0,interval,1.4,5700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Lacaune,Sheep|Slovakia|Lacaune,1.7,1.4,0.15,template_interval,70000.0,female,3350.0,1.7,,365.0,1.0,interval,1.7,5700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Kangal Akkaraman,Sheep|Türkiye|Kangal Akkaraman,1.7,1.4,0.15,template_interval,68000.0,female,4600.0,1.2,,365.0,1.0,interval,1.2,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Maasai,Sheep|United Republic of Tanzania|Maasai,1.6,1.4,0.15,,32000.0,female,2550.0,1.05,,320.0,1.1,interval,1.2,3100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Lesvos,Sheep|Greece|Lesvos,1.6,1.4,0.15,template_interval,50000.0,female,3750.0,1.15,,365.0,1.0,interval,1.2,4300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Gambia,West African Dwarf,Sheep|Gambia|West African Dwarf,1.5,1.4,0.14,,22500.0,female,1650.0,1.29,,338.0,1.1,interval,1.4,2300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Kalarritiko,Sheep|Greece|Kalarritiko,1.6,1.4,0.14,,45000.0,female,3250.0,1.2,,364.0,1.0,interval,1.2,3900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Merino,Sheep|Slovakia|Merino,1.6,1.4,0.14,template_interval,55000.0,female,3250.0,1.4,,365.0,1.0,interval,1.4,4600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Kenya,Blackhead Persian,Sheep|Kenya|Blackhead Persian,1.5,1.3,0.13,,31400.0,female,2410.0,1.04,,316.0,1.2,interval,1.2,2900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Katsika,Sheep|Greece|Katsika,1.6,1.3,0.13,template_interval,51000.0,female,3250.0,1.3,,365.0,1.0,interval,1.3,4200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Tiroler Bergschaf,Sheep|Austria|Tiroler Bergschaf,1.6,1.3,0.13,,90000.0,female,2150.0,2.0,,240.0,1.5,interval,3.0,6500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Ivesi,Sheep|Türkiye|Ivesi,1.6,1.3,0.13,template_interval,65000.0,female,4449.999999999999,1.14,,365.0,1.0,interval,1.1,5100.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Karagül,Sheep|Türkiye|Karagül,1.5,1.3,0.13,template_interval,38000.0,female,3200.0,1.04,,365.0,1.0,interval,1.0,3300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Suffolk,Sheep|Slovakia|Suffolk,1.6,1.3,0.12,template_interval,70000.0,female,3800.0,1.4,,365.0,1.0,interval,1.4,5300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Norduz,Sheep|Türkiye|Norduz,1.6,1.3,0.12,template_interval,60000.0,female,4279.999999999999,1.1,,365.0,1.0,interval,1.1,4700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Malya,Sheep|Türkiye|Malya,1.6,1.3,0.12,template_interval,58000.0,female,3800.0,1.2,,365.0,1.0,interval,1.2,4600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hasmer,Sheep|Türkiye|Hasmer,1.6,1.3,0.12,template_interval,63000.0,female,4050.0,1.2,,365.0,1.0,interval,1.2,4900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Pilioritiko,Sheep|Greece|Pilioritiko,1.5,1.3,0.12,template_interval,43000.0,female,3250.0,1.1,,365.0,1.0,interval,1.1,3600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Ramlıç,Sheep|Türkiye|Ramlıç,1.5,1.3,0.11,template_interval,63000.0,female,4234.999999999999,1.13,,365.0,1.0,interval,1.1,4800.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Brazil,Bergamasca,Sheep|Brazil|Bergamasca,1.6,1.3,0.11,,75000.0,female,3000.0,1.5,,300.0,1.2,interval,1.8,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Hamdani,Sheep|Türkiye|Hamdani,1.5,1.3,0.11,template_interval,58000.0,female,4300.000000000001,1.04,,365.0,1.0,interval,1.0,4500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Karakul Schaf,Sheep|Austria|Karakul Schaf,1.5,1.3,0.11,template_interval,45000.0,female,3300.0,1.1,,365.0,1.0,interval,1.1,3600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Güney Karaman,Sheep|Türkiye|Güney Karaman,1.5,1.3,0.11,template_interval,50000.0,female,3900.000000000001,1.01,,365.0,1.0,interval,1.0,3900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Ile de France,Sheep|Slovakia|Ile de France,1.5,1.3,0.1,template_interval,75000.0,female,3850.0,1.4,,365.0,1.0,interval,1.4,5400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Herik,Sheep|Türkiye|Herik,1.5,1.3,0.1,template_interval,47000.0,female,3400.0,1.1,,365.0,1.0,interval,1.1,3700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,France,Ouessant,Sheep|France|Ouessant,1.4,1.3,0.1,,13000.0,female,1300.0,1.05,,365.0,1.0,interval,1.0,1400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Berrichon du Cher,Sheep|Slovakia|Berrichon du Cher,1.5,1.3,0.099,template_interval,75000.0,female,3800.0,1.4,,365.0,1.0,interval,1.4,5300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Kamieniecka,Sheep|Poland|Kamieniecka,1.5,1.2,0.095,,65000.0,female,3300.0,1.37,,350.0,1.0,interval,1.4,4700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Dağlıç,Sheep|Türkiye|Dağlıç,1.4,1.2,0.094,template_interval,46000.0,female,3450.0,1.04,,365.0,1.0,interval,1.0,3600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Charollais,Sheep|Slovakia|Charollais,1.5,1.2,0.093,template_interval,80000.0,female,3800.0,1.45,,365.0,1.0,interval,1.4,5500.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Greece,Sarakatsaniko,Sheep|Greece|Sarakatsaniko,1.4,1.2,0.09,template_interval,41000.0,female,3250.0,1.0,,365.0,1.0,interval,1.0,3200.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Türkiye,Morkaraman,Sheep|Türkiye|Morkaraman,1.4,1.2,0.082,template_interval,53900.0,female,3730.0,1.06,,365.0,1.0,interval,1.1,4000.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Oxford down,Sheep|Slovakia|Oxford down,1.4,1.1,0.058,template_interval,90000.0,female,3850.0,1.45,,365.0,1.0,interval,1.4,5600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Montenegro,Pivska pramenka,Sheep|Montenegro|Pivska pramenka,1.4,1.1,0.056,,71000.0,female,3849.999999999999,1.15,,350.0,1.0,interval,1.2,4600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Somalia,Somali,Sheep|Somalia|Somali,1.3,1.1,0.053,,31700.0,female,2700.0,1.04,,420.0,0.87,interval,0.9,2400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Wrzosówka,Sheep|Poland|Wrzosówka,1.3,1.1,0.051,template_interval,36000.0,female,1500.0,1.79,,365.0,1.0,interval,1.8,2700.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Waldschaf,Sheep|Austria|Waldschaf,1.3,1.1,0.048,,47000.0,female,1500.0,1.8,,300.0,1.2,interval,2.2,3300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Slovakia,Zošľachtená valaška,Sheep|Slovakia|Zošľachtená valaška,1.3,1.1,0.036,template_interval,50000.0,female,3350.0,1.0,,365.0,1.0,interval,1.0,3400.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,United Republic of Tanzania,Tanzania Long-Tailed,Sheep|United Republic of Tanzania|Tanzania Long-Tailed,1.2,1.0,0.013,,26000.0,female,1350.0,1.2,,310.0,1.2,interval,1.4,1900.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Bhutan,Jakar,Sheep|Bhutan|Jakar,1.2,1.0,0.0092,template_interval,34000.0,male,2300.0,1.0,,360.0,1.0,interval,1.0,2300.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Austria,Lacaune,Sheep|Austria|Lacaune,0.73,0.6,-0.22,template_interval,75000.0,female,1600.0,1.6,,365.0,1.0,interval,1.6,2600.0
+Artiodactyla,Bovidae,Ovis,Ovis aries,Sheep,Poland,Leine,Sheep|Poland|Leine,0.62,0.52,-0.28,template_interval,67000.0,female,1450.0000000000002,1.4,,365.0,1.0,interval,1.4,2000.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Katjang,Goat|Malaysia|Katjang,3.4,3.1,0.49,heavy_litter,20000.0,female,1400.0,2.2,,240.0,1.5,interval,3.3,4700.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Oman,Dhofari,Goat|Oman|Dhofari,3.4,3.0,0.48,heavy_litter,28000.0,female,2900.0,1.4,,250.0,1.5,interval,2.0,5900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Malya,Goat|United Republic of Tanzania|Malya,2.9,2.5,0.4,,35000.0,female,2500.0,1.8,,280.0,1.3,interval,2.3,5900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,India,Berari,Goat|India|Berari,2.8,2.5,0.39,,36000.0,female,2410.0,1.6,,240.0,1.5,interval,2.4,5900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Ghana,West African Dwarf,Goat|Ghana|West African Dwarf,2.6,2.4,0.39,,15400.0,female,1320.0,1.62,,260.0,1.4,interval,2.3,3000.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Papua New Guinea,Papua New Guinea Goat,Goat|Papua New Guinea|Papua New Guinea Goat,2.6,2.3,0.36,,30000.0,female,2400.0,1.3,,238.0,1.5,interval,2.0,4800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Majorera,Goat|Spain|Majorera,2.6,2.3,0.36,template_interval;heavy_litter,40000.0,female,3300.0,1.8,,365.0,1.0,interval,1.8,5900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Newala,Goat|United Republic of Tanzania|Newala,2.6,2.3,0.36,template_interval,27000.0,female,1350.0,2.2,,250.0,1.5,interval,3.2,4300.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Bhuj,Goat|Brazil|Bhuj,2.7,2.3,0.36,,68000.0,female,3000.0,2.0,,246.0,1.5,interval,3.0,8900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Ujiji,Goat|United Republic of Tanzania|Ujiji,2.4,2.2,0.34,template_interval,27000.0,female,1350.0,2.1,,250.0,1.5,interval,3.1,4100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Halep,Goat|Türkiye|Halep,2.6,2.2,0.34,,55000.0,female,3600.0,1.6,,292.0,1.2,interval,2.0,7200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Jamnapari,Goat|Malaysia|Jamnapari,2.5,2.1,0.32,,65000.0,female,4000.0,1.25,,230.0,1.6,interval,2.0,7900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Alpine,Goat|Brazil|Alpine,2.3,1.9,0.29,,55000.0,female,2650.0,2.0,,299.0,1.2,interval,2.4,6500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Murciana,Goat|Brazil|Murciana,2.3,1.9,0.28,,52000.0,female,2500.0,2.0,,299.0,1.2,interval,2.4,6100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Czechia,Hneda kratkosrsta,Goat|Czechia|Hneda kratkosrsta,2.2,1.9,0.27,,50000.0,female,2900.0,2.0,,365.0,1.0,interval,2.0,5800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Slovenska sanska koza,Goat|Slovenia|Slovenska sanska koza,2.2,1.9,0.27,,60000.0,female,3700.0,1.8,,366.0,1.0,interval,1.8,6600.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Savanna,Goat|Brazil|Savanna,2.2,1.9,0.27,,65000.0,female,2900.0,2.0,,300.0,1.2,interval,2.4,7100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Anglo-Nubian,Goat|United Republic of Tanzania|Anglo-Nubian,2.2,1.9,0.27,template_interval,62000.0,female,2950.0,1.7,,270.0,1.4,interval,2.3,6800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Cyprus,Machaeras,Goat|Cyprus|Machaeras,2.1,1.8,0.26,,55000.0,female,3200.0,1.89,,365.0,1.0,interval,1.9,6000.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Bangladesh,Bengal,Goat|Bangladesh|Bengal,2.0,1.8,0.26,,26000.0,female,995.0,1.84,,200.0,1.8,interval,3.4,3300.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,American Alpine,Goat|Brazil|American Alpine,2.1,1.8,0.25,,60000.0,female,2650.0,2.0,,308.0,1.2,interval,2.4,6300.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Burska koza,Goat|Slovenia|Burska koza,2.1,1.8,0.25,,75000.0,female,3550.0,1.8,,313.0,1.2,interval,2.1,7500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Slovenia,Slovenska srnasta koza,Goat|Slovenia|Slovenska srnasta koza,2.0,1.7,0.23,,55000.0,female,3550.0,1.57,,364.0,1.0,interval,1.6,5600.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Boer,Goat|Malaysia|Boer,1.9,1.6,0.22,,55000.0,female,3500.0,1.5,,350.0,1.0,interval,1.6,5500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Anglo-Nubian,Goat|Brazil|Anglo-Nubian,1.9,1.6,0.22,,60000.0,female,2800.0,2.0,,350.0,1.0,interval,2.1,5800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Türk Saanen,Goat|Türkiye|Türk Saanen,1.8,1.6,0.19,template_interval,49000.0,female,2950.0,1.6,,365.0,1.0,interval,1.6,4700.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Bolivia (Plurinational State of),Criollo,Goat|Bolivia (Plurinational State of)|Criollo,1.7,1.5,0.19,,25800.0,female,2700.0,1.14,,396.0,0.92,interval,1.1,2800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Czechia,Bila kratkosrsta,Goat|Czechia|Bila kratkosrsta,1.8,1.5,0.18,,55000.0,female,2900.0,1.75,,365.0,1.0,interval,1.8,5100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Greece,Skopelos,Goat|Greece|Skopelos,1.8,1.5,0.18,,56000.0,female,3250.0,1.57,,365.0,1.0,interval,1.6,5100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Iceland,Icelandic goat,Goat|Iceland|Icelandic goat,1.7,1.4,0.16,,42000.0,female,3250.0,1.2,,365.0,1.0,interval,1.2,3900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Sukuma,Goat|United Republic of Tanzania|Sukuma,1.6,1.4,0.16,,30000.0,female,1700.0000000000002,1.4,,290.0,1.3,interval,1.8,3000.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Payoya,Goat|Spain|Payoya,1.7,1.4,0.16,,68000.0,female,3115.0,1.78,,360.0,1.0,interval,1.8,5600.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Toggenburg,Goat|Brazil|Toggenburg,1.7,1.4,0.16,,55000.0,female,2650.0,2.0,,407.0,0.9,interval,1.8,4800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Honamlı,Goat|Türkiye|Honamlı,1.7,1.4,0.15,template_interval,64000.0,female,3900.0,1.35,,365.0,1.0,interval,1.4,5300.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Boer,Goat|Brazil|Boer,1.7,1.4,0.14,,95000.0,female,2900.0,2.0,,300.0,1.2,interval,2.4,7100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Moxotó,Goat|Brazil|Moxotó,1.6,1.4,0.14,,35000.0,female,2100.0,1.5,,360.0,1.0,interval,1.5,3200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Saanen,Goat|United Republic of Tanzania|Saanen,1.6,1.3,0.13,,61000.0,female,2599.9999999999995,1.4,,275.0,1.3,interval,1.9,4800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Montenegro,Domaca Balkanska,Goat|Montenegro|Domaca Balkanska,1.5,1.3,0.12,,40000.0,female,2600.0,1.3,,360.0,1.0,interval,1.3,3400.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Indonesia,Peranakan Etawah,Goat|Indonesia|Peranakan Etawah,1.5,1.3,0.11,,60000.0,female,2750.0,1.1,,240.0,1.5,interval,1.7,4600.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Ankara,Goat|Türkiye|Ankara,1.4,1.3,0.1,template_interval,35000.0,female,2600.0,1.13,,365.0,1.0,interval,1.1,2900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Luguru,Goat|United Republic of Tanzania|Luguru,1.5,1.3,0.099,,42000.0,female,2150.0,1.3,,302.0,1.2,interval,1.6,3400.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Bermeya,Goat|Spain|Bermeya,1.5,1.2,0.093,template_interval,54000.0,female,3250.0,1.25,,365.0,1.0,interval,1.2,4100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Spain,Blanca Celtibérica,Goat|Spain|Blanca Celtibérica,1.4,1.2,0.09,,50000.0,female,2599.9999999999995,1.2,,300.0,1.2,interval,1.5,3800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Saanen,Goat|Brazil|Saanen,1.5,1.2,0.088,,70000.0,female,2650.0,2.0,,394.0,0.93,interval,1.9,4900.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Marota,Goat|Brazil|Marota,1.4,1.2,0.084,,30000.0,female,1700.0000000000002,1.5,,370.0,0.99,interval,1.5,2500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Caninde,Goat|Brazil|Caninde,1.3,1.2,0.075,template_interval,30000.0,female,1800.0,1.5,,400.0,0.91,interval,1.4,2500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Repartida,Goat|Brazil|Repartida,1.3,1.2,0.074,,30000.0,female,1750.0,1.5,,390.0,0.94,interval,1.4,2500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Pinzgauer Strahlenziege,Goat|Austria|Pinzgauer Strahlenziege,1.4,1.2,0.072,template_interval,60000.0,female,2100.0,2.0,,365.0,1.0,interval,2.0,4200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Gogo,Goat|United Republic of Tanzania|Gogo,1.3,1.1,0.049,template_interval,28000.0,female,1250.0,1.3,,270.0,1.4,interval,1.8,2200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Steirische Scheckenziege,Goat|Austria|Steirische Scheckenziege,1.3,1.1,0.049,template_interval,55000.0,female,2000.0,1.86,,365.0,1.0,interval,1.9,3700.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Blobe Ziege,Goat|Austria|Blobe Ziege,1.3,1.1,0.045,template_interval,65000.0,female,2100.0,2.0,,365.0,1.0,interval,2.0,4200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Anglo-Nubian,Goat|Malaysia|Anglo-Nubian,1.3,1.1,0.029,,60000.0,female,3500.0,1.43,,480.0,0.76,interval,1.1,3800.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,United Republic of Tanzania,Pare White,Goat|United Republic of Tanzania|Pare White,1.2,1.1,0.024,template_interval,27000.0,female,1150.0,1.2,,250.0,1.5,interval,1.8,2000.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Gurgueia,Goat|Brazil|Gurgueia,1.2,1.1,0.023,template_interval,35000.0,female,1799.9999999999998,1.5,,400.0,0.91,interval,1.4,2500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Türkiye,Kıl Keçi,Goat|Türkiye|Kıl Keçi,1.2,1.0,0.02,template_interval,50000.0,female,2940.0,1.1,,365.0,1.0,interval,1.1,3200.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Malaysia,Alpine,Goat|Malaysia|Alpine,1.1,0.97,-0.013,,60000.0,female,3450.0,1.0,,365.0,1.0,interval,1.0,3400.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Brazil,Azul,Goat|Brazil|Azul,1.1,0.95,-0.022,template_interval,40000.0,female,1799.9999999999998,1.5,,400.0,0.91,interval,1.4,2500.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Kenya,Somali,Goat|Kenya|Somali,1.1,0.92,-0.036,,35000.0,female,2400.0,1.06,,432.0,0.84,interval,0.9,2100.0
+Artiodactyla,Bovidae,Capra,Capra hircus,Goat,Austria,Pfauenziege,Goat|Austria|Pfauenziege,1.0,0.88,-0.053,template_interval,55000.0,female,2100.0,1.4,,365.0,1.0,interval,1.4,2900.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Republic of Korea,Jersey,Cattle|Republic of Korea|Jersey,3.3,2.5,0.39,,385000.0,female,27200.0,1.5,,400.0,0.91,interval,1.4,37000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Niger,Azawak,Cattle|Niger|Azawak,2.7,2.1,0.31,,292000.0,female,22785.0,1.0,,330.0,1.1,interval,1.1,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Pustertaler Sprinzen,Cattle|Austria|Pustertaler Sprinzen,2.6,1.9,0.27,template_interval,700000.0,female,45000.0,1.0,,365.0,1.0,interval,1.0,45000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Binjharpuri,Cattle|India|Binjharpuri,2.3,1.8,0.25,,207050.0,female,18625.0,1.0,,410.0,0.89,interval,0.89,17000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Iceland,Icelandic,Cattle|Iceland|Icelandic,2.4,1.8,0.25,,470000.0,female,33500.0,1.0,,390.0,0.94,interval,0.94,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Marchigiana,Cattle|Brazil|Marchigiana,2.4,1.8,0.25,template_interval,600000.0,female,41000.0,1.0,,395.0,0.92,interval,0.92,38000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Pinzgauer,Cattle|Austria|Pinzgauer,2.4,1.7,0.24,,650000.0,female,43500.0,1.0,,398.0,0.92,interval,0.92,40000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Limousin,Cattle|Brazil|Limousin,2.4,1.7,0.24,,650000.0,female,40500.0,1.0,,375.0,0.97,interval,0.97,39000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Galloway,Cattle|Austria|Galloway,2.3,1.7,0.23,template_interval,470000.0,female,30000.0,1.0,,365.0,1.0,interval,1.0,30000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Red Poll,Cattle|Brazil|Red Poll,2.3,1.7,0.23,template_interval,500000.0,female,36500.0,1.0,,425.0,0.86,interval,0.86,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Ayrshire,Cattle|Brazil|Ayrshire,2.3,1.7,0.23,template_interval,550000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Bolivia (Plurinational State of),Saavedreño,Cattle|Bolivia (Plurinational State of)|Saavedreño,2.2,1.7,0.22,,425000.0,female,30400.0,1.0,,405.0,0.9,interval,0.9,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Canchim,Cattle|Brazil|Canchim,2.3,1.7,0.22,template_interval,550000.0,female,36000.0,1.0,,395.0,0.92,interval,0.92,33000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Holstein,Cattle|Ukraine|Holstein,2.3,1.7,0.22,,650000.0,female,42500.0,1.0,,410.0,0.89,interval,0.89,38000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Volinian Beef,Cattle|Ukraine|Volinian Beef,2.2,1.6,0.22,,525000.0,female,30000.0,1.0,,345.0,1.1,interval,1.1,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Swiss,Cattle|Ukraine|Swiss,2.2,1.6,0.22,,550000.0,female,36500.0,1.0,,405.0,0.9,interval,0.9,33000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Flemish,Cattle|Brazil|Flemish,2.3,1.6,0.21,template_interval,750000.0,female,45000.0,1.0,,395.0,0.92,interval,0.92,42000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ayrshire,Cattle|Ukraine|Ayrshire,2.2,1.6,0.21,,500000.0,female,30000.0,1.0,,365.0,1.0,interval,1.0,30000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Nelore,Cattle|Malaysia|Nelore,2.2,1.6,0.21,template_interval,400000.0,female,29000.0,1.0,,420.0,0.87,interval,0.87,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Crioulo Lageano,Cattle|Brazil|Crioulo Lageano,2.2,1.6,0.21,,430000.0,female,29000.0,1.0,,397.0,0.92,interval,0.92,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Hereford,Cattle|Slovakia|Hereford,2.2,1.6,0.21,template_interval,550000.0,female,33500.0,1.0,,380.0,0.96,interval,0.96,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Tux-Zillertaler,Cattle|Austria|Tux-Zillertaler,2.2,1.6,0.2,,550000.0,female,36500.0,1.0,,416.0,0.88,interval,0.88,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Aberdeen Angus,Cattle|Slovakia|Aberdeen Angus,2.2,1.6,0.2,template_interval,600000.0,female,35500.0,1.0,,380.0,0.96,interval,0.96,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Dinamarquesa Vermelha,Cattle|Brazil|Dinamarquesa Vermelha,2.2,1.6,0.2,template_interval,675000.0,female,40000.0,1.0,,395.0,0.92,interval,0.92,37000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Slovenský strakatý,Cattle|Slovakia|Slovenský strakatý,2.2,1.6,0.19,,650000.0,female,40500.0,1.0,,414.0,0.88,interval,0.88,36000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Poland,Polska czerwona (RP),Cattle|Poland|Polska czerwona (RP),2.1,1.6,0.19,,500000.0,female,33500.0,1.0,,421.0,0.87,interval,0.87,29000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Piemontese,Cattle|Slovakia|Piemontese,2.1,1.6,0.19,,600000.0,female,36500.0,1.0,,400.0,0.91,interval,0.91,33000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Österreichisches Braunvieh,Cattle|Austria|Österreichisches Braunvieh,2.1,1.6,0.19,,650000.0,female,40300.0,1.0,,415.0,0.88,interval,0.88,35000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Maine Anjou,Cattle|Brazil|Maine Anjou,2.2,1.6,0.19,,850000.0,female,49000.0,1.0,,410.0,0.89,interval,0.89,44000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ukrainian Whiteheaded,Cattle|Ukraine|Ukrainian Whiteheaded,2.1,1.5,0.19,,475000.0,female,28000.0,1.0,,370.0,0.99,interval,0.99,28000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Beef Simmental,Cattle|Slovakia|Beef Simmental,2.1,1.5,0.19,template_interval,670000.0,female,37500.0,1.0,,380.0,0.96,interval,0.96,36000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Australian Milking Zebu,Cattle|Malaysia|Australian Milking Zebu,2.0,1.5,0.19,template_interval,380000.0,female,26500.0,1.0,,420.0,0.87,interval,0.87,23000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Holsteinské,Cattle|Slovakia|Holsteinské,2.1,1.5,0.19,,630000.0,female,41000.0,1.0,,438.0,0.83,interval,0.83,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pitangueiras,Cattle|Brazil|Pitangueiras,2.1,1.5,0.18,,550000.0,female,34000.0,1.0,,409.0,0.89,interval,0.89,30000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Motu,Cattle|India|Motu,1.9,1.5,0.18,,137260.0,female,11840.0,1.0,,422.0,0.86,interval,0.86,10000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Viet Nam,Bo Vang,Cattle|Viet Nam|Bo Vang,1.9,1.5,0.18,,175000.0,female,14500.0,1.0,,430.0,0.85,interval,0.85,12000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Austria,Fleckvieh,Cattle|Austria|Fleckvieh,2.1,1.5,0.17,,800000.0,female,42750.0,1.0,,392.0,0.93,interval,0.93,40000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Simbrasil,Cattle|Brazil|Simbrasil,2.0,1.5,0.17,template_interval,650000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Mafriwal,Cattle|Malaysia|Mafriwal,2.0,1.5,0.17,template_interval,450000.0,female,29000.0,1.0,,420.0,0.87,interval,0.87,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Czechia,Ceska Cervinka,Cattle|Czechia|Ceska Cervinka,2.0,1.5,0.17,,520000.0,female,28500.0,1.0,,370.0,0.99,interval,0.99,28000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Bonsmara,Cattle|South Africa|Bonsmara,2.0,1.5,0.16,,618000.0,female,35500.0,1.0,,407.0,0.9,interval,0.9,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Charolês,Cattle|Brazil|Charolês,2.0,1.5,0.16,template_interval,850000.0,female,43500.0,1.0,,389.0,0.94,interval,0.94,41000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Bonsmara,Cattle|Brazil|Bonsmara,2.0,1.4,0.16,template_interval,600000.0,female,33000.0,1.0,,389.0,0.94,interval,0.94,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pinzgauer,Cattle|Brazil|Pinzgauer,2.0,1.4,0.16,template_interval,670000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Slovenský pinzgauský,Cattle|Slovakia|Slovenský pinzgauský,2.0,1.4,0.16,,580000.0,female,33500.0,1.0,,406.0,0.9,interval,0.9,30000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Devon,Cattle|Brazil|Devon,2.0,1.4,0.16,template_interval,500000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Braford,Cattle|Brazil|Braford,2.0,1.4,0.16,template_interval,650000.0,female,35000.0,1.0,,389.0,0.94,interval,0.94,33000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Pantaneiro,Cattle|Brazil|Pantaneiro,1.9,1.4,0.15,,300000.0,female,23000.0,1.0,,472.0,0.77,interval,0.77,18000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Republic of Korea,NIAS-Hanwoo,Cattle|Republic of Korea|NIAS-Hanwoo,1.9,1.4,0.15,,430000.0,female,25800.0,1.0,,400.0,0.91,interval,0.91,24000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Swiss Brown,Cattle|Slovakia|Swiss Brown,2.0,1.4,0.15,,630000.0,female,39000.0,1.0,,449.0,0.81,interval,0.81,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Limousine,Cattle|Slovakia|Limousine,2.0,1.4,0.15,,650000.0,female,35000.0,1.0,,395.0,0.92,interval,0.92,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Simmental,Cattle|Brazil|Simmental,2.0,1.4,0.15,template_interval,675000.0,female,36000.0,1.0,,395.0,0.92,interval,0.92,33000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Ukrainian Grey,Cattle|Ukraine|Ukrainian Grey,1.9,1.4,0.15,,500000.0,female,27000.0,1.0,,375.0,0.97,interval,0.97,26000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Blonel,Cattle|Brazil|Blonel,1.9,1.4,0.15,template_interval,625000.0,female,33500.0,1.0,,395.0,0.92,interval,0.92,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Lincoln Red,Cattle|Brazil|Lincoln Red,1.9,1.4,0.14,template_interval,700000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Blonde D'aquitaine,Cattle|Slovakia|Blonde D'aquitaine,1.9,1.4,0.14,template_interval,750000.0,female,37000.0,1.0,,380.0,0.96,interval,0.96,36000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Salers,Cattle|Brazil|Salers,1.9,1.4,0.14,,750000.0,female,36500.0,1.0,,376.0,0.97,interval,0.97,35000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Hereford,Cattle|Brazil|Hereford,1.9,1.4,0.14,template_interval,650000.0,female,33500.0,1.0,,389.0,0.94,interval,0.94,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Slovakia,Charolais,Cattle|Slovakia|Charolais,1.9,1.4,0.14,,750000.0,female,38500.0,1.0,,400.0,0.91,interval,0.91,35000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Nguni,Cattle|South Africa|Nguni,1.9,1.4,0.14,,476000.0,female,27000.0,1.0,,400.0,0.91,interval,0.91,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Chianina,Cattle|Brazil|Chianina,1.9,1.4,0.14,,825000.0,female,47000.0,1.0,,457.0,0.8,interval,0.8,38000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Dagri,Cattle|India|Dagri,1.7,1.4,0.13,,169630.0,female,14875.0,1.0,,500.0,0.73,interval,0.73,11000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,South Devon,Cattle|Brazil|South Devon,1.9,1.4,0.13,template_interval,650000.0,female,33500.0,1.0,,395.0,0.92,interval,0.92,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Shorthorn,Cattle|Brazil|Shorthorn,1.9,1.4,0.13,template_interval,650000.0,female,36000.0,1.0,,425.0,0.86,interval,0.86,31000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Holstein,Cattle|Brazil|Holstein,1.9,1.3,0.13,template_interval,680000.0,female,34500.0,1.0,,395.0,0.92,interval,0.92,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Lavinia,Cattle|Brazil|Lavinia,1.8,1.3,0.13,,500000.0,female,35000.0,1.0,,510.0,0.72,interval,0.72,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Portugal,Salers,Cattle|Portugal|Salers,1.9,1.3,0.13,,700000.0,female,39000.0,1.0,,439.0,0.83,interval,0.83,32000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Brangus,Cattle|Brazil|Brangus,1.8,1.3,0.13,template_interval,550000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Local Indian Dairy,Cattle|Malaysia|Local Indian Dairy,1.8,1.3,0.13,,330000.0,female,20100.0,1.0,,408.0,0.89,interval,0.89,18000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Indubrasil,Cattle|Brazil|Indubrasil,1.8,1.3,0.13,,520000.0,female,33500.0,1.0,,478.0,0.76,interval,0.76,26000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Normando,Cattle|Brazil|Normando,1.8,1.3,0.12,template_interval,750000.0,female,36500.0,1.0,,395.0,0.92,interval,0.92,34000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Montenegro,Buša,Cattle|Montenegro|Buša,1.7,1.3,0.12,,270000.0,female,15000.0,1.0,,365.0,1.0,interval,1.0,15000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Sindi,Cattle|Brazil|Sindi,1.7,1.3,0.11,,415000.0,female,25500.0,1.0,,450.0,0.81,interval,0.81,21000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Hariana,Cattle|India|Hariana,1.7,1.3,0.11,,325000.0,female,22500.0,1.0,,483.0,0.76,interval,0.76,17000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Bali Cattle,Cattle|Malaysia|Bali Cattle,1.7,1.3,0.11,,300000.0,female,17000.0,1.0,,390.0,0.94,interval,0.94,16000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Ukraine,Aberdeen Angus,Cattle|Ukraine|Aberdeen Angus,1.7,1.3,0.099,,550000.0,female,26000.0,1.0,,377.0,0.97,interval,0.97,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Sahiwal,Cattle|Malaysia|Sahiwal,1.7,1.3,0.098,,350000.0,female,22250.0,1.0,,460.0,0.79,interval,0.79,18000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Sahiwal,Cattle|India|Sahiwal,1.6,1.2,0.092,,327000.0,female,21500.0,1.0,,475.0,0.77,interval,0.77,17000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Poland,Polska czarno-biała (ZB),Cattle|Poland|Polska czarno-biała (ZB),1.7,1.2,0.09,,620000.0,female,32500.0,1.0,,438.0,0.83,interval,0.83,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,South Africa,Afrikaner,Cattle|South Africa|Afrikaner,1.7,1.2,0.079,,640000.0,female,33000.0,1.0,,445.0,0.82,interval,0.82,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Spain,Tudanca,Cattle|Spain|Tudanca,1.6,1.2,0.079,,450000.0,female,22500.0,1.0,,400.0,0.91,interval,0.91,21000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Aberdeen Angus,Cattle|Brazil|Aberdeen Angus,1.6,1.2,0.07,template_interval,650000.0,female,29000.0,1.0,,395.0,0.92,interval,0.92,27000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Malaysia,Holstein Friesian,Cattle|Malaysia|Holstein Friesian,1.6,1.2,0.063,,500000.0,female,26500.0,1.0,,450.0,0.81,interval,0.81,21000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Brahman,Cattle|Brazil|Brahman,1.6,1.1,0.059,,695000.0,female,34000.0,1.0,,450.0,0.81,interval,0.81,28000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Tabapua,Cattle|Brazil|Tabapua,1.5,1.1,0.046,,640000.0,female,32000.0,1.0,,466.0,0.78,interval,0.78,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Khariar,Cattle|India|Khariar,1.4,1.1,0.045,,156000.0,female,11675.0,1.0,,512.0,0.71,interval,0.71,8300.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Himachali Pahari,Cattle|India|Himachali Pahari,1.4,1.1,0.042,,185580.0,female,14149.999999999998,1.0,,546.0,0.67,interval,0.67,9500.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Cheurfa,Cattle|Algeria|Cheurfa,1.4,1.1,0.041,template_interval,200000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Gir,Cattle|Brazil|Gir,1.5,1.1,0.032,,520000.0,female,26500.0,1.0,,468.0,0.78,interval,0.78,21000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Mocho Nacional,Cattle|Brazil|Mocho Nacional,1.5,1.1,0.03,,500000.0,female,30000.0,1.0,,549.0,0.66,interval,0.66,20000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Blonde d'Aquitaine,Cattle|Brazil|Blonde d'Aquitaine,1.5,1.1,0.025,,850000.0,female,33500.0,1.0,,410.0,0.89,interval,0.89,30000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Nagori,Cattle|India|Nagori,1.4,1.0,0.01,,318000.0,female,16900.0,1.0,,461.0,0.79,interval,0.79,13000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Guzerá,Cattle|Brazil|Guzerá,1.4,1.0,0.0025,,660000.0,female,31000.0,1.0,,487.0,0.75,interval,0.75,23000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Galloway,Cattle|Brazil|Galloway,1.4,0.99,-0.0029,template_interval,700000.0,female,26000.0,1.0,,395.0,0.92,interval,0.92,24000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Nelore,Cattle|Brazil|Nelore,1.4,0.98,-0.0079,,735000.0,female,31500.0,1.0,,466.0,0.78,interval,0.78,25000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Thutho,Cattle|India|Thutho,1.3,0.98,-0.01,,280000.0,female,15200.0,1.0,,480.0,0.76,interval,0.76,12000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Brazil,Girolando,Cattle|Brazil|Girolando,1.4,0.97,-0.014,,800000.0,male,31000.0,1.0,,435.0,0.84,interval,0.84,26000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Guelmoise,Cattle|Algeria|Guelmoise,1.2,0.94,-0.027,template_interval,245000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Zambia,Barotse,Cattle|Zambia|Barotse,1.2,0.85,-0.07,,455000.0,female,25000.0,1.0,,620.0,0.59,interval,0.59,15000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Chélifienne,Cattle|Algeria|Chélifienne,1.1,0.84,-0.075,template_interval,282000.0,female,15000.0,1.0,,547.0,0.67,interval,0.67,10000.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,India,Shweta Kapila,Cattle|India|Shweta Kapila,0.97,0.74,-0.13,,276600.0,female,10600.0,1.0,,446.4,0.82,interval,0.82,8700.0
+Artiodactyla,Bovidae,Bos,Bos taurus,Cattle,Algeria,Sétifienne,Cattle|Algeria|Sétifienne,0.75,0.58,-0.24,template_interval,273000.0,female,10000.0,1.0,,547.0,0.67,interval,0.67,6700.0

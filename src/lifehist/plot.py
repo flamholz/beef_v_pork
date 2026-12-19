@@ -429,6 +429,14 @@ def _mass_formatter(unit_suffix=''):
     return FuncFormatter(fmt)
 
 
+def talk_mass_label(mammals, livestock):
+    """'adult female body mass' when both wild (Ernest 2003) and livestock
+    masses are the female's, else 'adult body mass'."""
+    wild_female = 'source' in mammals and (mammals['source'] == 'ernest').all()
+    livestock_female = not (livestock['adult_mass_source'] == 'sex_mean').any()
+    return 'adult female body mass' if wild_female and livestock_female else 'adult body mass'
+
+
 def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
                                 all_fits=None, size_in=2.5):
     """Young mass rate vs. adult mass for slides: 2.5 x 2.5 in, plain-language
@@ -506,7 +514,7 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
         ax.yaxis.set_major_formatter(_mass_formatter())
         ax.set_xlim(1, 3e8)
         ax.set_ylim(0.3, 3e6)
-        ax.set_xlabel('adult body mass')
+        ax.set_xlabel(talk_mass_label(mammals, livestock))
         ax.set_ylabel('offspring mass per year')
         ax.spines[['top', 'right']].set_visible(False)
         ax.tick_params(which='minor', length=2)

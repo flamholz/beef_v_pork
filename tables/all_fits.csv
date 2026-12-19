@@ -4,53 +4,53 @@ neonate_mass_g,wild,,upham2019,OLS,749,0.944273,0.00805214,0.928491,0.960055,+/-
 neonate_mass_g,wild,,upham2019,PGLS,749,0.736413,0.0146259,0.707746,0.76508,+/- 1.96 SE,0.362102,0.221985,0.59066,0.973899,,0.938546,
 neonate_mass_g,wild,,upham2019,RMA,749,0.96958,,,,,0.0624738,,,0.973899,,,
 neonate_mass_g,wild,,upham2019,phylo. RMA,749,0.831448,,,,,0.182673,,,0.973899,0.861696,0.977403,
-neonate_mass_g,livestock,breeds,none,ODR,1866,1.12133,0.0153967,1.09006,1.15242,"bootstrap 1000 resamples, 95% percentile",0.0125567,0.00856119,0.0186123,0.826718,,,2.14087
-neonate_mass_g,combined,breeds,none,ODR,2682,1.00602,0.00391042,0.998533,1.01437,"bootstrap 1000 resamples, 95% percentile",0.0481833,0.0438286,0.0525535,0.967515,,,2.08513
-neonate_mass_g,wild + livestock,species means,upham2019,OLS,753,0.944036,0.00802923,0.928299,0.959773,+/- 1.96 SE,0.0751049,0.0662752,0.085111,0.973896,,,
-neonate_mass_g,wild + livestock,species means,upham2019,PGLS,753,0.736505,0.0145942,0.7079,0.765109,+/- 1.96 SE,0.361714,0.222517,0.587988,0.973896,,0.935758,
-neonate_mass_g,wild + livestock,species means,upham2019,RMA,753,0.96934,,,,,0.0625185,,,0.973896,,,
-neonate_mass_g,wild + livestock,species means,upham2019,phylo. RMA,753,0.831177,,,,,0.18297,,,0.973896,0.860581,0.976025,
+neonate_mass_g,livestock,breeds,none,ODR,1852,1.11793,0.0149912,1.08971,1.1486,"bootstrap 1000 resamples, 95% percentile",0.0131687,0.00893184,0.0188244,0.829738,,,2.1251
+neonate_mass_g,combined,breeds,none,ODR,2668,1.00658,0.00388685,0.999088,1.01447,"bootstrap 1000 resamples, 95% percentile",0.0481691,0.0440022,0.0523332,0.968023,,,2.07678
+neonate_mass_g,wild + livestock,species means,upham2019,OLS,753,0.94403,0.00802966,0.928292,0.959768,+/- 1.96 SE,0.0751077,0.0662772,0.0851147,0.973893,,,
+neonate_mass_g,wild + livestock,species means,upham2019,PGLS,753,0.736504,0.0145941,0.7079,0.765109,+/- 1.96 SE,0.361711,0.222527,0.58795,0.973893,,0.935695,
+neonate_mass_g,wild + livestock,species means,upham2019,RMA,753,0.969336,,,,,0.0625195,,,0.973893,,,
+neonate_mass_g,wild + livestock,species means,upham2019,phylo. RMA,753,0.831166,,,,,0.182981,,,0.973893,0.860581,0.975976,
 litter_size,wild,,none,ODR,1286,-0.132948,0.00346188,-0.14008,-0.126316,"bootstrap 1000 resamples, 95% percentile",5.706,5.4242,6.02274,-0.656731,,,1.62151
 litter_size,wild,,upham2019,OLS,1173,-0.129555,0.00434375,-0.138069,-0.121042,+/- 1.96 SE,5.62494,5.275,5.9981,-0.657047,,,
 litter_size,wild,,upham2019,PGLS,1173,-0.0212583,0.009635,-0.0401429,-0.00237365,+/- 1.96 SE,2.14828,1.49377,3.08956,-0.657047,,0.9413,
 litter_size,wild,,upham2019,RMA,1173,-0.197178,,,,,8.91811,,,-0.657047,,,
 litter_size,wild,,upham2019,phylo. RMA,1173,-0.341734,,,,,20.9887,,,-0.657047,-0.0427325,0.971971,
-litter_size,livestock,breeds,none,ODR,1201,0.0581798,0.035028,-0.00483742,0.133796,"bootstrap 1000 resamples, 95% percentile",0.855882,0.371725,1.69649,0.049926,,,2.01622
-litter_size,combined,breeds,none,ODR,2487,-0.0979742,0.00340622,-0.104403,-0.0911428,"bootstrap 1000 resamples, 95% percentile",4.76153,4.49703,5.03605,-0.456961,,,1.84713
-litter_size,wild + livestock,species means,upham2019,OLS,1177,-0.128758,0.00435182,-0.137287,-0.120228,+/- 1.96 SE,5.60386,5.25382,5.97722,-0.653407,,,
-litter_size,wild + livestock,species means,upham2019,PGLS,1177,-0.0208168,0.00966813,-0.0397663,-0.00186729,+/- 1.96 SE,2.14246,1.4874,3.08602,-0.653407,,0.941501,
-litter_size,wild + livestock,species means,upham2019,RMA,1177,-0.197056,,,,,8.9355,,,-0.653407,,,
-litter_size,wild + livestock,species means,upham2019,phylo. RMA,1177,-0.343559,,,,,21.272,,,-0.653407,-0.0406453,0.971941,
+litter_size,livestock,breeds,none,ODR,1189,0.0559018,0.0341682,-0.00273785,0.129876,"bootstrap 1000 resamples, 95% percentile",0.871076,0.393404,1.67711,0.0498161,,,1.9961
+litter_size,combined,breeds,none,ODR,2475,-0.0989663,0.0034689,-0.105414,-0.0919918,"bootstrap 1000 resamples, 95% percentile",4.7828,4.50956,5.05854,-0.465001,,,1.83529
+litter_size,wild + livestock,species means,upham2019,OLS,1177,-0.128758,0.00435181,-0.137287,-0.120228,+/- 1.96 SE,5.60383,5.25379,5.97719,-0.653407,,,
+litter_size,wild + livestock,species means,upham2019,PGLS,1177,-0.0207982,0.0096679,-0.0397473,-0.00184912,+/- 1.96 SE,2.14217,1.48719,3.08562,-0.653407,,0.941511,
+litter_size,wild + livestock,species means,upham2019,RMA,1177,-0.197056,,,,,8.93544,,,-0.653407,,,
+litter_size,wild + livestock,species means,upham2019,phylo. RMA,1177,-0.343543,,,,,21.2695,,,-0.653407,-0.0405795,0.97194,
 litters_per_year,wild,,none,ODR,721,-0.132398,0.00574028,-0.143547,-0.121157,"bootstrap 1000 resamples, 95% percentile",3.3858,3.10207,3.72887,-0.649257,,,1.67445
 litters_per_year,wild,,upham2019,OLS,659,-0.12738,0.00592402,-0.138991,-0.115769,+/- 1.96 SE,3.23412,2.94758,3.54852,-0.642691,,,
 litters_per_year,wild,,upham2019,PGLS,659,-0.102534,0.0128637,-0.127746,-0.0773206,+/- 1.96 SE,2.66855,1.82976,3.89186,-0.642691,,0.875434,
 litters_per_year,wild,,upham2019,RMA,659,-0.198198,,,,,5.39357,,,-0.642691,,,
 litters_per_year,wild,,upham2019,phylo. RMA,659,-0.388216,,,,,22.4619,,,-0.642691,-0.262908,0.974469,
-litters_per_year,livestock,breeds,none,ODR,719,-0.12707,0.00691385,-0.141066,-0.113754,"bootstrap 1000 resamples, 95% percentile",4.9692,4.21547,5.88682,-0.440103,,,1.32177
-litters_per_year,combined,breeds,none,ODR,1440,-0.0876207,0.00365497,-0.0947017,-0.0803429,"bootstrap 1000 resamples, 95% percentile",2.74949,2.53742,2.9698,-0.563655,,,1.55694
-litters_per_year,wild + livestock,species means,upham2019,OLS,663,-0.126193,0.00590041,-0.137758,-0.114628,+/- 1.96 SE,3.21659,2.93178,3.52907,-0.639518,,,
-litters_per_year,wild + livestock,species means,upham2019,PGLS,663,-0.102417,0.0128593,-0.127621,-0.0772129,+/- 1.96 SE,2.66852,1.82842,3.89463,-0.639518,,0.87688,
-litters_per_year,wild + livestock,species means,upham2019,RMA,663,-0.197325,,,,,5.38653,,,-0.639518,,,
-litters_per_year,wild + livestock,species means,upham2019,phylo. RMA,663,-0.389216,,,,,22.6476,,,-0.639518,-0.261667,0.974309,
+litters_per_year,livestock,breeds,none,ODR,693,-0.125347,0.00619171,-0.137034,-0.11325,"bootstrap 1000 resamples, 95% percentile",4.77538,4.09537,5.52749,-0.468316,,,1.29426
+litters_per_year,combined,breeds,none,ODR,1414,-0.0897918,0.00381192,-0.0973292,-0.0823954,"bootstrap 1000 resamples, 95% percentile",2.77546,2.55577,3.01614,-0.580542,,,1.54682
+litters_per_year,wild + livestock,species means,upham2019,OLS,663,-0.126222,0.00589894,-0.137784,-0.11466,+/- 1.96 SE,3.21702,2.93224,3.52945,-0.639698,,,
+litters_per_year,wild + livestock,species means,upham2019,PGLS,663,-0.102444,0.0128594,-0.127648,-0.0772396,+/- 1.96 SE,2.66891,1.82835,3.89591,-0.639698,,0.877274,
+litters_per_year,wild + livestock,species means,upham2019,RMA,663,-0.197315,,,,,5.38571,,,-0.639698,,,
+litters_per_year,wild + livestock,species means,upham2019,phylo. RMA,663,-0.389175,,,,,22.6399,,,-0.639698,-0.261778,0.974536,
 young_per_year,wild,,none,ODR,697,-0.282502,0.00758333,-0.298797,-0.268525,"bootstrap 1000 resamples, 95% percentile",24.1929,21.6508,27.6272,-0.77702,,,2.10844
 young_per_year,wild,,upham2019,OLS,640,-0.268259,0.00872351,-0.285357,-0.251161,+/- 1.96 SE,21.7424,18.9553,24.9392,-0.772742,,,
 young_per_year,wild,,upham2019,PGLS,640,-0.136169,0.0175002,-0.170469,-0.101868,+/- 1.96 SE,6.67712,3.87978,11.4914,-0.772742,,0.920194,
 young_per_year,wild,,upham2019,RMA,640,-0.347152,,,,,38.5432,,,-0.772742,,,
 young_per_year,wild,,upham2019,phylo. RMA,640,-0.492662,,,,,94.5685,,,-0.772742,-0.231754,0.979382,
-young_per_year,livestock,breeds,none,ODR,416,-0.643086,0.180856,-1.11429,-0.42406,"bootstrap 1000 resamples, 95% percentile",3698.61,267.75,954996,-0.18274,,,3.1207
-young_per_year,combined,breeds,none,ODR,1113,-0.216755,0.00652791,-0.229537,-0.203457,"bootstrap 1000 resamples, 95% percentile",18.1454,16.1097,20.3023,-0.621798,,,2.4593
-young_per_year,wild + livestock,species means,upham2019,OLS,644,-0.265897,0.00876599,-0.283078,-0.248715,+/- 1.96 SE,21.5054,18.7275,24.6954,-0.767469,,,
-young_per_year,wild + livestock,species means,upham2019,PGLS,644,-0.135756,0.0176331,-0.170317,-0.101195,+/- 1.96 SE,6.67216,3.86424,11.5204,-0.767469,,0.918798,
-young_per_year,wild + livestock,species means,upham2019,RMA,644,-0.346459,,,,,38.6708,,,-0.767469,,,
-young_per_year,wild + livestock,species means,upham2019,phylo. RMA,644,-0.497645,,,,,98.3193,,,-0.767469,-0.230197,0.976674,
+young_per_year,livestock,breeds,none,ODR,396,-0.496597,0.0923028,-0.732724,-0.352812,"bootstrap 1000 resamples, 95% percentile",616.83,108.695,10688.5,-0.212679,,,2.70844
+young_per_year,combined,breeds,none,ODR,1093,-0.2234,0.00643639,-0.235986,-0.21122,"bootstrap 1000 resamples, 95% percentile",18.6623,16.7582,20.8817,-0.653961,,,2.35884
+young_per_year,wild + livestock,species means,upham2019,OLS,644,-0.265955,0.00876029,-0.283125,-0.248784,+/- 1.96 SE,21.511,18.7341,24.6996,-0.767743,,,
+young_per_year,wild + livestock,species means,upham2019,PGLS,644,-0.13553,0.0176274,-0.17008,-0.100981,+/- 1.96 SE,6.65962,3.85392,11.5079,-0.767743,,0.919907,
+young_per_year,wild + livestock,species means,upham2019,RMA,644,-0.346411,,,,,38.651,,,-0.767743,,,
+young_per_year,wild + livestock,species means,upham2019,phylo. RMA,644,-0.497143,,,,,97.9418,,,-0.767743,-0.22978,0.977252,
 young_mass_rate_g_per_yr,wild,,none,ODR,532,0.715141,0.0101297,0.69565,0.735363,"bootstrap 1000 resamples, 95% percentile",1.15014,0.977816,1.34276,0.940927,,,2.2947
 young_mass_rate_g_per_yr,wild,,upham2019,OLS,491,0.683574,0.0110727,0.661872,0.705277,+/- 1.96 SE,1.46821,1.22514,1.75951,0.941427,,,
 young_mass_rate_g_per_yr,wild,,upham2019,PGLS,491,0.61684,0.0203115,0.57703,0.656651,+/- 1.96 SE,2.29409,1.27623,4.12372,0.941427,,0.896216,
 young_mass_rate_g_per_yr,wild,,upham2019,RMA,491,0.726105,,,,,1.06083,,,0.941427,,,
 young_mass_rate_g_per_yr,wild,,upham2019,phylo. RMA,491,0.780272,,,,,0.664922,,,0.941427,0.780097,0.968192,
-young_mass_rate_g_per_yr,livestock,breeds,none,ODR,348,0.78729,0.0201383,0.748364,0.826578,"bootstrap 1000 resamples, 95% percentile",1.03467,0.653873,1.62611,0.890254,,,1.50626
-young_mass_rate_g_per_yr,combined,breeds,none,ODR,880,0.787195,0.00776654,0.772201,0.802426,"bootstrap 1000 resamples, 95% percentile",0.789843,0.67259,0.925132,0.956899,,,2.1627
-young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,OLS,495,0.686345,0.011029,0.664728,0.707962,+/- 1.96 SE,1.44865,1.20887,1.736,0.941846,,,
-young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,PGLS,495,0.617233,0.0203657,0.577316,0.657149,+/- 1.96 SE,2.29126,1.27901,4.10462,0.941846,,0.888771,
-young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,RMA,495,0.728724,,,,,1.04651,,,0.941846,,,
-young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,phylo. RMA,495,0.783567,,,,,0.64928,,,0.941846,0.775642,0.965275,
+young_mass_rate_g_per_yr,livestock,breeds,none,ODR,328,0.774765,0.0161587,0.743805,0.80872,"bootstrap 1000 resamples, 95% percentile",1.16819,0.800682,1.68084,0.910455,,,1.44044
+young_mass_rate_g_per_yr,combined,breeds,none,ODR,860,0.782556,0.0074397,0.767407,0.79782,"bootstrap 1000 resamples, 95% percentile",0.811485,0.690317,0.952836,0.957468,,,2.14558
+young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,OLS,495,0.686208,0.0110216,0.664606,0.707811,+/- 1.96 SE,1.44964,1.20983,1.73697,0.941896,,,
+young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,PGLS,495,0.616974,0.0203477,0.577092,0.656855,+/- 1.96 SE,2.29526,1.28053,4.11412,0.941896,,0.890296,
+young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,RMA,495,0.728539,,,,,1.0476,,,0.941896,,,
+young_mass_rate_g_per_yr,wild + livestock,species means,upham2019,phylo. RMA,495,0.782809,,,,,0.652889,,,0.941896,0.77589,0.966049,
