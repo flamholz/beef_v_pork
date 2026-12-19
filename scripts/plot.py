@@ -34,7 +34,9 @@ def main():
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
                                pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)
     ensure_dir(args.out)
-    fig.savefig(args.out, dpi=300, facecolor='w')
+    # No creation date in PDFs, so an unchanged figure gives an unchanged file.
+    meta = {'CreationDate': None} if args.out.endswith('.pdf') else None
+    fig.savefig(args.out, dpi=300, facecolor='w', metadata=meta)
 
 
 if __name__ == '__main__':

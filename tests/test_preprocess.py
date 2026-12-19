@@ -1,4 +1,6 @@
 """Per-database preprocessing on small synthetic raw tables."""
+import copy
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -17,17 +19,17 @@ def anage_raw(rows):
 def test_anage_row_filters_and_columns(cfg):
     raw = anage_raw([
         ['Mammalia', 'Rodentia', 'Muridae', 'Mus ', ' musculus', 'high', 20, 25, 1, 6, 5, 25],
-        ['Mammalia', 'Rodentia', 'Muridae', 'Mus', 'low', 'low', 20, 25, 1, 6, 5, 25],
+        ['Mammalia', 'Rodentia', 'Muridae', 'Mus', 'spretus', 'low', 15, 25, 1, 6, 5, 25],
         ['Aves', 'X', 'Y', 'Gallus', 'gallus', 'high', 2000, np.nan, 40, 5, 3, np.nan],
     ])
     clean, log = pp.preprocess_anage(raw, cfg)
-    assert clean[s.ID].tolist() == ['Mus musculus']        # whitespace stripped
+    # whitespace stripped; "Data quality" (longevity only) does not drop rows
+    assert clean[s.ID].tolist() == ['Mus musculus', 'Mus spretus']
     row = clean.iloc[0]
     assert row[s.ADULT_MASS] == 20                          # Adult weight, not Body mass
     assert row[s.LITTERS_PER_YEAR_REPORTED] == 5
     assert row[s.INTERBIRTH_INTERVAL] == 25
-    assert sorted(log.to_frame().rule) == sorted(
-        ["data quality not in ['acceptable', 'high']", 'not a mammal'])
+    assert log.to_frame().rule.tolist() == ['not a mammal']
 
 
 def test_anage_keeps_short_interbirth_intervals(cfg):
@@ -63,11 +65,17 @@ def fao(rows):
     return pd.DataFrame(rows, columns=FAO_COLS)
 
 
+def with_mass(cfg, mode):
+    c = copy.deepcopy(cfg)
+    c['fao']['adult_mass'] = mode
+    return c
+
+
 def test_fao_species_and_units(cfg):
     clean, _ = pp.preprocess_fao(fao([
         ['Pig', 'X', 'A', 200, 150, 1.4, 1.2, 12, 160],
         ['Horse', 'X', 'B', 500, 450, 50, 50, 1, 365],
-    ]), cfg)
+    ]), with_mass(cfg, 'female'))
     assert clean[s.GROUP].tolist() == ['Pig']
     row = clean.iloc[0]
     assert row[s.ID] == 'Pig|X|A'
@@ -77,6 +85,15 @@ def test_fao_species_and_units(cfg):
     assert row[s.LITTER_SIZE] == 12                         # pigs may exceed 10
     assert row[s.INTERBIRTH_INTERVAL] == 160
     assert np.isnan(row[s.LITTERS_PER_YEAR_REPORTED])
+
+
+def test_fao_sex_mean_adult_mass(cfg):
+    clean, _ = pp.preprocess_fao(fao([
+        ['Pig', 'X', 'A', 200, 150, 1.4, 1.2, 12, 160],
+        ['Sheep', 'X', 'B', 80, np.nan, 4, np.nan, 1, 365],
+    ]), with_mass(cfg, 'sex_mean'))
+    assert clean[s.ADULT_MASS].tolist() == [175_000, 80_000]
+    assert clean.adult_mass_source.tolist() == ['sex_mean', 'male']
 
 
 def test_fao_adult_mass_falls_back_to_male(cfg):
@@ -94,7 +111,7 @@ def test_fao_filters(cfg):
         ['Cattle', 'X', 'C', 500, 30, 30, 29, 1, 0],                  # female neonate >= 0.9 adult; interval 0
         ['Cattle', 'X', 'OK', 500, 400, 30, 30, 3.0, 293.8],          # boundaries kept
         ['Pig', 'X', 'Pg', 200, 150, 1.4, 1.2, 12, 130.0],            # pig: <= 115.1 + 15
-    ]), cfg)
+    ]), with_mass(cfg, 'female'))
     c = clean.set_index(s.ID)
     assert np.isnan(c.loc['Cattle|Iraq|Karradi', s.LITTER_SIZE])
     assert np.isnan(c.loc['Goat|X|G', s.LITTER_SIZE])
@@ -124,7 +141,7 @@ def test_fao_neonate_at_most_a_third_of_adult(cfg):
         ['Sheep', 'X', 'Lamb35', 70, 66, 35, 35, 1.5, 245],     # 35 kg lamb, per-sex check
         ['Sheep', 'X', 'Ok', 70, 60, 19.9, 19.9, 1, 365],       # 0.33 of female: kept
         ['Cattle', 'X', 'Mixed', 900, 250, 120, 80, 1, 365],    # passes per sex (120/900, 80/250 = 0.32)
-    ]), cfg)                                                    # but mean 100 kg vs female 250 kg = 0.4
+    ]), with_mass(cfg, 'female'))                                                    # but mean 100 kg vs female 250 kg = 0.4
     c = clean.set_index(s.ID)
     assert np.isnan(c.loc['Sheep|X|Lamb35', s.NEONATE_MASS])
     assert c.loc['Sheep|X|Ok', s.NEONATE_MASS] == pytest.approx(19_900)

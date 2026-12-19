@@ -16,7 +16,14 @@ LABELS = {
     s.YOUNG_PER_YEAR: 'Young per year',
     s.YOUNG_MASS_RATE: 'Young mass rate (g/yr)',
 }
-ADULT_MASS_LABEL = 'Adult body mass (g)\n(livestock: female where available)'
+ADULT_MASS_NOTE = {'sex_mean': 'livestock: mean of male and female',
+                   'female': 'livestock: female where available'}
+
+
+def adult_mass_label(livestock):
+    """x label for adult mass, noting how livestock mass was defined."""
+    mode = 'sex_mean' if (livestock['adult_mass_source'] == 'sex_mean').any() else 'female'
+    return f'Adult body mass (g)\n({ADULT_MASS_NOTE[mode]})'
 
 
 def palette(livestock_species):
@@ -151,7 +158,7 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
     trait_panel(ax_ypy, mammals, livestock, s.YOUNG_PER_YEAR, fits, pal, 'C')
     trait_panel(ax_neo, mammals, livestock, s.NEONATE_MASS, fits, pal, 'D', legend=True)
     trait_panel(ax_out, mammals, livestock, s.YOUNG_MASS_RATE, fits, pal, 'E')
-    ax_out.set_xlabel(ADULT_MASS_LABEL, fontsize=9)
+    ax_out.set_xlabel(adult_mass_label(livestock), fontsize=9)
     if all_fits is not None:
         # Same x range as the ODR line: the data with a young mass rate.
         x = pd.concat([d.loc[d[s.YOUNG_MASS_RATE] > 0, s.ADULT_MASS]
@@ -206,7 +213,7 @@ def young_mass_rate_figure(mammals, livestock, fits, livestock_species):
     fig, ax = plt.subplots(figsize=(5, 4.5))
     trait_panel(ax, mammals, livestock, s.YOUNG_MASS_RATE, fits,
                 palette(livestock_species), legend=True, size=14)
-    ax.set_xlabel(ADULT_MASS_LABEL, fontsize=9)
+    ax.set_xlabel(adult_mass_label(livestock), fontsize=9)
     fig.tight_layout()
     return fig
 

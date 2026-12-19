@@ -56,11 +56,17 @@ def preprocess_anage(raw, cfg):
     df['_binomial'] = df.Genus.str.strip() + ' ' + df.Species.str.strip()
     df = df.rename(columns={'_binomial': s.ID})
 
-    # Row filters: mammals only, adequate data quality.
+    # Row filter: mammals only.
+    #
+    # AnAge's "Data quality" column is deliberately NOT used as a filter. It is
+    # "a qualifier of the confidence placed in the longevity data", based on
+    # the source of the maximum-longevity record, sample size and captive
+    # breeding; 'low' means only "without an established maximum longevity"
+    # (https://genomics.senescence.info/help.html). It says nothing about the
+    # body mass and reproductive traits used here. Filtering on it (as an
+    # earlier version did, keeping acceptable/high) dropped ~130 mammals with
+    # complete fecundity data for no relevant reason.
     df = f.drop_rows(df, df.Class != 'Mammalia', 'not a mammal', log)
-    keep = cfg['anage']['keep_data_quality']
-    df = f.drop_rows(df, ~df['Data quality'].isin(keep),
-                     f'data quality not in {keep}', log)
 
     out = _taxonomy_and_traits(df, s.ID, ['Order', 'Family', 'Genus', 'Species'],
                                ANAGE_TRAITS)
@@ -94,13 +100,36 @@ def read_fao(path):
     return pd.read_csv(path)
 
 
+ADULT_MASS_MODES = ('female', 'sex_mean')
+
+
+def livestock_adult_mass(male, female, mode='female'):
+    """Adult mass (same units as the inputs) and its source, per ADULT_MASS_MODES."""
+    if mode not in ADULT_MASS_MODES:
+        raise ValueError(f'fao.adult_mass must be one of {ADULT_MASS_MODES}, not {mode!r}')
+    male, female = pd.Series(male, dtype=float), pd.Series(female, dtype=float)
+    has_m, has_f = male.notna().to_numpy(), female.notna().to_numpy()
+    if mode == 'female':
+        mass = female.fillna(male)
+        source = np.select([has_f, has_m], ['female', 'male'], None)
+    else:
+        mass = pd.concat([male, female], axis=1).mean(axis=1)
+        source = np.select([has_m & has_f, has_f, has_m], ['sex_mean', 'female', 'male'], None)
+    return mass, source
+
+
 def preprocess_fao(raw, cfg):
     """FAO DAD-IS breeds. Weights are in kg; parturition interval in days.
 
-    adult_mass_g is the female adult weight where reported, otherwise the mean
-    of the male and female weights (i.e. the male weight if only that exists);
-    adult_mass_source records which. neonate_mass_g is the mean of the male
-    and female birth weights, since young of both sexes are born.
+    adult_mass_g depends on cfg['fao']['adult_mass'] (default 'female'):
+      female    the female adult weight where reported, otherwise the male
+                weight; adult_mass_source is 'female' or 'male'.
+      sex_mean  the mean of the male and female weights where both are
+                reported, otherwise whichever exists ('sex_mean', 'female' or
+                'male'). This matches the wild-mammal masses, which do not
+                distinguish the sexes.
+    neonate_mass_g is the mean of the male and female birth weights, since
+    young of both sexes are born.
     """
     log = f.FilterLog('fao')
     fcfg = cfg['filters']
@@ -132,16 +161,15 @@ def preprocess_fao(raw, cfg):
                            where=df.Specie == species,
                            rule=f'{species} interval <= gestation {gestation} + {margin} d')
 
-    female = df['Weight females']
-    sex_mean = df[['Weight males', 'Weight females']].mean(axis=1)
+    adult_mass, adult_source = livestock_adult_mass(
+        df['Weight males'], df['Weight females'], cfg['fao'].get('adult_mass', 'female'))
     out = pd.DataFrame({
         s.ID: df[s.ID],
         s.GROUP: df.Specie.str.strip(),
         'country': df.Country.str.strip(),
         'breed': df['Breed/Most common name'].str.strip(),
-        s.ADULT_MASS: female.fillna(sex_mean) * 1000,
-        'adult_mass_source': np.where(female.notna(), 'female',
-                                      np.where(sex_mean.notna(), 'male', None)),
+        s.ADULT_MASS: adult_mass * 1000,
+        'adult_mass_source': adult_source,
         s.NEONATE_MASS: df[['Birth weight males', 'Birth weight females']].mean(axis=1) * 1000,
         s.LITTER_SIZE: df['Litter size AVG'],
         s.LITTERS_PER_YEAR_REPORTED: np.nan,  # FAO reports only the interval

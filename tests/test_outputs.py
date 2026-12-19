@@ -86,10 +86,13 @@ def test_livestock_species_and_limits(livestock, cfg):
         assert (iv > gestation + margin).all(), sp
 
 
-def test_livestock_adult_mass_is_female_where_reported(livestock):
-    has_mass = livestock[s.ADULT_MASS].notna()
-    assert set(livestock.loc[has_mass, 'adult_mass_source']) <= {'female', 'male'}
-    assert (livestock.loc[has_mass, 'adult_mass_source'] == 'female').mean() > 0.9
+def test_livestock_adult_mass_follows_config(livestock, cfg):
+    # sex_mean: mean of both sexes where both are reported; female: female's weight.
+    mode = cfg['fao']['adult_mass']
+    src = livestock.loc[livestock[s.ADULT_MASS].notna(), 'adult_mass_source']
+    allowed = {'female', 'male'} | ({'sex_mean'} if mode == 'sex_mean' else set())
+    assert set(src) <= allowed
+    assert (src == mode).mean() > 0.8
 
 
 def test_mammals_placental_only(mammals):

@@ -22,6 +22,7 @@ rule all:
         "tables/power_law_fits.md",
         "tables/phylo_fits.md",
         "tables/all_fits.csv",
+        "tables/livestock_mass_sensitivity.md",
         "results/checks.ok",
 
 
@@ -160,6 +161,25 @@ rule all_fits:
         "tables/all_fits.csv",
     shell:
         "{PY} scripts/summary.py --odr {input.odr} --phylo {input.phylo} --out {output}"
+
+
+rule livestock_mass_sensitivity:
+    # Livestock vs. wild trends with livestock mass = female vs. mean of sexes.
+    input:
+        raw=config["raw"]["fao"],
+        mammals="results/derived/mammals.csv",
+        fits="results/fits.csv",
+        all_fits="tables/all_fits.csv",
+        config="config.yaml",
+        code=["scripts/sensitivity.py", "src/lifehist/sensitivity.py",
+              "src/lifehist/preprocess.py", "src/lifehist/derive.py"],
+    output:
+        csv="results/livestock_mass_sensitivity.csv",
+        table="tables/livestock_mass_sensitivity.md",
+    shell:
+        "{PY} scripts/sensitivity.py --config {input.config} --mammals {input.mammals} "
+        "--fits {input.fits} --all-fits {input.all_fits} --out {output.csv} "
+        "--table {output.table}"
 
 
 rule plot:

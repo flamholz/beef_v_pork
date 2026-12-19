@@ -3,7 +3,10 @@
 raw:
   anage: data/downloads/anage_build15/anage_data.txt
   pantheria: data/downloads/PanTHERIA_1-0_WR05_Aug2008.txt
-  fao: data/030125_FAO_DAD-IS_export.csv
+  # FAO DAD-IS export (all species, all descriptive categories), downloaded
+  # from https://www.fao.org/dad-is/data/data-export/en on 2026-12-19. DAD-IS
+  # is unversioned, so the pipeline reads this dated snapshot.
+  fao: data/121926_FAO_DAD-IS_export.csv
 
 # Datasets the pipeline downloads (rule download) into the raw paths above.
 # sha256 is of the file written (for a zip, the extracted member): if the
@@ -25,12 +28,13 @@ downloads:
 
 days_per_year: 365.0
 
-anage:
-  # AnAge "Data quality" values to keep; "low" and "questionable" are dropped.
-  keep_data_quality: [acceptable, high]
-
 fao:
   species: [Cattle, Pig, Goat, Sheep]
+  # Livestock adult mass: sex_mean (mean of male and female weights, the same
+  # basis as the wild-mammal masses, which do not distinguish the sexes) or
+  # female (female weight where reported). tables/livestock_mass_sensitivity.md
+  # compares the two.
+  adult_mass: sex_mean
 
 # Plausibility filters. Values that fail are set to NaN and logged in
 # results/filter_log/<dataset>.csv with the rule name used below.
