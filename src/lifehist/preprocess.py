@@ -96,6 +96,35 @@ def preprocess_pantheria(raw, cfg):
     return _common_wild_filters(out, cfg, log), log
 
 
+# Ernest 2003 column -> shared column. Masses in g; missing = -999. Adult mass
+# is "Average mass of a non-pregnant adult female" (only female-specific
+# sources for strongly dimorphic species). Ernest gives litters/yr but no
+# interbirth interval, so litters/yr is used only where reported. Gestation,
+# weaning and lifespan (months) are not used.
+ERNEST_TRAITS = {
+    s.ADULT_MASS: 'mass(g)',
+    s.NEONATE_MASS: 'newborn(g)',
+    s.LITTER_SIZE: 'litter size',
+    s.LITTERS_PER_YEAR_REPORTED: 'litters/year',
+}
+
+
+def read_ernest(path):
+    return pd.read_csv(path, sep='\t', encoding='latin1', na_values=[-999, '-999'])
+
+
+def preprocess_ernest(raw, cfg):
+    """Ernest 2003 (placental nonvolant mammals), one row per species."""
+    log = f.FilterLog('ernest')
+    # The file ends with blank tab-only lines.
+    df = raw.dropna(subset=['Genus', 'species']).copy()
+    df['_binomial'] = df.Genus.str.strip() + ' ' + df.species.str.strip()
+    out = _taxonomy_and_traits(df, '_binomial', ['order', 'family', 'Genus', 'species'],
+                               ERNEST_TRAITS)
+    out[s.INTERBIRTH_INTERVAL] = np.nan
+    return _common_wild_filters(out, cfg, log), log
+
+
 def read_fao(path):
     return pd.read_csv(path)
 
@@ -126,8 +155,8 @@ def preprocess_fao(raw, cfg):
                 weight; adult_mass_source is 'female' or 'male'.
       sex_mean  the mean of the male and female weights where both are
                 reported, otherwise whichever exists ('sex_mean', 'female' or
-                'male'). This matches the wild-mammal masses, which do not
-                distinguish the sexes.
+                'male'). This matches the AnAge/PanTHERIA masses, which do
+                not distinguish the sexes; female matches Ernest 2003.
     neonate_mass_g is the mean of the male and female birth weights, since
     young of both sexes are born.
 

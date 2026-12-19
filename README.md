@@ -4,8 +4,9 @@ collaboration with gidi
 ## Fecundity pipeline
 
 Computes young mass production rate (neonate mass × litter size × litters/yr)
-vs. adult body mass for wild placental mammals (AnAge + PanTHERIA) and
-livestock (FAO DAD-IS: cattle, pigs, goats, sheep).
+vs. adult body mass for wild placental mammals (Ernest 2003, female masses;
+AnAge + PanTHERIA optional via `wild.source`) and livestock (FAO DAD-IS:
+cattle, pigs, goats, sheep; female mass).
 
     snakemake -c1                  # build everything in results/ and figures/fecundity_*.png
     pytest tests -m "not outputs"  # unit tests only

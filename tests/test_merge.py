@@ -112,3 +112,18 @@ def test_merge_rejects_names_that_collide_after_standardizing():
               ['Cebus apella', 'Primates', 2100, 210, 1, 1, 610]])
     with pytest.raises(ValueError, match='duplicate'):
         merge.merge_mammals(a, PANTHERIA, UPHAM)
+
+
+def test_single_source_standardizes_and_combines_collisions():
+    # One database used alone (Ernest 2003): old names mapped to Upham names;
+    # two records that collide are combined by geometric mean, not rejected.
+    e = wild([['Cebus apella', 'Primates', 2000, 200, 1, np.nan, np.nan],
+              ['Sapajus apella', 'Primates', 8000, np.nan, 1, 1, np.nan],
+              ['Mus musculus', 'Rodentia', 20, 1, 6, 5, np.nan]])
+    out = merge.single_source_mammals(e, 'ernest', UPHAM).set_index(s.ID)
+    assert out.index.tolist() == ['Sapajus apella', 'Mus musculus']
+    row = out.loc['Sapajus apella']
+    assert row[s.ADULT_MASS] == pytest.approx(4000)
+    assert row[s.NEONATE_MASS] == 200 and row[s.LITTERS_PER_YEAR_REPORTED] == 1
+    assert set(out.source) == {'ernest'} and set(out[s.GROUP]) == {s.WILD}
+    assert out.loc['Mus musculus', 'ernest_name'] == 'Mus musculus'

@@ -27,7 +27,8 @@ def main():
         ensure_dir(p)
     ratios.to_csv(args.out, index=False)
     with open(args.table, 'w') as fh:
-        fh.write(sens.markdown(ratios, odr, sens.wild_trends(fits, all_fits)))
+        fh.write(sens.markdown(ratios, odr, sens.wild_trends(fits, all_fits),
+                               cfg['wild']['source']))
     print(f'livestock mass sensitivity -> {args.out}, {args.table}')
 
 

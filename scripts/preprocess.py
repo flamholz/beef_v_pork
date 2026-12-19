@@ -5,7 +5,8 @@ import argparse
 from _common import ensure_dir, load_config
 from lifehist import preprocess as pp
 
-READERS = {'anage': (pp.read_anage, pp.preprocess_anage),
+READERS = {'ernest': (pp.read_ernest, pp.preprocess_ernest),
+           'anage': (pp.read_anage, pp.preprocess_anage),
            'pantheria': (pp.read_pantheria, pp.preprocess_pantheria),
            'fao': (pp.read_fao, pp.preprocess_fao)}
 

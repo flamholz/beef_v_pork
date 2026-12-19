@@ -4,13 +4,15 @@ How much offspring mass does a mammal produce per year, and how does that scale 
 
 ## Summary
 
-- **Young mass rate scales as roughly M^0.73–0.77 with adult body mass M**, and the relationship is tight: R = 0.94–0.96 across eight orders of magnitude in mass.
-- **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.8×), and a 500 kg mammal about 3%.
-- **The scaling comes almost entirely from neonate mass (∝ M^0.91–0.94),** reduced slightly because larger mammals produce fewer young per year (∝ M^−0.19 in wild mammals).
-- **Of the livestock, only pigs clearly out-produce wild mammals of the same size.** Against the ordinary fit, cattle, sheep and goats are 1.5–1.6× above the wild trend and pigs 4×. Against the steeper phylogenetic fit, cattle fall slightly below the wild trend (0.8×), sheep and goats sit on it (1.0–1.1×), and pigs remain well above it (2.6×).
-- **FAO GLEAM regional defaults give the same picture independently of the breed data.** GLEAM cattle sit at 0.7–1.0× the phylogenetic trend, and pigs above it (about 1.5–2.5× for 10–12 piglets per litter).
-- **A small vetted set of commercial beef cattle and pigs points the same way.** Cows from USDA breed evaluations sit at 1.1–1.3× the phylogenetic trend, and Danish and Irish sows at 3.3–3.6×. These figures use female weight only.
-- **Accounting for relatedness widens the plausible range of the exponent to about 0.62–0.85,** depending on the fitting method. The species are not independent data points (Pagel's λ ≈ 0.86–0.96).
+- **Adult mass is the female's throughout.** Wild mammals come from Ernest (2003), whose adult mass is that of a non-pregnant adult female; livestock use the female's weight. This is the usual basis for production-rate studies (e.g. Sibly & Brown 2007; Cerrito & Spear 2022), since young are produced by females.
+- **Young mass rate scales as roughly M^0.72–0.79 with adult body mass M**, and the relationship is tight: R = 0.94–0.96 across eight orders of magnitude in mass.
+- **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.7×), and a 500 kg mammal about 3%.
+- **The scaling comes almost entirely from neonate mass (∝ M^0.98 in wild mammals),** reduced because larger mammals produce fewer young per year (∝ M^−0.28).
+- **All four livestock species produce more young mass than wild mammals of the same size, and pigs by far the most.** Against the phylogenetic trend, cattle, sheep and goats are 1.4–1.6× above it and pigs 3.6×. Against the ordinary fit, the ruminants are 1.7–2.0× above it and pigs 4.5×.
+- **FAO GLEAM regional defaults give the same picture independently of the breed data.** GLEAM cattle sit at 1.0–1.7× the phylogenetic trend (medians 1.35 dairy, 1.44 beef), and pigs well above it (about 2.2–3.5× for 10–12 piglets per litter).
+- **A small vetted set of commercial beef cattle and pigs agrees.** Cows from USDA breed evaluations sit at 1.7–1.9× the phylogenetic trend, and Danish and Irish sows at 4.6–5.0×.
+- **How far above the trend livestock sit depends on the wild-mammal data.** The phylogenetic RMA exponent ranges from 0.78 (Ernest) to 0.85 (AnAge + PanTHERIA) across compilations, which changes the trend at livestock masses by about 30%. The PGLS slope (0.60–0.63) barely changes; the difference is in the scatter (see "Choice of wild-mammal data").
+- **Accounting for relatedness widens the plausible range of the exponent to about 0.62–0.78,** depending on the fitting method. The species are not independent data points (Pagel's λ ≈ 0.88–0.94).
 
 ## Data and calculation
 
@@ -18,14 +20,14 @@ Young mass rate (g/yr) = neonate mass × litter size × litters per year.
 
 | Source | Unit | N with young mass rate | Adult mass range |
 |---|---|---|---|
-| AnAge + PanTHERIA, merged | wild placental species | 841 (20 orders) | 2 g – 145 t |
-| FAO DAD-IS | livestock breeds | 364 (108 cattle, 64 goat, 51 pig, 141 sheep); 348 also have adult mass | 15 kg – 1,170 kg |
-| FAO GLEAM 2.0 (reference only, not fitted) | region × production system | 47 (19 cattle, 28 pig) | 68 kg – 822 kg |
+| Ernest 2003 | wild placental species (no bats) | 532 (14 orders) | 4 g – 149 t |
+| FAO DAD-IS | livestock breeds | 364 (108 cattle, 64 goat, 51 pig, 141 sheep); 348 also have adult mass | 13 kg – 2,085 kg (female) |
+| FAO GLEAM 2.0 (reference only, not fitted) | region × production system | 47 (19 cattle, 28 pig) | 64 kg – 750 kg (female) |
 | Vetted commercial records (reference only, not fitted) | breed group or national herd | 14 (12 beef cattle, 2 pig) | 238 kg – 616 kg (female) |
 
-- **Litters per year.** For wild mammals, the reported value is used when available (751 species). Otherwise it is 365 / interbirth interval (90 species). These are marked in the figures: open circles, or triangles in the presentation figure. The interval-based value overestimates for seasonal breeders. For livestock it is always 365 / parturition interval.
-- **Adult mass.** Wild-mammal masses are one value per species that doesn't distinguish the sexes. PanTHERIA standardizes its values to both sexes; AnAge doesn't say. Livestock adult mass is therefore the mean of the male and female weights where both are reported (`fao.adult_mass: sex_mean`), so both groups are on the same basis.
-- **All AnAge mammals are used.** AnAge's "Data quality" column rates only the maximum-longevity record, so it is not used as a filter. An earlier version of the pipeline dropped AnAge species rated "low" or "questionable"; including them adds 15 species and changes no wild-mammal exponent by more than 0.005. The exception is the phylogenetic RMA slope of litter size, which has no meaning because the underlying correlation is about zero.
+- **Wild mammals: Ernest (2003),** "Life history characteristics of placental nonvolant mammals" (Ecological Archives E084-093), 1,440 species. Its adult mass is the "average mass of a non-pregnant adult female", and for strongly dimorphic species only sources giving female weight were used. It has no bats. Species names are converted to the Upham et al. (2019) taxonomy. The AnAge + PanTHERIA merge used previously is still in the pipeline (`wild.source: anage_pantheria` in `config.yaml`); its masses don't distinguish the sexes.
+- **Litters per year.** Ernest reports litters per year directly and has no interbirth intervals, so every wild value is reported. For livestock it is always 365 / parturition interval. (With AnAge + PanTHERIA, 90 species fall back on 365 / interbirth interval, which overestimates for seasonal breeders; they are drawn as open circles.)
+- **Adult mass.** Wild masses are female, so livestock adult mass is the female's weight where reported, otherwise the male's (`fao.adult_mass: female`). GLEAM and the vetted records also use female weight.
 - **Implausible values are removed by filters**, each logged in `results/filter_log/`. Examples: intervals shorter than pregnancy length + 15 days, and neonates of at least 1/3 of the adult's mass in livestock. All thresholds are in `config.yaml`.
 
 ## Main fit
@@ -34,9 +36,9 @@ Orthogonal distance regression (ODR) on log–log data, with 95% bootstrap inter
 
 | Data | N | Exponent b | Prefactor a (g/yr at 1 g) | R | Typical fold error |
 |---|---:|---|---|---:|---:|
-| Wild mammals | 841 | 0.730 [0.713, 0.745] | 1.03 [0.90, 1.18] | 0.94 | 2.5 |
-| Livestock breeds | 348 | 0.765 [0.732, 0.799] | 1.20 [0.80, 1.78] | 0.89 | 1.5 |
-| Combined | 1,189 | 0.773 [0.761, 0.786] | 0.84 [0.74, 0.96] | 0.96 | 2.3 |
+| Wild mammals | 532 | 0.715 [0.696, 0.735] | 1.15 [0.98, 1.34] | 0.94 | 2.3 |
+| Livestock breeds | 348 | 0.787 [0.748, 0.827] | 1.03 [0.65, 1.63] | 0.89 | 1.5 |
+| Combined | 880 | 0.787 [0.772, 0.802] | 0.79 [0.67, 0.93] | 0.96 | 2.2 |
 
 The livestock-only fit spans little more than one order of magnitude in mass, so on its own it constrains the exponent poorly. The combined fit is pulled toward livestock, because each of the ~340 breeds counts as a separate data point.
 
@@ -46,28 +48,28 @@ Because the factors multiply, their exponents roughly add:
 
 | Factor (wild mammals) | Exponent | R |
 |---|---|---:|
-| Neonate mass | 0.910 [0.897, 0.923] | 0.97 |
-| × Litter size | −0.059 [−0.066, −0.052] | −0.29 |
-| × Litters per year | −0.107 [−0.117, −0.097] | −0.49 |
-| = Young per year | −0.185 [−0.202, −0.168] | −0.49 |
-| **Young mass rate (sum ≈ 0.73)** | **0.730 [0.713, 0.745]** | 0.94 |
+| Neonate mass | 0.975 [0.960, 0.990] | 0.97 |
+| × Litter size | −0.133 [−0.140, −0.126] | −0.66 |
+| × Litters per year | −0.132 [−0.144, −0.121] | −0.65 |
+| = Young per year | −0.283 [−0.299, −0.269] | −0.78 |
+| **Young mass rate (sum ≈ 0.69)** | **0.715 [0.696, 0.735]** | 0.94 |
 
 The sums don't add exactly, because each factor is fitted on the species that have that trait.
 
-Neonate mass does almost all the work. Litter size and litters per year each decline weakly with mass, and they do not compensate for each other: the two are *positively* correlated (r = +0.48; +0.40 after removing the effect of body mass). Species with many litters also tend to have large litters. See `figures/fecundity_calculation.png` and `figures/fecundity_litter_tradeoff.png`.
+Neonate mass does almost all the work. Litter size and litters per year each decline with mass, and they do not compensate for each other: the two are *positively* correlated (r = +0.52, mostly through their shared dependence on body mass; +0.12 after removing it). Species with many litters also tend to have large litters. See `figures/fecundity_calculation.png` and `figures/fecundity_litter_tradeoff.png`.
 
 ## Livestock compared with wild mammals
 
-Each species' median breed is compared with two wild-mammal trends at the same adult mass. One is the ODR fit above (exponent 0.73). The other is the phylogenetic RMA fit to wild species on the Upham tree (exponent 0.85; see below), which is the trend line in the presentation figure.
+Each species' median breed is compared with two wild-mammal trends at the same adult mass. One is the ODR fit above (exponent 0.715). The other is the phylogenetic RMA fit to wild species on the Upham tree (exponent 0.780; see below), which is the trend line in the presentation figure.
 
-| Species | Median adult mass | Median young mass rate | ODR prediction | Ratio | Ratio, phylogenetic RMA |
+| Species | Median adult mass (female) | Median young mass rate | ODR prediction | Ratio | Ratio, phylogenetic RMA |
 |---|---:|---:|---:|---:|---:|
-| Cattle | 730 kg | 29 kg/yr | 20 kg/yr | 1.5 | 0.78 |
-| Sheep | 67 kg | 5.4 kg/yr | 3.4 kg/yr | 1.6 | 1.09 |
-| Goat | 62 kg | 4.7 kg/yr | 3.2 kg/yr | 1.5 | 1.01 |
-| Pig | 119 kg | 21 kg/yr | 5.2 kg/yr | 4.0 | 2.56 |
+| Cattle | 550 kg | 29 kg/yr | 15 kg/yr | 2.0 | 1.47 |
+| Sheep | 55 kg | 5.4 kg/yr | 2.8 kg/yr | 1.9 | 1.64 |
+| Goat | 54 kg | 4.7 kg/yr | 2.8 kg/yr | 1.7 | 1.44 |
+| Pig | 110 kg | 21 kg/yr | 4.6 kg/yr | 4.5 | 3.62 |
 
-Against the ODR fit, the ruminants sit within the typical 2.5-fold scatter of wild mammals, though consistently above it. Against the steeper phylogenetic trend, they match the wild-mammal expectation, or for cattle fall slightly below it. Pigs are well above either trend, because of large litters (median 8.5) and more than two litters a year. Relative to her own mass (mean-of-sexes basis), a sow produces about 14% of her body mass in young per year; for cattle the figure is 4%.
+The ruminants sit 1.4–2.0× above the wild trend, within the typical 2.3-fold scatter of wild mammals but consistently above it. Pigs are well above either trend, because of large litters (median 8.5) and more than two litters a year. Relative to her own mass, a sow produces about 19% of her body mass in young per year; for cattle the figure is 5%.
 
 ### Independent check: FAO GLEAM regional defaults
 
@@ -76,7 +78,7 @@ DAD-IS breed records are entered by national coordinators and are not vetted cen
 - dairy and beef cattle in 10 world regions;
 - pigs in backyard, intermediate and industrial systems.
 
-Young mass rate is computed the same way, from GLEAM's adult weights (mean of sexes), offspring birth weight and parturitions per year:
+Young mass rate is computed the same way, from GLEAM's adult female weights, offspring birth weight and parturitions per year:
 
 - **Cattle:** one calf per calving, at GLEAM's calving rate.
 - **Pigs:** GLEAM's published tables give no litter size, so each pig system is drawn as a range over 6–14 piglets per litter (config `gleam.pig_litter_size`).
@@ -85,16 +87,16 @@ GLEAM points are drawn on panel E of `figures/fecundity_calculation.png` and are
 
 | GLEAM | Regions | Adult mass | Ratio, phylogenetic RMA (median) | Ratio, ODR (median) |
 |---|---:|---|---|---|
-| Dairy cattle | 10 | 308–822 kg | 0.68–0.93 (0.83) | 1.19–1.78 (1.58) |
-| Beef cattle | 9 | 296–744 kg | 0.70–1.01 (0.90) | 1.21–1.90 (1.64) |
-| Backyard pigs | 9 | 68–134 kg | 1.2–2.9 at 6–14 piglets | 1.9–4.5 at 6–14 piglets |
-| Intermediate pigs | 9 | 185–245 kg | 0.9–2.1 at 6–14 piglets | 1.5–3.5 at 6–14 piglets |
-| Industrial pigs | 10 | 185–245 kg | 1.2–2.7 at 6–14 piglets | 2.0–4.6 at 6–14 piglets |
+| Dairy cattle | 10 | 287–750 kg | 1.02–1.55 (1.35) | 1.34–2.14 (1.86) |
+| Beef cattle | 9 | 250–650 kg | 1.12–1.67 (1.44) | 1.46–2.28 (1.94) |
+| Backyard pigs | 9 | 64–127 kg | 1.7–4.1 at 6–14 piglets | 2.1–5.0 at 6–14 piglets |
+| Intermediate pigs | 9 | 174–230 kg | 1.3–3.0 at 6–14 piglets | 1.7–3.9 at 6–14 piglets |
+| Industrial pigs | 10 | 175–230 kg | 1.7–4.0 at 6–14 piglets | 2.2–5.2 at 6–14 piglets |
 
-The pig ranges are the medians over regions at 6 and 14 piglets per litter.
+The pig ranges are the medians over regions at 6 and 14 piglets per litter. Adult masses are GLEAM's female weights.
 
-- **Cattle:** GLEAM agrees with the DAD-IS breeds. Cattle sit on or slightly below the phylogenetic trend (DAD-IS median 0.78).
-- **Pigs:** with 10–12 piglets per litter, GLEAM pigs come out at 1.5–2.5× the phylogenetic trend. That is lower than the DAD-IS median (2.56) but still clearly above the wild-mammal expectation, and even at only 6 piglets per litter they are near or above it (medians 0.9–1.2).
+- **Cattle:** GLEAM agrees with the DAD-IS breeds. Cattle sit modestly above the phylogenetic trend (DAD-IS median 1.47).
+- **Pigs:** with 10–12 piglets per litter, GLEAM pigs come out at 2.2–3.5× the phylogenetic trend, a little below the DAD-IS median (3.62). Even at only 6 piglets per litter they are above it (medians 1.3–1.7).
 
 ### Independent check: vetted commercial beef cattle and pigs
 
@@ -109,19 +111,18 @@ To test the livestock result on measured data, `data/vetted_livestock.csv` holds
 
 | Vetted records | N | Female mass | Ratio, phylogenetic RMA (median) | Ratio, ODR (median) |
 |---|---|---|---|---|
-| Beef cows, 1990s (USDA MARC Cycle V) | 6 | 515–598 kg | 1.13–1.28 (1.24) | 2.11–2.38 (2.31) |
-| Beef cows, 1970s (USDA MARC Cycle I) | 6 | 485–616 kg | 1.22–1.28 (1.26) | 2.29–2.39 (2.36) |
-| Danish sows (DanBred) | 1 | 238 kg | 3.61 | 6.10 |
-| Irish sows (Large White × Landrace) | 1 | 242 kg | 3.31 | 5.60 |
+| Beef cows, 1990s (USDA MARC Cycle V) | 6 | 515–598 kg | 1.66–1.88 (1.83) | 2.28–2.58 (2.50) |
+| Beef cows, 1970s (USDA MARC Cycle I) | 6 | 485–616 kg | 1.81–1.89 (1.87) | 2.49–2.59 (2.56) |
+| Danish sows (DanBred) | 1 | 238 kg | 5.04 | 6.52 |
+| Irish sows (Large White × Landrace) | 1 | 242 kg | 4.62 | 5.99 |
 
 What the vetted set shows:
 
-- **Beef cattle:** the cows sit slightly above the phylogenetic trend, the same at 1970s and 1990s genetics. That is a little higher than GLEAM beef cattle (median 0.90) and the DAD-IS cattle (0.78), partly because adult mass here is the cow's weight rather than the mean of the sexes.
-- **Pigs:** these modern hyper-prolific herds are further above the trend than GLEAM or the DAD-IS median (2.56). Each sow produces about 9–10% of her own weight per litter, at more than two litters a year.
+- **Beef cattle:** the cows sit above the phylogenetic trend, the same at 1970s and 1990s genetics. That is a little higher than GLEAM beef cattle (median 1.44) and the DAD-IS cattle (1.47).
+- **Pigs:** these modern hyper-prolific herds are further above the trend than GLEAM or the DAD-IS median (3.62). Each sow produces about 9–10% of her own weight per litter, at more than two litters a year.
 
 Caveats specific to this set:
 
-- **Female mass only.** None of the sources reports male weights, so these points are not on the same mass basis as the DAD-IS breeds. Using the mean of the sexes would lower every ratio. As a rough guess (not from the sources), males weighing 1.3–1.7× the females would lower the ratios by about 10–20%.
 - **Heavy terminal sires.** The calves were sired by Charolais and crossbred Belgian Blue bulls (1990s) or Brown Swiss bulls (1970s), which raises their birth weights.
 - **Young sows.** The sows average 2–3 parities and are lighter than fully grown sows, which raises their ratios.
 - **Mixed years for pigs.** Reproduction is from 2025 and weights from 2016–2023. Only piglets born alive are counted.
@@ -129,31 +130,48 @@ Caveats specific to this set:
 
 ## Accounting for relatedness
 
-Closely related species share traits, so treating 841 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped, and livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species (N = 810):
+Closely related species share traits, so treating 532 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped (41 of Ernest's species have names the tree doesn't match), and livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species (N = 495):
 
 | OLS | PGLS (λ) | RMA | Phylogenetic RMA |
 |---|---|---:|---:|
-| 0.700 ± 0.018 | 0.625 ± 0.036 (0.86) | 0.745 | 0.849 |
+| 0.686 ± 0.022 | 0.617 ± 0.040 (0.89) | 0.729 | 0.784 |
 
-- **Phylogenetic signal is strong** (λ = 0.86), and the standard errors roughly double once relatedness is accounted for.
-- **The result doesn't depend on the details of the tree.** An earlier version also fitted on a rough tree built from the taxonomy (order, family, genus), and gave nearly the same young-mass-rate exponents (PGLS 0.65 vs 0.63; phylogenetic RMA 0.85 on both).
-- **The two kinds of fit now diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.73. The regression-type fit (PGLS) then gives 0.62–0.63, and the symmetric fit (phylogenetic RMA) 0.85. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.85**.
+- **Phylogenetic signal is strong** (λ = 0.89), and the standard errors roughly double once relatedness is accounted for.
+- **The two kinds of fit diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.78. The regression-type fit (PGLS) then gives 0.62, and the symmetric fit (phylogenetic RMA) 0.78. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.78**.
 - **The bootstrap intervals in the main fit are too narrow** for the same reason.
+
+### Choice of wild-mammal data
+
+The phylogenetic RMA exponent is close to the PGLS slope divided by the phylogenetic correlation, so it rises as the scatter grows. Different compilations of wild-mammal data therefore give different exponents even when the underlying slope is the same. Young mass rate, wild species only, on the Upham tree:
+
+| Wild data | Mass basis | N | PGLS | Phylo. r | Phylo. RMA | Trend at 550 kg |
+|---|---|---:|---:|---:|---:|---:|
+| Ernest 2003 (default) | female | 491 | 0.617 | 0.78 | 0.780 | 20 kg/yr |
+| AnAge alone, reported litters/yr only | sexes not distinguished | 595 | 0.613 | 0.77 | 0.779 | 19 kg/yr |
+| AnAge alone | sexes not distinguished | 647 | 0.603 | 0.75 | 0.792 | 21 kg/yr |
+| AnAge + PanTHERIA, reported litters/yr only | sexes not distinguished | 724 | 0.634 | 0.77 | 0.810 | 23 kg/yr |
+| Cerrito & Spear 2022 | mostly female | 749 | 0.634 | 0.75 | 0.831 | 28 kg/yr |
+| AnAge + PanTHERIA (previous default) | sexes not distinguished | 806 | 0.624 | 0.73 | 0.846 | 30 kg/yr |
+
+- **The PGLS slope is stable (0.60–0.63); the scatter is not.** Species whose litters per year is inferred from an interbirth interval are the noisiest. Dropping them lowers the AnAge + PanTHERIA exponent from 0.846 to 0.810, and AnAge alone from 0.792 to 0.779, the same as Ernest.
+- **It is not about bats or about female mass.** Dropping bats from AnAge + PanTHERIA changes the exponent only from 0.846 to 0.835. On the species Ernest and AnAge + PanTHERIA share, the two give the same exponent (0.775 and 0.774).
+- **Consequence:** at livestock body masses the trend differs by about 30% between compilations, and every livestock ratio to it shifts by the same factor. With AnAge + PanTHERIA and mean-of-sexes livestock mass (the previous default), cattle sat at 0.78× the phylogenetic trend and pigs at 2.56×, against 1.47× and 3.62× now. Pigs are well above the trend either way; whether cattle, sheep and goats are above it or on it depends on this choice.
+- Ernest 2003 is the default because it is the only one of these compilations whose adult mass is female throughout. Cerrito & Spear (2022; data on OSF) use female mass where available, but female and averaged values are mixed without a per-value flag. Only Ernest and AnAge + PanTHERIA are in the pipeline; the other rows were fitted separately with the same code.
 
 ## Caveats
 
-1. **Seasonal breeders.** 365 / interbirth interval assumes breeding all year. Among species that report both values, it overestimates litters per year by a median of about 3× for fast breeders. It is used for 90 wild species (mainly rodents, carnivores and primates), which biases their young mass rate upward.
+1. **Wild-mammal coverage.** Ernest 2003 gives a young mass rate for 532 species, against 841 for AnAge + PanTHERIA. It has no bats, and species without a reported litters per year are left out (it has no interbirth intervals to fall back on). See "Choice of wild-mammal data" for how much this matters.
 2. **Averages, not individuals.** All traits are species or breed averages, and litters per year applies to a female while she is breeding. Young mass rate is therefore a per-breeding-female rate, not a lifetime or population average.
-3. **Remaining data errors.** Some livestock records are still implausible. For example, one cattle breed lists a female weight of 2,085 kg (male 255 kg), probably 208.5 kg; its mean-of-sexes mass is 1,170 kg. Many of the breeds furthest above the trend rest on impossible parturition intervals, sows listed at market weight, or values copied across a country's breeds. See `docs/livestock_top_breeds_verification.md`. Species medians barely change when these are removed, and GLEAM and the vetted commercial records give similar species-level results.
-4. **Name matching.** AnAge and PanTHERIA are merged by species name, after converting names to the Upham et al. (2019) taxonomy. Synonyms that taxonomy does not cover remain separate records.
-5. **Livestock mass basis.** Using the female's weight for livestock instead (`fao.adult_mass: female`; `tables/livestock_mass_sensitivity.md`) would put livestock on a lighter basis than the wild species, and raises each ratio to the wild trend by 5–30%. Against the phylogenetic trend: cattle 0.78 → 1.00, sheep 1.09 → 1.29, goats 1.01 → 1.14, pigs 2.56 → 2.73. The livestock-only exponent would rise from 0.765 to 0.787. Pigs are the clear outlier either way.
-6. **Uncertainty from averaging** — for example, disagreement between AnAge and PanTHERIA, or between male and female birth weights — is not yet carried into the fits.
+3. **Remaining data errors.** Some livestock records are still implausible. For example, one cattle breed lists a female weight of 2,085 kg (male 255 kg), probably 208.5 kg, and that value is used as its adult mass. Many of the breeds furthest above the trend rest on impossible parturition intervals, sows listed at market weight, or values copied across a country's breeds. See `docs/livestock_top_breeds_verification.md`. Species medians barely change when these are removed, and GLEAM and the vetted commercial records give similar species-level results.
+4. **Name matching.** Ernest's species names predate the 2005 taxonomy. They are converted to the Upham et al. (2019) taxonomy where the taxonomy file allows; 41 species with a young mass rate don't match a tree tip and are left out of the phylogenetic fits.
+5. **Livestock mass basis.** Using the mean of male and female weights for livestock instead (`fao.adult_mass: sex_mean`; `tables/livestock_mass_sensitivity.md`) would put livestock on a heavier basis than the female wild masses, and lowers each ratio to the wild trend by 5–20%. Against the phylogenetic trend: cattle 1.47 → 1.18, sheep 1.64 → 1.40, goats 1.44 → 1.29, pigs 3.62 → 3.41.
+6. **Uncertainty from averaging** — for example, between male and female birth weights — is not yet carried into the fits.
 
 ## Reproducing
 
 ```
-snakemake -c1                   # everything, including downloading AnAge, PanTHERIA and GLEAM
+snakemake -c1                   # everything, including downloading Ernest 2003 and GLEAM
 pytest tests -m "not outputs"   # unit tests
 ```
 
-The phylogenetic fits need R with ape, phylolm and phytools. Data sources: AnAge Build 15 (July 2023), PanTHERIA 1.0 and FAO GLEAM 2.0 Supplement S1 (data reference year 2010), all downloaded by the pipeline and checked against pinned checksums (`config.yaml`); FAO DAD-IS export (downloaded 19 December 2026, `data/121926_FAO_DAD-IS_export.csv`), the vetted commercial records (`data/vetted_livestock.csv`, sources in `data/vetted_livestock_sources.csv`), and Upham, Esselstyn & Jetz 2019, *PLoS Biol* 17:e3000494 (tree and taxonomy in `data/upham2019/`).
+The phylogenetic fits need R with ape, phylolm and phytools. Data sources: Ernest 2003 (Ecology 84:3402, Ecological Archives E084-093), FAO GLEAM 2.0 Supplement S1 (data reference year 2010), both downloaded by the pipeline and checked against pinned checksums (`config.yaml`); AnAge Build 15 and PanTHERIA 1.0 are also downloaded when `wild.source: anage_pantheria`; FAO DAD-IS export (downloaded 19 December 2026, `data/121926_FAO_DAD-IS_export.csv`), the vetted commercial records (`data/vetted_livestock.csv`, sources in `data/vetted_livestock_sources.csv`), and Upham, Esselstyn & Jetz 2019, *PLoS Biol* 17:e3000494 (tree and taxonomy in `data/upham2019/`).

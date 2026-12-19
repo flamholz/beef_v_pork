@@ -1,6 +1,7 @@
 # Configuration for the fecundity (young mass rate) pipeline. See Snakefile.
 
 raw:
+  ernest: data/downloads/Mammal_lifehistories_v2.txt
   anage: data/downloads/anage_build15/anage_data.txt
   pantheria: data/downloads/PanTHERIA_1-0_WR05_Aug2008.txt
   # FAO DAD-IS export (all species, all descriptive categories), downloaded
@@ -21,6 +22,14 @@ raw:
 # data/downloads/ is gitignored. The older copies in data/ are kept for the
 # notebooks.
 downloads:
+  ernest:
+    # Ernest 2003, "Life history characteristics of placental nonvolant
+    # mammals", Ecology 84:3402, Ecological Archives E084-093 (v2). Adult mass
+    # is "Average mass of a non-pregnant adult female"; "If strong sexual
+    # dimorphism exists in a species, then only data sources specifying female
+    # weight were included" (metadata). No bats (nonvolant only).
+    url: https://esapubs.org/archive/ecol/E084/093/Mammal_lifehistories_v2.txt
+    sha256: 9b7a4ef7082c7b37ab76b922cfd5c86fd3e49444fa2db180439cfbe051fef6b9
   anage:
     # AnAge Build 15 (released 2023-07-03). The site serves only the latest
     # build. Tacutu et al. 2013, Nucleic Acids Res. 41:D1027-D1033.
@@ -41,6 +50,16 @@ downloads:
 
 days_per_year: 365.0
 
+# Wild-mammal data behind the allometry (results/derived/mammals.csv):
+#   ernest          Ernest 2003 alone: female adult masses, the basis of
+#                   production-rate scaling studies (e.g. Sibly & Brown 2007,
+#                   PNAS 104:17707). No bats, and litters/yr only where
+#                   reported (no interbirth interval).
+#   anage_pantheria AnAge + PanTHERIA merged (geometric mean where both have a
+#                   value). Adult masses don't distinguish the sexes.
+wild:
+  source: ernest
+
 # GLEAM regional defaults, drawn for comparison on the calculation figure
 # (panel E); they are not fitted. Cattle: dairy and beef herds; pigs:
 # backyard, intermediate and industrial systems. Adult mass follows
@@ -51,11 +70,12 @@ gleam:
 
 fao:
   species: [Cattle, Pig, Goat, Sheep]
-  # Livestock adult mass: sex_mean (mean of male and female weights, the same
-  # basis as the wild-mammal masses, which do not distinguish the sexes) or
-  # female (female weight where reported). tables/livestock_mass_sensitivity.md
+  # Livestock adult mass: female (female weight where reported, else male),
+  # matching the Ernest 2003 wild masses (wild.source: ernest), or sex_mean
+  # (mean of male and female weights), matching AnAge/PanTHERIA, whose masses
+  # don't distinguish the sexes. tables/livestock_mass_sensitivity.md
   # compares the two.
-  adult_mass: sex_mean
+  adult_mass: female
 
 # Plausibility filters. Values that fail are set to NaN and logged in
 # results/filter_log/<dataset>.csv with the rule name used below.

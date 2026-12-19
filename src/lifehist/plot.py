@@ -177,12 +177,21 @@ def add_vetted(ax, vetted, pal):
 
 
 def _source_key(color, reported='litters/yr reported',
-                interval='365 / interbirth interval'):
-    """Legend handles for filled (reported) vs. open (calculated) wild markers."""
-    return [plt.Line2D([], [], ls='', marker='o', markersize=4, color=color,
-                       markeredgecolor='none', label=reported),
-            plt.Line2D([], [], ls='', marker='o', markersize=4, markerfacecolor='none',
-                       markeredgecolor=OPEN_EDGE, markeredgewidth=0.7, label=interval)]
+                interval='365 / interbirth interval', with_interval=True):
+    """Legend handles for filled (reported) vs. open (calculated) wild markers.
+    with_interval=False leaves out the open marker (e.g. Ernest 2003, which
+    reports litters/yr and has no intervals)."""
+    handles = [plt.Line2D([], [], ls='', marker='o', markersize=4, color=color,
+                          markeredgecolor='none', label=reported)]
+    if with_interval:
+        handles.append(plt.Line2D([], [], ls='', marker='o', markersize=4,
+                                  markerfacecolor='none', markeredgecolor=OPEN_EDGE,
+                                  markeredgewidth=0.7, label=interval))
+    return handles
+
+
+def _any_from_interval(mammals):
+    return (mammals[s.LITTERS_PER_YEAR_SOURCE] == FROM_INTERVAL).any()
 
 
 def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=None,
@@ -248,7 +257,8 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
         ax_out.set_xlim(lims[0])
         ax_out.set_ylim(lims[1])
 
-    ax_lpy.legend(handles=_source_key(pal[s.WILD]), fontsize=6.5, loc='lower left',
+    ax_lpy.legend(handles=_source_key(pal[s.WILD], with_interval=_any_from_interval(mammals)),
+                  fontsize=6.5, loc='lower left',
                   framealpha=0.85, title='wild mammals', title_fontsize=6.5)
     ax_lpy.text(0.97, 0.03, 'livestock: 365 / parturition\ninterval (d)',
                 transform=ax_lpy.transAxes, ha='right', va='bottom', fontsize=6,
@@ -376,7 +386,8 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
                edgecolor=plt.get_cmap('viridis')(norm(d.loc[calc, s.ADULT_MASS])))
     fig.colorbar(sc, ax=ax, label='Adult body mass (g)')
     ax.legend(handles=_source_key('0.5', reported='reported (or livestock)',
-                                  interval='wild, 365 / interbirth interval'),
+                                  interval='wild, 365 / interbirth interval',
+                                  with_interval=calc.any()),
               fontsize=7, loc='upper center', bbox_to_anchor=(0.5, -0.13), ncol=2,
               frameon=False, title='litters/yr', title_fontsize=7)
     ax.set_title('B', loc='left', fontsize=11, fontweight='bold')

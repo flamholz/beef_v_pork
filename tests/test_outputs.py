@@ -100,9 +100,17 @@ def test_mammals_placental_only(mammals):
     assert not mammals['order'].isin(METATHERIAN_ORDERS).any()
 
 
-def test_merge_keeps_values_present_in_either_database(mammals):
+def test_wild_source_follows_config(mammals, cfg):
+    expected = {'ernest': {'ernest'},
+                'anage_pantheria': {'anage', 'pantheria', 'both'}}[cfg['wild']['source']]
+    assert set(mammals.source) <= expected
+
+
+def test_merge_keeps_values_present_in_either_database(mammals, cfg):
     """Regression test for the old merge, which dropped PanTHERIA values for
     species also in AnAge: a merged value is missing only if both are."""
+    if cfg['wild']['source'] != 'anage_pantheria':
+        pytest.skip('wild data is not the AnAge/PanTHERIA merge')
     a = load('clean/anage.csv').set_index(s.ID)
     p = load('clean/pantheria.csv').set_index(s.ID)
     both = mammals[mammals.source == 'both']   # looked up by their original names
@@ -116,10 +124,14 @@ def test_merge_keeps_values_present_in_either_database(mammals):
     ('Mus musculus', 20, 80),       # house mouse: ~6 pups x ~5-10 litters/yr
     ('Rattus norvegicus', 15, 60),
     ('Sus scrofa', 5, 15),          # wild boar: ~5-7 piglets x ~1.5 litters/yr
-    ('Homo sapiens', 0.2, 0.6),
+    ('Homo sapiens', 0.2, 0.6),     # not in Ernest 2003
+    ('Pan troglodytes', 0.15, 0.4),  # chimpanzee: 1 young every ~4-6 yr
 ])
 def test_known_young_per_year(mammals, species, lo, hi):
-    v = mammals.set_index(s.ID).loc[species, s.YOUNG_PER_YEAR]
+    m = mammals.set_index(s.ID)
+    if species not in m.index:
+        pytest.skip(f'{species} not in the wild data')
+    v = m.loc[species, s.YOUNG_PER_YEAR]
     assert lo < v < hi
 
 
@@ -150,7 +162,8 @@ def test_bootstrap_intervals_bracket_estimates(fits):
 
 def test_no_species_counted_under_two_names(mammals, cfg):
     """Regression test: AnAge (current) and PanTHERIA (2005) names for one species
-    used to become two records. No two records may share an Upham et al. tip."""
+    used to become two records. No two records may share an Upham et al. tip.
+    Ernest 2003 uses pre-2005 names, so the same applies to it."""
     upham = pd.read_csv(os.path.join(REPO_DIR, cfg['upham2019']['taxonomy']))
     by_name = set(upham.Species_Name)
     has = upham.MSW3_sciName_matched.notna()
@@ -158,6 +171,8 @@ def test_no_species_counted_under_two_names(mammals, cfg):
     names = mammals[s.ID].str.replace(' ', '_')
     canon = pd.Series([n if n in by_name else by_msw3.get(n) for n in names]).dropna()
     assert canon.is_unique, canon[canon.duplicated()].tolist()[:5]
+    if cfg['wild']['source'] != 'anage_pantheria':
+        return
     for pair in [('Sapajus apella', 'Cebus apella'),
                  ('Callospermophilus lateralis', 'Spermophilus lateralis')]:
         assert pair[0] in mammals[s.ID].values and pair[1] not in mammals[s.ID].values
@@ -215,15 +230,21 @@ def test_gleam_reference(cfg):
     assert g.loc[g.species == 'Pig', 'litter_size_lo'].eq(cfg['gleam']['pig_litter_size'][0]).all()
 
 
-def test_vetted_reference():
+def test_vetted_reference(cfg):
     v = load('vetted_livestock.csv').set_index('record_id')
     assert v.species.value_counts().to_dict() == {'Cattle': 12, 'Pig': 2}
     assert (v[s.YOUNG_MASS_RATE] > 0).all()
-    # Ratios to the wild phylogenetic RMA trend, as computed by hand from the
-    # sources: USDA MARC cows ~1.1-1.3, Danish and Irish sows ~3.3-3.6.
-    a, b = 0.410423, 0.846143
-    ratio = v[s.YOUNG_MASS_RATE] / (a * v[s.ADULT_MASS] ** b)
-    assert ratio['marc5_hereford'] == pytest.approx(1.25, abs=0.01)
-    assert ratio['marc1_jersey'] == pytest.approx(1.26, abs=0.01)
-    assert ratio['dk_danbred'] == pytest.approx(3.61, abs=0.01)
-    assert ratio['ie_lw_lr'] == pytest.approx(3.31, abs=0.01)
+    # Ratios to the wild phylogenetic RMA trend (female masses throughout),
+    # checked by hand: USDA MARC cows ~1.7-1.9, Danish and Irish sows ~4.6-5.0.
+    if cfg['wild']['source'] != 'ernest':
+        pytest.skip('expected ratios are for the Ernest 2003 trend')
+    t = load('../tables/all_fits.csv')
+    r = t[(t.trait == s.YOUNG_MASS_RATE) & (t.subset == 'wild') & (t.tree == 'upham2019')
+          & (t.method == 'phylo. RMA')].iloc[0]
+    assert (r.prefactor, r.exponent) == (pytest.approx(0.6649, abs=1e-4),
+                                         pytest.approx(0.7803, abs=1e-4))
+    ratio = v[s.YOUNG_MASS_RATE] / (r.prefactor * v[s.ADULT_MASS] ** r.exponent)
+    assert ratio['marc5_hereford'] == pytest.approx(1.85, abs=0.01)
+    assert ratio['marc1_jersey'] == pytest.approx(1.85, abs=0.01)
+    assert ratio['dk_danbred'] == pytest.approx(5.04, abs=0.01)
+    assert ratio['ie_lw_lr'] == pytest.approx(4.62, abs=0.01)

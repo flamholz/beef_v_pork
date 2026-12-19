@@ -1,4 +1,4 @@
-"""Merge AnAge and PanTHERIA into one table of wild mammals."""
+"""Assemble the wild-mammal table: merge AnAge and PanTHERIA, or use one database (Ernest 2003)."""
 
 import numpy as np
 import pandas as pd
@@ -88,6 +88,32 @@ def merge_mammals(anage, pantheria, upham_taxonomy=None):
         out['pantheria_name'] = p['source_name']
     out[s.GROUP] = s.WILD
     return out.reset_index()
+
+
+def single_source_mammals(df, source, upham_taxonomy=None):
+    """One cleaned wild database on its own (e.g. Ernest 2003), shaped like
+    merge_mammals' output: names standardized to Upham et al. 2019 (original
+    name in `<source>_name`), `source` set to the database name.
+
+    Two records that standardize to one name are combined like the merge:
+    geometric mean of each trait over the records that have it.
+    """
+    df = df.copy()
+    if upham_taxonomy is not None:
+        df = standardize_names(df, upham_taxonomy).rename(columns={'source_name': f'{source}_name'})
+    if df[s.ID].duplicated().any():
+        def gmean(x):
+            x = x[x > 0]
+            if len(x) <= 1:   # a lone value passes through unchanged, as in the merge
+                return x.iloc[0] if len(x) else np.nan
+            return np.exp(np.log(x).mean())
+        traits = df.groupby(s.ID, sort=False)[s.MEASURED].agg(gmean)
+        df = df.drop_duplicates(s.ID).set_index(s.ID)
+        df[s.MEASURED] = traits.loc[df.index]
+        df = df.reset_index()
+    df['source'] = source
+    df[s.GROUP] = s.WILD
+    return df.reset_index(drop=True)
 
 
 def keep_placental(df, log):

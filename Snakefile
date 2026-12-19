@@ -1,8 +1,9 @@
 # Fecundity pipeline: young mass production rate vs. adult body mass.
 #
-#   raw AnAge, PanTHERIA (downloaded, checksum-verified), FAO DAD-IS
+#   raw Ernest 2003, AnAge, PanTHERIA (downloaded, checksum-verified), FAO DAD-IS
 #     -> preprocess + filter (per database; removals logged)
-#     -> merge AnAge + PanTHERIA (wild placental mammals)
+#     -> wild placental mammals (config wild.source): Ernest 2003 alone
+#        (default; female masses) or AnAge + PanTHERIA merged
 #     -> derive litters/yr, young/yr, young mass rate
 #     -> fit power laws -> plot
 #     -> check outputs (pytest)
@@ -12,6 +13,8 @@
 configfile: "config.yaml"
 
 PY = "python"
+WILD = config["wild"]["source"]
+WILD_DBS = {"ernest": ["ernest"], "anage_pantheria": ["anage", "pantheria"]}[WILD]
 FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff", "young_mass_rate_talk"]
 
 
@@ -28,7 +31,7 @@ rule all:
 
 
 rule download:
-    # Fetch AnAge / PanTHERIA / GLEAM and verify the pinned checksum (config: downloads).
+    # Fetch Ernest / AnAge / PanTHERIA / GLEAM and verify the pinned checksum (config: downloads).
     output:
         "data/downloads/{path}",
     params:
@@ -46,28 +49,43 @@ rule preprocess:
         clean="results/clean/{db}.csv",
         log="results/filter_log/{db}.csv",
     wildcard_constraints:
-        db="anage|pantheria|fao",
+        db="ernest|anage|pantheria|fao",
     shell:
         "{PY} scripts/preprocess.py {wildcards.db} --config {input.config} "
         "--out {output.clean} --log {output.log}"
 
 
 rule merge_mammals:
+    # AnAge + PanTHERIA (used when wild.source: anage_pantheria).
     input:
         anage="results/clean/anage.csv",
         pantheria="results/clean/pantheria.csv",
         upham_taxonomy=config["upham2019"]["taxonomy"],
         code=["scripts/merge.py", "src/lifehist/merge.py"],
     output:
-        merged="results/merged/mammals.csv",
+        merged="results/merged/anage_pantheria.csv",
         log="results/filter_log/merged_mammals.csv",
     shell:
         "{PY} scripts/merge.py --anage {input.anage} --pantheria {input.pantheria} "
         "--upham-taxonomy {input.upham_taxonomy} --out {output.merged} --log {output.log}"
 
 
+rule ernest_mammals:
+    # Ernest 2003 alone (wild.source: ernest), names standardized to Upham et al.
+    input:
+        ernest="results/clean/ernest.csv",
+        upham_taxonomy=config["upham2019"]["taxonomy"],
+        code=["scripts/merge.py", "src/lifehist/merge.py"],
+    output:
+        merged="results/merged/ernest.csv",
+        log="results/filter_log/ernest_mammals.csv",
+    shell:
+        "{PY} scripts/merge.py --single ernest={input.ernest} "
+        "--upham-taxonomy {input.upham_taxonomy} --out {output.merged} --log {output.log}"
+
+
 def derive_input(wc):
-    return {"mammals": "results/merged/mammals.csv",
+    return {"mammals": f"results/merged/{WILD}.csv",
             "livestock": "results/clean/fao.csv"}[wc.table]
 
 
@@ -243,7 +261,9 @@ rule check_outputs:
         "results/derived/mammals.csv",
         "results/derived/livestock.csv",
         "results/fits.csv",
-        expand("results/filter_log/{db}.csv", db=["anage", "pantheria", "fao", "merged_mammals"]),
+        expand("results/filter_log/{db}.csv",
+               db=WILD_DBS + ["fao", {"ernest": "ernest_mammals",
+                                      "anage_pantheria": "merged_mammals"}[WILD]]),
         "tables/all_fits.csv",
         "tables/livestock_breeds_vs_wild_trend.csv",
         "results/gleam.csv",

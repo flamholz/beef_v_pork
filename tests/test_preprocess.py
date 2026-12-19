@@ -56,6 +56,27 @@ def test_pantheria_missing_code_and_neonate_filter(cfg, tmp_path):
     assert set(log.to_frame().rule) == {'nonpositive', 'neonate >= 0.9 x adult'}
 
 
+def test_ernest_columns_missing_code_and_blank_rows(cfg, tmp_path):
+    cols = ['order', 'family', 'Genus', 'species', 'mass(g)', 'gestation(mo)', 'newborn(g)',
+            'weaning(mo)', 'wean mass(g)', 'AFR(mo)', 'max. life(mo)', 'litter size',
+            'litters/year', 'refs']
+    path = tmp_path / 'e.txt'
+    pd.DataFrame([['Rodentia', 'Muridae', 'Mus', 'musculus ', 18, 0.65, 1.2, 0.7, 7, 1.6,
+                   48, 6, 5.5, '"1,2"'],
+                  ['Carnivora', 'Canidae', 'Canis', 'lupus', 34875, 2.1, 418.6, 1.5, -999, 22,
+                   240, 4.82, -999, '3'],
+                  [None] * 14],
+                 columns=cols).to_csv(path, sep='\t', index=False)
+    clean, log = pp.preprocess_ernest(pp.read_ernest(path), cfg)
+    assert clean[s.ID].tolist() == ['Mus musculus', 'Canis lupus']   # blank row dropped
+    mus = clean.iloc[0]
+    assert (mus[s.ADULT_MASS], mus[s.NEONATE_MASS], mus[s.LITTER_SIZE],
+            mus[s.LITTERS_PER_YEAR_REPORTED]) == (18, 1.2, 6, 5.5)
+    assert clean[s.INTERBIRTH_INTERVAL].isna().all()               # Ernest has none
+    assert np.isnan(clean[s.LITTERS_PER_YEAR_REPORTED][1])          # -999 read as missing
+    assert (clean[s.GROUP] == s.WILD).all() and clean.order.tolist() == ['Rodentia', 'Carnivora']
+
+
 FAO_COLS = ['Specie', 'Country', 'Breed/Most common name', 'Weight males', 'Weight females',
             'Birth weight males', 'Birth weight females', 'Litter size AVG',
             'Parturition interval (day) AVG']

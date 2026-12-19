@@ -2,13 +2,13 @@ Exponent b of Y = a · M^b vs. adult body mass M, with and without accounting fo
 
 | Trait | Data | Tree | N | OLS | PGLS | PGLS λ | r | RMA | Phylo. r | Phylo. RMA |
 |---|---|---|---:|---|---|---:|---:|---:|---:|---:|
-| Neonate mass (g) | wild | upham2019 | 1049 | 0.884 ± 0.014 | 0.739 ± 0.026 | 0.93 | +0.97 | 0.912 | +0.85 | 0.849 |
-| Neonate mass (g) | wild + livestock | upham2019 | 1053 | 0.884 ± 0.014 | 0.739 ± 0.026 | 0.93 | +0.97 | 0.912 | +0.85 | 0.848 |
-| Litter size | wild | upham2019 | 2105 | -0.056 ± 0.008 | -0.011 ± 0.015 | 0.92 | -0.28 | – | -0.01 | – |
-| Litter size | wild + livestock | upham2019 | 2109 | -0.055 ± 0.008 | -0.011 ± 0.015 | 0.92 | -0.28 | – | -0.01 | – |
-| Litters per year | wild | upham2019 | 1157 | -0.103 ± 0.011 | -0.105 ± 0.024 | 0.79 | -0.49 | – | -0.21 | – |
-| Litters per year | wild + livestock | upham2019 | 1161 | -0.102 ± 0.011 | -0.105 ± 0.024 | 0.79 | -0.49 | – | -0.21 | – |
-| Young per year | wild | upham2019 | 1138 | -0.168 ± 0.017 | -0.130 ± 0.030 | 0.88 | -0.49 | – | -0.19 | – |
-| Young per year | wild + livestock | upham2019 | 1142 | -0.167 ± 0.017 | -0.130 ± 0.030 | 0.88 | -0.49 | – | -0.19 | – |
-| Young mass rate (g/yr) | wild | upham2019 | 806 | 0.698 ± 0.018 | 0.624 ± 0.036 | 0.86 | +0.94 | 0.744 | +0.73 | 0.846 |
-| Young mass rate (g/yr) | wild + livestock | upham2019 | 810 | 0.700 ± 0.018 | 0.625 ± 0.036 | 0.86 | +0.94 | 0.745 | +0.72 | 0.849 |
+| Neonate mass (g) | wild | upham2019 | 749 | 0.944 ± 0.016 | 0.736 ± 0.029 | 0.94 | +0.97 | 0.970 | +0.86 | 0.831 |
+| Neonate mass (g) | wild + livestock | upham2019 | 753 | 0.944 ± 0.016 | 0.737 ± 0.029 | 0.94 | +0.97 | 0.969 | +0.86 | 0.831 |
+| Litter size | wild | upham2019 | 1173 | -0.130 ± 0.009 | -0.021 ± 0.019 | 0.94 | -0.66 | -0.197 | -0.04 | – |
+| Litter size | wild + livestock | upham2019 | 1177 | -0.129 ± 0.009 | -0.021 ± 0.019 | 0.94 | -0.65 | -0.197 | -0.04 | – |
+| Litters per year | wild | upham2019 | 659 | -0.127 ± 0.012 | -0.103 ± 0.025 | 0.88 | -0.64 | -0.198 | -0.26 | – |
+| Litters per year | wild + livestock | upham2019 | 663 | -0.126 ± 0.012 | -0.102 ± 0.025 | 0.88 | -0.64 | -0.197 | -0.26 | – |
+| Young per year | wild | upham2019 | 640 | -0.268 ± 0.017 | -0.136 ± 0.034 | 0.92 | -0.77 | -0.347 | -0.23 | – |
+| Young per year | wild + livestock | upham2019 | 644 | -0.266 ± 0.017 | -0.136 ± 0.035 | 0.92 | -0.77 | -0.346 | -0.23 | – |
+| Young mass rate (g/yr) | wild | upham2019 | 491 | 0.684 ± 0.022 | 0.617 ± 0.040 | 0.90 | +0.94 | 0.726 | +0.78 | 0.780 |
+| Young mass rate (g/yr) | wild + livestock | upham2019 | 495 | 0.686 ± 0.022 | 0.617 ± 0.040 | 0.89 | +0.94 | 0.729 | +0.78 | 0.784 |

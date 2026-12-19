@@ -1,7 +1,7 @@
 """Sensitivity of the livestock comparison to how livestock adult mass is defined.
 
-Wild-mammal masses do not distinguish the sexes; livestock masses are, by
-default, the female's. This module reprocesses the FAO data with each
+The wild-mammal masses are female (Ernest 2003, wild.source: ernest) or don't
+distinguish the sexes (AnAge/PanTHERIA). This module reprocesses the FAO data with each
 fao.adult_mass mode and compares where the livestock fall relative to the
 wild-mammal trends. The wild-only trends do not involve livestock, so they
 are read from the main fits unchanged.
@@ -62,12 +62,19 @@ def compare(raw_fao, cfg, mammals, fits, all_fits, modes=ADULT_MASS_MODES):
     return pd.concat(ratio_rows, ignore_index=True), pd.DataFrame(fit_rows)
 
 
-def markdown(ratios, odr_fits, trends):
+WILD_MASS_BASIS = {
+    'ernest': 'Wild-mammal masses (Ernest 2003) are female, so "female mass" puts both '
+              'groups on the same basis.',
+    'anage_pantheria': 'Wild-mammal masses (AnAge/PanTHERIA) do not distinguish the sexes, '
+                       'so "mean of male and female" puts both groups on the same basis.',
+}
+
+
+def markdown(ratios, odr_fits, trends, wild_source='ernest'):
     lines = ['Livestock young mass rate relative to wild-mammal trends, with livestock '
-             'adult mass defined two ways (config: fao.adult_mass). Wild-mammal masses '
-             'do not distinguish the sexes, so "mean of male and female" puts both '
-             'groups on the same basis. Ratio = median breed young mass rate / trend '
-             'prediction at the median breed mass.',
+             'adult mass defined two ways (config: fao.adult_mass). '
+             + WILD_MASS_BASIS[wild_source] + ' Ratio = median breed young mass rate / '
+             'trend prediction at the median breed mass.',
              '',
              'Trends (wild species only): ' + '; '.join(
                  f'{label}: exponent {b:.3f}' for label, _, b in trends),
