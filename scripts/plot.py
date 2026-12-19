@@ -11,7 +11,8 @@ from lifehist import plot  # noqa: E402
 
 FIGURES = {'calculation': plot.calculation_figure,
            'young_mass_rate': plot.young_mass_rate_figure,
-           'litter_tradeoff': plot.litter_tradeoff_figure}
+           'litter_tradeoff': plot.litter_tradeoff_figure,
+           'young_mass_rate_talk': plot.young_mass_rate_talk_figure}
 
 
 def main():
@@ -21,14 +22,14 @@ def main():
     ap.add_argument('--mammals', required=True)
     ap.add_argument('--livestock', required=True)
     ap.add_argument('--fits', required=True)
-    ap.add_argument('--all-fits', help='tables/all_fits.csv: adds phylogenetic fits '
-                                       '(calculation figure only)')
+    ap.add_argument('--all-fits', help='tables/all_fits.csv: phylogenetic fits (calculation '
+                                       'and talk figures)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     kwargs = {}
-    if args.figure == 'calculation' and args.all_fits:
+    if args.figure in ('calculation', 'young_mass_rate_talk') and args.all_fits:
         kwargs['all_fits'] = pd.read_csv(args.all_fits)
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
                                pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)

@@ -24,4 +24,7 @@ YOUNG_MASS_RATE = 'young_mass_rate_g_per_yr'
 
 DERIVED = [LITTERS_PER_YEAR, YOUNG_PER_YEAR, YOUNG_MASS_RATE]
 
+# Where litters per year came from: 'reported', or 'interval' (365 / interval).
+LITTERS_PER_YEAR_SOURCE = 'litters_per_year_source'
+
 WILD = 'Wild mammals'

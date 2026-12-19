@@ -25,6 +25,30 @@ def palette(livestock_species):
     return pal
 
 
+# Traits that depend on litters per year; for these, wild species whose
+# litters/yr was calculated as 365 / interbirth interval get open markers.
+DEPENDS_ON_LITTERS_PER_YEAR = {s.LITTERS_PER_YEAR, s.YOUNG_PER_YEAR, s.YOUNG_MASS_RATE}
+FROM_INTERVAL = 'interval'
+OPEN_EDGE = '0.35'  # edge colour of open (calculated) grey markers
+REPORTED_LABEL = 'litters/yr reported'
+INTERVAL_LABEL = 'litters/yr from interval'
+
+
+def wild_scatter(ax, d, x, y, color, size, alpha, split, label=s.WILD, **kw):
+    """Scatter wild mammals. With split, species whose litters/yr came from the
+    interbirth interval are drawn as open circles, the rest filled."""
+    if not split:
+        return ax.scatter(d[x], d[y], s=size, color=color, edgecolor='none',
+                          alpha=alpha, label=f'{label} (N={len(d)})', **kw)
+    calc = d[s.LITTERS_PER_YEAR_SOURCE] == FROM_INTERVAL
+    ax.scatter(d.loc[~calc, x], d.loc[~calc, y], s=size, color=color,
+               edgecolor='none', alpha=alpha,
+               label=f'{label}, {REPORTED_LABEL} (N={(~calc).sum()})', **kw)
+    ax.scatter(d.loc[calc, x], d.loc[calc, y], s=size, facecolor='none',
+               edgecolor=OPEN_EDGE, linewidth=0.6, alpha=0.9,
+               label=f'{label}, {INTERVAL_LABEL} (N={calc.sum()})', **kw)
+
+
 def _fit_row(fits, trait, subset='combined'):
     row = fits[(fits.trait == trait) & (fits.subset == subset)]
     if len(row) != 1:
@@ -41,10 +65,13 @@ def trait_panel(ax, mammals, livestock, trait, fits, pal, label=None,
                                     for sp in livestock[s.GROUP].unique()]
     for name, d in groups:
         d = d[(d[s.ADULT_MASS] > 0) & (d[trait] > 0)]
-        wild = name == s.WILD
+        if name == s.WILD:
+            wild_scatter(ax, d, s.ADULT_MASS, trait, pal[name], size, 0.7,
+                         split=trait in DEPENDS_ON_LITTERS_PER_YEAR)
+            continue
         ax.scatter(d[s.ADULT_MASS], d[trait], s=size, color=pal[name],
-                   edgecolor='none' if wild else 'w', linewidth=0.3,
-                   alpha=0.7 if wild else 0.85, label=f'{name} (N={len(d)})')
+                   edgecolor='w', linewidth=0.3, alpha=0.85,
+                   label=f'{name} (N={len(d)})')
 
     fit = _fit_row(fits, trait)
     both = np.concatenate([mammals.loc[mammals[trait] > 0, s.ADULT_MASS].dropna(),
@@ -88,6 +115,15 @@ def add_phylo_fits(ax, all_fits, trait, xs, odr_exponent):
               title='fits', title_fontsize=7)
 
 
+def _source_key(color, reported='litters/yr reported',
+                interval='365 / interbirth interval'):
+    """Legend handles for filled (reported) vs. open (calculated) wild markers."""
+    return [plt.Line2D([], [], ls='', marker='o', markersize=4, color=color,
+                       markeredgecolor='none', label=reported),
+            plt.Line2D([], [], ls='', marker='o', markersize=4, markerfacecolor='none',
+                       markeredgecolor=OPEN_EDGE, markeredgewidth=0.7, label=interval)]
+
+
 def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=None):
     """The calculation as two equations, one per row:
 
@@ -127,9 +163,9 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
         ax_out.set_xlim(lims[0])
         ax_out.set_ylim(lims[1])
 
-    ax_lpy.text(0.97, 0.03,
-                'mammals: reported litters/yr,\nelse 365 / interbirth interval (d)\n'
-                'livestock: 365 / parturition interval (d)',
+    ax_lpy.legend(handles=_source_key(pal[s.WILD]), fontsize=6.5, loc='lower left',
+                  framealpha=0.85, title='wild mammals', title_fontsize=6.5)
+    ax_lpy.text(0.97, 0.03, 'livestock: 365 / parturition\ninterval (d)',
                 transform=ax_lpy.transAxes, ha='right', va='bottom', fontsize=6,
                 color='0.3')
 
@@ -202,7 +238,7 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
     xlim = (both[s.LITTERS_PER_YEAR].min() / 1.3, both[s.LITTERS_PER_YEAR].max() * 1.3)
     ylim = (both[s.LITTER_SIZE].min() / 1.3, both[s.LITTER_SIZE].max() * 1.3)
 
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.8))
+    fig, axs = plt.subplots(1, 2, figsize=(10, 5.6))
     for ax in axs:
         ax.set_xscale('log')
         ax.set_yscale('log')
@@ -229,11 +265,14 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
     ax = axs[0]
     for name in [s.WILD] + list(livestock_species):
         d = both[both[s.GROUP] == name]
-        wild = name == s.WILD
+        if name == s.WILD:
+            wild_scatter(ax, d, s.LITTERS_PER_YEAR, s.LITTER_SIZE, pal[name], 12, 0.6,
+                         split=True)
+            continue
         ax.scatter(d[s.LITTERS_PER_YEAR], d[s.LITTER_SIZE], s=12, color=pal[name],
-                   edgecolor='none' if wild else 'w', linewidth=0.3,
-                   alpha=0.6 if wild else 0.85, label=f'{name} (N={len(d)})')
-    ax.legend(fontsize=7, loc='lower right', framealpha=0.85, markerscale=1.5)
+                   edgecolor='w', linewidth=0.3, alpha=0.85, label=f'{name} (N={len(d)})')
+    ax.legend(fontsize=7, loc='upper center', bbox_to_anchor=(0.5, -0.13), ncol=2,
+              frameon=False, markerscale=1.5)
     ax.set_title('A', loc='left', fontsize=11, fontweight='bold')
     ax.set_title(f'r = {r:+.2f}; given adult mass r = {r_partial:+.2f}; N = {len(with_mass)}',
                  fontsize=9)
@@ -242,10 +281,136 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
 
     ax = axs[1]
     d = with_mass.sort_values(s.ADULT_MASS)
-    sc = ax.scatter(d[s.LITTERS_PER_YEAR], d[s.LITTER_SIZE], c=d[s.ADULT_MASS], s=12,
-                    cmap='viridis', norm=LogNorm(), edgecolor='none', alpha=0.8)
+    norm = LogNorm(d[s.ADULT_MASS].min(), d[s.ADULT_MASS].max())
+    calc = (d[s.GROUP] == s.WILD) & (d[s.LITTERS_PER_YEAR_SOURCE] == FROM_INTERVAL)
+    sc = ax.scatter(d.loc[~calc, s.LITTERS_PER_YEAR], d.loc[~calc, s.LITTER_SIZE],
+                    c=d.loc[~calc, s.ADULT_MASS], s=12, cmap='viridis', norm=norm,
+                    edgecolor='none', alpha=0.8)
+    ax.scatter(d.loc[calc, s.LITTERS_PER_YEAR], d.loc[calc, s.LITTER_SIZE], s=12,
+               facecolor='none', linewidth=0.7,
+               edgecolor=plt.get_cmap('viridis')(norm(d.loc[calc, s.ADULT_MASS])))
     fig.colorbar(sc, ax=ax, label='Adult body mass (g)')
+    ax.legend(handles=_source_key('0.5', reported='reported (or livestock)',
+                                  interval='wild, 365 / interbirth interval'),
+              fontsize=7, loc='upper center', bbox_to_anchor=(0.5, -0.13), ncol=2,
+              frameon=False, title='litters/yr', title_fontsize=7)
     ax.set_title('B', loc='left', fontsize=11, fontweight='bold')
     ax.set_title('colored by adult mass', fontsize=9)
     fig.tight_layout()
+    return fig
+
+
+# Presentation figure ----------------------------------------------------------
+
+# First three slots of the validated categorical palette (pass all-pairs CVD
+# checks on white); sheep and goats share a slot so a scatter needs only three.
+TALK_GROUPS = [('cattle', ['Cattle'], '#257de0'),
+               ('pigs', ['Pig'], '#f47230'),
+               ('sheep &\ngoats', ['Sheep', 'Goat'], '#00b894')]
+# Wild-mammal trend line: phylogenetic RMA on the Upham et al. 2019 tree,
+# wild species only (tables/all_fits.csv).
+TALK_TREND = dict(subset='wild', tree=PHYLO_TREE, method='phylo. RMA')
+TALK_WILD_COLOR = '#b4b4b4'
+TALK_TEXT = '#191919'
+TALK_MUTED = '#666666'
+# Triangles are drawn larger: at equal size they cover less area than circles.
+# Estimates are a slightly darker grey than reported data.
+TALK_REPORTED = dict(marker='o', s=6, color=TALK_WILD_COLOR, edgecolor='w',
+                     linewidth=0.3, alpha=0.9)
+TALK_ESTIMATED = dict(marker='^', s=10, color='#8c8c8c', edgecolor='w',
+                      linewidth=0.3, alpha=0.9)
+
+
+def _mass_formatter(unit_suffix=''):
+    """Tick labels in g / kg / t, so nobody has to read powers of ten."""
+    from matplotlib.ticker import FuncFormatter
+    names = {0: '1 g', 1: '10 g', 2: '100 g', 3: '1 kg', 4: '10 kg', 5: '100 kg',
+             6: '1 t', 7: '10 t', 8: '100 t'}
+
+    def fmt(v, _):
+        e = int(round(np.log10(v))) if v > 0 else None
+        return names.get(e, '') + (unit_suffix if e in names else '')
+    return FuncFormatter(fmt)
+
+
+def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
+                                all_fits=None, size_in=2.5):
+    """Young mass rate vs. adult mass for slides: 2.5 x 2.5 in, plain-language
+    lower-case labels, units in the tick labels, livestock labelled directly,
+    and the wild-mammal trend (phylogenetic RMA, TALK_TREND) that the livestock
+    are compared against. Needs all_fits (tables/all_fits.csv)."""
+    if all_fits is None:
+        raise ValueError('the talk figure needs all_fits for its trend line')
+    trend = all_fits[(all_fits.trait == s.YOUNG_MASS_RATE)
+                     & (all_fits.subset == TALK_TREND['subset'])
+                     & (all_fits.tree == TALK_TREND['tree'])
+                     & (all_fits.method == TALK_TREND['method'])]
+    if len(trend) != 1:
+        raise KeyError(f'expected one {TALK_TREND} fit, found {len(trend)}')
+    trend = trend.iloc[0]
+    from matplotlib.ticker import LogLocator, NullFormatter
+
+    rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 7.5,
+          'ytick.labelsize': 7.5, 'axes.edgecolor': TALK_MUTED,
+          'xtick.color': TALK_MUTED, 'ytick.color': TALK_MUTED,
+          'axes.labelcolor': TALK_TEXT, 'text.color': TALK_TEXT}
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(size_in, size_in))
+        ax.set_xscale('log')
+        ax.set_yscale('log')
+        ok = lambda d: d[(d[s.ADULT_MASS] > 0) & (d[s.YOUNG_MASS_RATE] > 0)]
+        wild = ok(mammals)
+        # Reported litters/yr: grey circles. Estimated (365 / interval): grey
+        # triangles, drawn on top so they aren't hidden in the cloud.
+        calc = wild[s.LITTERS_PER_YEAR_SOURCE] == FROM_INTERVAL
+        for sub, style in [(wild[~calc], TALK_REPORTED), (wild[calc], TALK_ESTIMATED)]:
+            ax.scatter(sub[s.ADULT_MASS], sub[s.YOUNG_MASS_RATE], rasterized=True, zorder=1, **style)
+
+        xs = np.logspace(np.log10(wild[s.ADULT_MASS].min()),
+                         np.log10(wild[s.ADULT_MASS].max()), 50)
+        ax.plot(xs, trend.prefactor * xs ** trend.exponent, color=TALK_TEXT,
+                lw=1, ls='--', zorder=2)
+
+        dom = ok(livestock)
+        for name, groups, color in TALK_GROUPS:
+            d = dom[dom[s.GROUP].isin(groups)]
+            ax.scatter(d[s.ADULT_MASS], d[s.YOUNG_MASS_RATE], s=9, color=color,
+                       edgecolor='w', linewidth=0.3, rasterized=True, zorder=3)
+
+        # Direct labels, placed by hand around each cluster (data coordinates).
+        label_at = {'cattle': (3e6, 2.2e4, 'left'),
+                    'pigs': (3.5e4, 6e4, 'right'),
+                    'sheep &\ngoats': (1.3e4, 9e3, 'right')}
+        for name, _, color in TALK_GROUPS:
+            x, y, ha = label_at[name]
+            ax.text(x, y, name, color=TALK_TEXT, ha=ha, va='center',
+                    fontsize=8, fontweight='bold', linespacing=0.9)
+        ax.text(3, 3e3, 'wild\nmammals', color=TALK_MUTED, fontsize=8,
+                ha='left', va='center', linespacing=0.9)
+        # Key for the dashed line, in the empty lower-right corner.
+        key = [plt.Line2D([], [], color=TALK_TEXT, lw=1, ls='--',
+                          label='wild-mammal trend')]
+        key += [plt.Line2D([], [], ls='', marker=style['marker'],
+                           markersize=3.5 * np.sqrt(style['s'] / 6),
+                           color=style['color'], markeredgecolor='w',
+                           markeredgewidth=0.3, label=label)
+                for label, style in [('litters/yr reported', TALK_REPORTED),
+                                     ('litters/yr estimated', TALK_ESTIMATED)]]
+        ax.legend(handles=key, loc='lower right', frameon=False, fontsize=6.5,
+                  handlelength=1.6, handletextpad=0.5, labelspacing=0.3,
+                  labelcolor=TALK_MUTED, borderaxespad=0.1)
+
+        for axis in (ax.xaxis, ax.yaxis):
+            axis.set_major_locator(LogLocator(base=1000, numticks=10))
+            axis.set_minor_locator(LogLocator(base=10, numticks=20))
+            axis.set_minor_formatter(NullFormatter())
+        ax.xaxis.set_major_formatter(_mass_formatter())
+        ax.yaxis.set_major_formatter(_mass_formatter())
+        ax.set_xlim(1, 3e8)
+        ax.set_ylim(0.3, 3e6)
+        ax.set_xlabel('adult body mass')
+        ax.set_ylabel('offspring mass per year')
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.tick_params(which='minor', length=2)
+        fig.tight_layout(pad=0.3)
     return fig

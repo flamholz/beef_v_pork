@@ -12,6 +12,9 @@ BINOMIAL = {'Cattle': 'Bos taurus', 'Sheep': 'Ovis aries',
 
 
 def test_gestation_matches_anage_and_pantheria(cfg):
+    for db in ('anage', 'pantheria'):
+        if not os.path.exists(os.path.join(REPO_DIR, cfg['raw'][db])):
+            pytest.skip(f'{cfg["raw"][db]} not downloaded yet (run snakemake)')
     anage = pd.read_csv(os.path.join(REPO_DIR, cfg['raw']['anage']), sep='\t')
     anage['binomial'] = anage.Genus.str.strip() + ' ' + anage.Species.str.strip()
     anage = anage.set_index('binomial')['Gestation/Incubation (days)']

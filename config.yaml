@@ -1,9 +1,27 @@
 # Configuration for the fecundity (young mass rate) pipeline. See Snakefile.
 
 raw:
-  anage: data/112321_anage_data.txt
-  pantheria: data/PanTHERIA_1-0_WR05_Aug2008.txt
+  anage: data/downloads/anage_build15/anage_data.txt
+  pantheria: data/downloads/PanTHERIA_1-0_WR05_Aug2008.txt
   fao: data/030125_FAO_DAD-IS_export.csv
+
+# Datasets the pipeline downloads (rule download) into the raw paths above.
+# sha256 is of the file written (for a zip, the extracted member): if the
+# source changes, the download fails instead of silently changing results.
+# data/downloads/ is gitignored. The older copies in data/ are kept for the
+# notebooks.
+downloads:
+  anage:
+    # AnAge Build 15 (released 2023-07-03). The site serves only the latest
+    # build. Tacutu et al. 2013, Nucleic Acids Res. 41:D1027-D1033.
+    url: https://genomics.senescence.info/species/dataset.zip
+    member: anage_data.txt
+    sha256: 98867969fbd4d0bed6bab415c2715bb19079dbd7f92bdc26e5961856aa1c1519
+  pantheria:
+    # PanTHERIA 1.0 (WR05, Aug 2008), Ecological Archives E090-184.
+    # Jones et al. 2009, Ecology 90:2648. Identical to the copy in data/.
+    url: https://esapubs.org/archive/ecol/E090/184/PanTHERIA_1-0_WR05_Aug2008.txt
+    sha256: 36e64314cae0394a966a63b949504d1975ac5c5629e05e36c1b139b3348f044a
 
 days_per_year: 365.0
 

@@ -38,7 +38,7 @@ def add_derived(df, days_per_year=365.0):
     df = df.copy()
     df[s.LITTERS_PER_YEAR] = litters_per_year(
         df[s.LITTERS_PER_YEAR_REPORTED], df[s.INTERBIRTH_INTERVAL], days_per_year).values
-    df['litters_per_year_source'] = litters_per_year_source(
+    df[s.LITTERS_PER_YEAR_SOURCE] = litters_per_year_source(
         df[s.LITTERS_PER_YEAR_REPORTED], df[s.INTERBIRTH_INTERVAL])
     df[s.YOUNG_PER_YEAR] = df[s.LITTER_SIZE] * df[s.LITTERS_PER_YEAR]
     df[s.YOUNG_MASS_RATE] = df[s.NEONATE_MASS] * df[s.YOUNG_PER_YEAR]

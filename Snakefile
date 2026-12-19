@@ -1,6 +1,6 @@
 # Fecundity pipeline: young mass production rate vs. adult body mass.
 #
-#   raw AnAge, PanTHERIA, FAO DAD-IS
+#   raw AnAge, PanTHERIA (downloaded, checksum-verified), FAO DAD-IS
 #     -> preprocess + filter (per database; removals logged)
 #     -> merge AnAge + PanTHERIA (wild placental mammals)
 #     -> derive litters/yr, young/yr, young mass rate
@@ -12,16 +12,27 @@
 configfile: "config.yaml"
 
 PY = "python"
-FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff"]
+FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff", "young_mass_rate_talk"]
 
 
 rule all:
     input:
         expand("figures/fecundity_{fig}.png", fig=FIGURES),
+        "figures/fecundity_young_mass_rate_talk.pdf",  # vector copy for slides
         "tables/power_law_fits.md",
         "tables/phylo_fits.md",
         "tables/all_fits.csv",
         "results/checks.ok",
+
+
+rule download:
+    # Fetch AnAge / PanTHERIA and verify the pinned checksum (config: downloads).
+    output:
+        "data/downloads/{path}",
+    params:
+        db=lambda wc: {v: k for k, v in config["raw"].items()}["data/downloads/" + wc.path],
+    shell:
+        "{PY} scripts/download.py {params.db} --config config.yaml --out {output}"
 
 
 rule preprocess:
@@ -160,9 +171,10 @@ rule plot:
         config="config.yaml",
         code=["scripts/plot.py", "src/lifehist/plot.py"],
     output:
-        "figures/fecundity_{fig}.png",
+        "figures/fecundity_{fig}.{ext}",
     wildcard_constraints:
         fig="|".join(FIGURES),
+        ext="png|pdf",
     shell:
         "{PY} scripts/plot.py {wildcards.fig} --config {input.config} "
         "--mammals {input.mammals} --livestock {input.livestock} "
