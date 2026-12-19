@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """Export filtered livestock breeds, grouped by taxonomy and ranked by young
-mass rate relative to the wild-mammal trend."""
+mass rate relative to the wild-mammal trend. Derived values are
+written to 2 significant figures; measured values are left as reported."""
 import argparse
 
 import pandas as pd
 
 from _common import ensure_dir, load_config  # noqa: E402
-from lifehist.livestock_export import rank_breeds  # noqa: E402
+from lifehist.livestock_export import derived_cols, rank_breeds, round_sig  # noqa: E402
 from lifehist.sensitivity import wild_trends  # noqa: E402
 
 
@@ -23,7 +24,7 @@ def main():
     trends = wild_trends(pd.read_csv(args.fits), pd.read_csv(args.all_fits))
     out = rank_breeds(pd.read_csv(args.livestock), cfg['fao_taxonomy'], trends)
     ensure_dir(args.out)
-    out.to_csv(args.out, index=False)
+    round_sig(out, derived_cols(out)).to_csv(args.out, index=False)
     print(f'{len(out)} livestock breeds -> {args.out}')
 
 

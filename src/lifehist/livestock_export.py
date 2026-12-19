@@ -6,6 +6,8 @@ own adult mass: ratio > 1 means more young mass per year than a wild mammal
 of that mass is expected to produce. Rows are grouped taxonomically (order,
 then family, then species); within each level, groups are ordered by their
 median ratio, and breeds by their own ratio, highest first.
+Sorting uses full precision; for export, round_sig rounds only the derived
+columns (derived_cols), never the measured ones.
 """
 import numpy as np
 import pandas as pd
@@ -54,3 +56,22 @@ def rank_breeds(livestock, taxonomy, trends, rank_trend=RANK_TREND):
     cols = (TAXON_COLS + [s.GROUP, 'country', 'breed', s.ID] + ratios
             + ['log10_' + key] + TRAIT_COLS)
     return d[[c for c in cols if c in d]].reset_index(drop=True)
+
+
+def derived_cols(df):
+    """Columns computed by the pipeline (ratios and schema.DERIVED), as opposed
+    to the measured values (schema.MEASURED), which are left as reported."""
+    return [c for c in df if c.startswith(('ratio_vs_', 'log10_ratio_vs_'))
+            or c in s.DERIVED]
+
+
+def round_sig(df, cols, digits=2):
+    """Round the given float columns to `digits` significant figures (NaN kept)."""
+    out = df.copy()
+    for c in cols:
+        x = out[c].to_numpy()
+        with np.errstate(divide='ignore', invalid='ignore'):
+            mag = np.floor(np.log10(np.abs(x)))
+        scale = 10.0 ** (digits - 1 - np.where(np.isfinite(mag), mag, 0))
+        out[c] = np.round(x * scale) / scale
+    return out

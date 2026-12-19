@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from lifehist import schema as s
-from lifehist.livestock_export import rank_breeds
+from lifehist.livestock_export import derived_cols, rank_breeds, round_sig
 
 TAX = {'Cattle': dict(order='Artiodactyla', family='Bovidae', genus='Bos', binomial='Bos taurus'),
        'Goat': dict(order='Artiodactyla', family='Bovidae', genus='Capra', binomial='Capra hircus'),
@@ -46,3 +46,21 @@ def test_missing_taxonomy_or_trend_rejected():
         rank_breeds(d, TAX, TRENDS)
     with pytest.raises(ValueError, match='rank by'):
         rank_breeds(breeds([('Pig', 'p', 1.0, 1.0)]), TAX, [('ODR', 1.0, 1.0)])
+
+
+def test_round_sig_two_figures():
+    d = pd.DataFrame({'x': [47906.25, 0.012345, -3.456, 0.0, np.nan],
+                      'y': [56250.0, 1.234, 145.0, 2.0, 3.0]})
+    r = round_sig(d, ['x'])
+    assert r.x.tolist()[:4] == [48000.0, 0.012, -3.5, 0.0] and np.isnan(r.x.iloc[4])
+    assert r.y.tolist() == d.y.tolist()
+
+
+def test_only_derived_columns_rounded():
+    out = rank_breeds(breeds([('Cattle', 'a', 56250.0, 1234.5)]), TAX, TRENDS)
+    cols = derived_cols(out)
+    assert {'ratio_vs_phylo_RMA', 'ratio_vs_ODR', 'log10_ratio_vs_phylo_RMA',
+            s.YOUNG_MASS_RATE} <= set(cols)
+    assert not set(cols) & set(s.MEASURED)
+    r = round_sig(out, cols).iloc[0]
+    assert r[s.ADULT_MASS] == 56250.0 and r[s.YOUNG_MASS_RATE] == 1200.0
