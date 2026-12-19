@@ -130,6 +130,20 @@ def preprocess_fao(raw, cfg):
                 distinguish the sexes.
     neonate_mass_g is the mean of the male and female birth weights, since
     young of both sexes are born.
+
+    TODO (duplicate records, not yet handled): in the 19 Dec 2026 export, 6
+    pairs of breeds (12 of the 348 with a young mass rate) have identical
+    values for every input we use (adult mass, neonate mass, litter size,
+    litters/yr, parturition interval), so each pair counts twice in the fits:
+      Pig    Korea: KAYA-Yorkshire / Kaya-Landrace (top-ranked, 6.3x trend)
+      Pig    Korea: Jadoni / Jadoni White
+      Sheep  Spain: Manchega / Manchega (variedad Negra)
+      Sheep  Botswana Karakul / Namibia Swakara (Karakul)
+      Goat   Brazil: American Alpine / British Alpine
+      Goat   Brazil: Boer / Kalahari
+    Some are plausibly the same stock (Karakul/Swakara, Manchega varieties);
+    others look copied between distinct breeds. Options: drop exact
+    duplicates within a species, or flag them in the livestock export.
     """
     log = f.FilterLog('fao')
     fcfg = cfg['filters']
