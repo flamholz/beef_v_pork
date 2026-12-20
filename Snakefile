@@ -16,7 +16,7 @@ PY = "python"
 WILD = config["wild"]["source"]
 WILD_DBS = {"ernest": ["ernest"], "anage_pantheria": ["anage", "pantheria"]}[WILD]
 FIGURES = ["calculation", "young_mass_rate", "litter_tradeoff", "young_mass_rate_talk",
-           "young_mass_rate_per_mass_talk"]
+           "young_mass_rate_per_mass_talk", "genus_deviation_talk"]
 
 
 rule all:
@@ -24,6 +24,7 @@ rule all:
         expand("figures/fecundity_{fig}.png", fig=FIGURES),
         "figures/fecundity_young_mass_rate_talk.pdf",  # vector copies for slides
         "figures/fecundity_young_mass_rate_per_mass_talk.pdf",
+        "figures/fecundity_genus_deviation_talk.pdf",
         "tables/power_law_fits.md",
         "tables/phylo_fits.md",
         "tables/all_fits.csv",

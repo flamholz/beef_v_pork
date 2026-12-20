@@ -586,3 +586,104 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
         ax.tick_params(which='minor', length=2)
         fig.tight_layout(pad=0.3)
     return fig
+
+
+# Genus deviation figure ---------------------------------------------------------
+
+# Wild genera with fewer species than this aren't boxed (a box of 1-2 points is
+# just a line); livestock species are always shown.
+GENUS_MIN_SPECIES = 3
+
+
+def _talk_trend(all_fits):
+    """The talk figures' wild-mammal trend (TALK_TREND) of young mass rate."""
+    f = all_fits[(all_fits.trait == s.YOUNG_MASS_RATE) & (all_fits.subset == TALK_TREND['subset'])
+                 & (all_fits.tree == TALK_TREND['tree'])
+                 & (all_fits.method == TALK_TREND['method'])]
+    if len(f) != 1:
+        raise KeyError(f'expected one {TALK_TREND} fit, found {len(f)}')
+    return f.iloc[0]
+
+
+def fold_from_trend(d, trend):
+    """Young mass rate / the trend at the same adult mass. Dividing both by
+    adult mass leaves this unchanged, so it is also the fold deviation of the
+    mass-normalized rate from the mass-normalized trend."""
+    return d[s.YOUNG_MASS_RATE] / (trend.prefactor * d[s.ADULT_MASS] ** trend.exponent)
+
+
+def genus_deviation_groups(mammals, livestock, trend, min_species=GENUS_MIN_SPECIES):
+    """Fold deviations grouped for the box plot, sorted by median (lowest first).
+
+    Returns a list of (label, fold values, color or None for wild) tuples:
+    wild genera with at least `min_species` species, and one group per
+    livestock species in TALK_GROUPS' colours (breeds as points)."""
+    ok = lambda d: d[(d[s.ADULT_MASS] > 0) & (d[s.YOUNG_MASS_RATE] > 0)]
+    wild = ok(mammals).assign(fold=lambda d: fold_from_trend(d, trend))
+    groups = [(genus, d.fold.to_numpy(), None)
+              for genus, d in wild.groupby('genus') if len(d) >= min_species]
+    dom = ok(livestock).assign(fold=lambda d: fold_from_trend(d, trend))
+    color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
+    names = {'Cattle': 'cattle', 'Pig': 'pigs', 'Sheep': 'sheep', 'Goat': 'goats'}
+    groups += [(names.get(g, g.lower()), d.fold.to_numpy(), color[g])
+               for g, d in dom.groupby(s.GROUP)]
+    return sorted(groups, key=lambda g: np.median(g[1]))
+
+
+def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
+                                all_fits=None, size_in=(6.5, 2.6),
+                                min_species=GENUS_MIN_SPECIES):
+    """Fold deviation from the wild-mammal trend (TALK_TREND) of young mass
+    rate per unit adult mass, as box plots by genus (wild genera with at least
+    `min_species` species) and by livestock species, sorted by median from
+    furthest below the trend to furthest above. Styled like the talk figures."""
+    if all_fits is None:
+        raise ValueError('the genus deviation figure needs all_fits for its trend')
+    from matplotlib.ticker import FixedLocator, NullFormatter
+    groups = genus_deviation_groups(mammals, livestock, _talk_trend(all_fits), min_species)
+
+    rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 6.5,
+          'ytick.labelsize': 7.5, 'axes.edgecolor': TALK_MUTED,
+          'xtick.color': TALK_MUTED, 'ytick.color': TALK_MUTED,
+          'axes.labelcolor': TALK_TEXT, 'text.color': TALK_TEXT}
+    rng = np.random.default_rng(0)
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=size_in)
+        ax.set_yscale('log')
+        ax.axhline(1, color=TALK_TEXT, lw=1, dashes=(3.7, 1.6), zorder=1)
+        for i, (label, fold, color) in enumerate(groups):
+            edge = color or '#8c8c8c'
+            ax.boxplot(fold, positions=[i], widths=0.6, whis=(0, 100), showfliers=False,
+                       patch_artist=True, manage_ticks=False, zorder=2,
+                       boxprops=dict(facecolor=color or '#e6e6e6', edgecolor=edge, lw=0.6,
+                                     alpha=0.9 if color else 1),
+                       medianprops=dict(color=TALK_TEXT if color else '#4d4d4d', lw=1),
+                       whiskerprops=dict(color=edge, lw=0.6), capprops=dict(color=edge, lw=0.6))
+            # Every species / breed as a point; whiskers span the full range.
+            x = i + rng.uniform(-0.18, 0.18, len(fold))
+            ax.scatter(x, fold, s=3 if color else 5, color=TALK_TEXT if color else '#6f6f6f',
+                       edgecolor='none', alpha=0.5 if color else 0.8, zorder=3, rasterized=True)
+        ax.set_xticks(range(len(groups)))
+        ax.set_xticklabels([g[0] for g in groups], rotation=90)
+        for tick, (_, _, color) in zip(ax.get_xticklabels(), groups):
+            if color:
+                tick.set_fontweight('bold')
+                tick.set_color(TALK_TEXT)
+                tick.set_fontsize(7.5)
+            else:
+                tick.set_fontstyle('italic')
+        ax.set_xlim(-0.7, len(groups) - 0.3)
+        ticks = [0.03, 0.1, 0.3, 1, 3, 10, 30]
+        lo = min(f.min() for _, f, _ in groups)
+        hi = max(f.max() for _, f, _ in groups)
+        ax.set_ylim(min(lo / 1.3, 0.3), max(hi * 1.3, 3))
+        ax.yaxis.set_major_locator(FixedLocator(ticks))
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.set_yticklabels([f'{t:g}×' for t in ticks])
+        ax.set_ylabel('offspring mass per year\nper kg, vs. wild trend')
+        ax.text(-0.4, 1.08, 'wild-mammal trend', color=TALK_MUTED,
+                fontsize=6.5, ha='left', va='bottom')
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.tick_params(axis='x', length=0, pad=2)
+        fig.tight_layout(pad=0.3)
+    return fig

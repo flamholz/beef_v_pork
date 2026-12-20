@@ -50,3 +50,28 @@ Data sources as above. Details: "Production per unit body mass" in `docs/young_m
 
 - A house mouse produces more than its own body mass in offspring each year; a typical cow, about 5%; a typical sow, about 14%.
 - How steeply this falls with size depends on the fitting method, but every method puts pigs above the wild trend.
+
+# Caption: deviation from the wild-mammal trend, by genus
+
+Figure: `figures/fecundity_genus_deviation_talk.png` (PDF: `figures/fecundity_genus_deviation_talk.pdf`), 6.5 × 2.6 in.
+
+## Short caption (for the slide)
+
+How far each group sits above or below the wild-mammal trend in offspring mass per year, relative to body size. Grey boxes are wild genera; coloured boxes are livestock breeds. Cattle, sheep and goats are in the middle of the wild range; pigs are near the top, with mice and voles.
+
+## Full caption (for slide notes, a handout, or a paper)
+
+**Fold deviation from the wild-mammal trend of offspring mass per year per unit body mass,** for each wild species (Ernest 2003) and livestock breed (FAO DAD-IS), grouped by genus and sorted by median. The trend is the phylogenetic reduced major axis fit to wild species on the Upham et al. (2019) tree (the dashed line in the figures above). 1× is on the trend; the axis is logarithmic.
+
+- **Boxes:** the box is the middle half of the values; whiskers span the full range; each point is one species or breed.
+- **Wild genera (grey):** the 44 genera with at least 3 species with data. Bears are lowest (median 0.05×; cubs are tiny relative to the mother), and *Mus* highest (4.9×).
+- **Livestock (coloured):** cattle (102 breeds) 1.4×, goats (59) 1.5×, sheep (127) 1.7×, pigs (40) 2.9×.
+- Wild *Ovis* and *Capra* each include one domestic form listed in Ernest (2003) as a species.
+
+Data sources as above. Details: "Deviation from the trend by genus" in `docs/young_mass_rate_summary.md`.
+
+## Talking points
+
+- Relative to body size, cattle, sheep and goats are unremarkable mammals: many wild genera produce as much.
+- Pigs produce offspring mass at the rate of a vole or a deer mouse, scaled up to 100 kg.
+- Bears are the opposite extreme: tiny cubs, about 1/20th of the trend.

@@ -160,6 +160,15 @@ Closely related species share traits, so treating 532 species as independent dat
 - **Each breed sits the same factor above a line as on the unnormalized figure,** because points and line are divided by the same mass.
 - **The rate is fitted, not rate ÷ mass.** In logs, log(R/M) = log R − log M, so the error in adult mass appears on both axes with opposite signs. That shared error produces a spurious negative correlation (Pearson's "spurious correlation of ratios") and biases errors-in-variables fits toward steeper slopes. Fitting rate ÷ M directly gave a phylogenetic RMA slope of −0.63 and an ODR slope of −0.33, instead of −0.22 and −0.28. For OLS and PGLS the two are algebraically the same (the slope minus 1). The pipeline therefore fits only the rate.
 
+### Deviation from the trend by genus
+
+`figures/fecundity_genus_deviation_talk.png` shows each species' or breed's fold deviation from the phylogenetic RMA trend, as box plots by genus, sorted by median from furthest below the trend to furthest above. It includes the 44 wild genera with at least 3 species (`GENUS_MIN_SPECIES` in `src/lifehist/plot.py`; 326 genera in all) and one box per livestock species. Dividing a species' rate and the trend by the same mass leaves their ratio unchanged, so this is both the fold deviation of the per-mass rate and the rate ratio used elsewhere in this note.
+
+- **Range:** bears (*Ursus*) are lowest (median 0.05×), because cubs are about 0.2–0.5% of the mother's mass. House mice and relatives (*Mus*) are highest (4.9×).
+- **Ruminants are typical:** cattle 1.42×, goats 1.45× and sheep 1.65× sit in the middle of the wild genera, next to *Arctocephalus*, *Equus* and *Felis*.
+- **Pigs are high:** 2.87×, among high-output small mammals such as *Microtus*, *Peromyscus* and *Lepus*.
+- **Wild *Ovis* and *Capra*** sit on the trend (0.95–1.0×). Each includes one domestic form, since Ernest lists *Ovis aries* and *Capra hircus* as ordinary species.
+
 ### Choice of wild-mammal data
 
 The phylogenetic RMA exponent is close to the PGLS slope divided by the phylogenetic correlation, so it rises as the scatter grows. Different compilations of wild-mammal data therefore give different exponents even when the underlying slope is the same. Young mass rate, wild species only, on the Upham tree:
