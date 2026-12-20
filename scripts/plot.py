@@ -30,6 +30,8 @@ def main():
                                     '(calculation figure)')
     ap.add_argument('--vetted', help='results/vetted_livestock.csv: vetted commercial '
                                      'records (calculation figure)')
+    ap.add_argument('--phylo-boot', help='results/phylo/boot_upham2019.csv: bootstrap of the '
+                                         'phylo. RMA trend (genus deviation figure)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
@@ -40,8 +42,11 @@ def main():
         kwargs['all_fits'] = pd.read_csv(args.all_fits)
     if args.figure == 'calculation' and args.gleam:
         kwargs['gleam'] = pd.read_csv(args.gleam)
-    if args.figure == 'calculation' and args.vetted:
+    if args.figure in ('calculation', 'genus_deviation_talk') and args.vetted:
         kwargs['vetted'] = pd.read_csv(args.vetted)
+    if args.figure == 'genus_deviation_talk' and args.phylo_boot:
+        kwargs['phylo_boot'] = pd.read_csv(args.phylo_boot)
+        kwargs['ci'] = cfg['phylo_bootstrap']['ci']
     fig = FIGURES[args.figure](pd.read_csv(args.mammals), pd.read_csv(args.livestock),
                                pd.read_csv(args.fits), cfg['fao']['species'], **kwargs)
     ensure_dir(args.out)

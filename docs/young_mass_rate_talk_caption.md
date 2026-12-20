@@ -57,7 +57,7 @@ Figure: `figures/fecundity_genus_deviation_talk.png` (PDF: `figures/fecundity_ge
 
 ## Short caption (for the slide)
 
-How far each group sits above or below the wild-mammal trend in offspring mass per year, relative to body size. Grey boxes are wild genera; coloured boxes are livestock breeds. Cattle, sheep and goats are in the middle of the wild range; pigs are near the top, with mice and voles.
+How far each group sits above or below the wild-mammal trend in offspring mass per year, relative to body size. Grey boxes are wild genera; coloured boxes are livestock breeds; stars are vetted commercial herds. The grey band is the uncertainty in the trend. Cattle, sheep and goats are in the middle of the wild range; pigs are near the top, with mice and voles.
 
 ## Full caption (for slide notes, a handout, or a paper)
 
@@ -66,6 +66,8 @@ How far each group sits above or below the wild-mammal trend in offspring mass p
 - **Boxes:** the box is the middle half of the values; whiskers span the full range; each point is one species or breed.
 - **Wild genera (grey):** the 44 genera with at least 3 species with data. Bears are lowest (median 0.05×; cubs are tiny relative to the mother), and *Mus* highest (4.9×).
 - **Livestock (coloured):** cattle (102 breeds) 1.4×, goats (59) 1.5×, sheep (127) 1.7×, pigs (40) 2.9×.
+- **Stars: vetted commercial records.** 12 US beef cow groups from USDA breed evaluations sit at 1.7–1.9×. Danish and Irish national sow herds sit at 4.6–5.0×.
+- **Grey band: 95% bootstrap interval of the trend** (1,000 resamples of wild species, refit on the tree). It is shown at each group's median body mass and spans about 0.8–1.2×. Fitting methods differ by more than this; see the per-mass figure.
 - Wild *Ovis* and *Capra* each include one domestic form listed in Ernest (2003) as a species.
 
 Data sources as above. Details: "Deviation from the trend by genus" in `docs/young_mass_rate_summary.md`.

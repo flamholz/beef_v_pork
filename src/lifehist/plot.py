@@ -615,32 +615,53 @@ def fold_from_trend(d, trend):
 def genus_deviation_groups(mammals, livestock, trend, min_species=GENUS_MIN_SPECIES):
     """Fold deviations grouped for the box plot, sorted by median (lowest first).
 
-    Returns a list of (label, fold values, color or None for wild) tuples:
-    wild genera with at least `min_species` species, and one group per
-    livestock species in TALK_GROUPS' colours (breeds as points)."""
+    Returns a list of dicts (label, fold, median_mass, color: None for wild,
+    group: the livestock GROUP or None): wild genera with at least
+    `min_species` species, and one group per livestock species in TALK_GROUPS'
+    colours (breeds as points)."""
     ok = lambda d: d[(d[s.ADULT_MASS] > 0) & (d[s.YOUNG_MASS_RATE] > 0)]
     wild = ok(mammals).assign(fold=lambda d: fold_from_trend(d, trend))
-    groups = [(genus, d.fold.to_numpy(), None)
+    groups = [dict(label=genus, fold=d.fold.to_numpy(), median_mass=d[s.ADULT_MASS].median(),
+                   color=None, group=None)
               for genus, d in wild.groupby('genus') if len(d) >= min_species]
     dom = ok(livestock).assign(fold=lambda d: fold_from_trend(d, trend))
     color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
     names = {'Cattle': 'cattle', 'Pig': 'pigs', 'Sheep': 'sheep', 'Goat': 'goats'}
-    groups += [(names.get(g, g.lower()), d.fold.to_numpy(), color[g])
+    groups += [dict(label=names.get(g, g.lower()), fold=d.fold.to_numpy(),
+                    median_mass=d[s.ADULT_MASS].median(), color=color[g], group=g)
                for g, d in dom.groupby(s.GROUP)]
-    return sorted(groups, key=lambda g: np.median(g[1]))
+    return sorted(groups, key=lambda g: np.median(g['fold']))
+
+
+def trend_band(phylo_boot, trend, mass, ci=95):
+    """Percentile interval of the bootstrapped trend at `mass`, as a fold of the
+    trend itself: (lo, hi). phylo_boot: draws with natural-log slope and
+    intercept (results/phylo/boot_upham2019.csv)."""
+    lm = np.log(np.asarray(mass, dtype=float))
+    draws = np.exp(phylo_boot.intercept.to_numpy()[:, None]
+                   + phylo_boot.slope.to_numpy()[:, None] * lm[None, :])
+    fold = draws / (trend.prefactor * np.exp(trend.exponent * lm))[None, :]
+    q = [(100 - ci) / 2, 100 - (100 - ci) / 2]
+    return np.percentile(fold, q, axis=0)
 
 
 def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
-                                all_fits=None, size_in=(6.5, 2.6),
-                                min_species=GENUS_MIN_SPECIES):
+                                all_fits=None, vetted=None, phylo_boot=None, ci=95,
+                                size_in=(6.5, 2.6), min_species=GENUS_MIN_SPECIES):
     """Fold deviation from the wild-mammal trend (TALK_TREND) of young mass
     rate per unit adult mass, as box plots by genus (wild genera with at least
     `min_species` species) and by livestock species, sorted by median from
-    furthest below the trend to furthest above. Styled like the talk figures."""
+    furthest below the trend to furthest above. Styled like the talk figures.
+
+    phylo_boot (bootstrap draws of the trend) adds a `ci`% band around 1x,
+    evaluated at each group's median adult mass, so it steps from box to box.
+    vetted adds the vetted commercial records as stars on their species' box."""
     if all_fits is None:
         raise ValueError('the genus deviation figure needs all_fits for its trend')
     from matplotlib.ticker import FixedLocator, NullFormatter
-    groups = genus_deviation_groups(mammals, livestock, _talk_trend(all_fits), min_species)
+    from matplotlib.patches import Patch
+    trend = _talk_trend(all_fits)
+    groups = genus_deviation_groups(mammals, livestock, trend, min_species)
 
     rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 6.5,
           'ytick.labelsize': 7.5, 'axes.edgecolor': TALK_MUTED,
@@ -651,7 +672,15 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
         fig, ax = plt.subplots(figsize=size_in)
         ax.set_yscale('log')
         ax.axhline(1, color=TALK_TEXT, lw=1, dashes=(3.7, 1.6), zorder=1)
-        for i, (label, fold, color) in enumerate(groups):
+        key = []
+        if phylo_boot is not None:
+            lo, hi = trend_band(phylo_boot, trend, [g['median_mass'] for g in groups], ci)
+            xs = np.arange(len(groups) + 1) - 0.5
+            ax.fill_between(xs, np.append(lo, lo[-1]), np.append(hi, hi[-1]), step='post',
+                            color='#d9d9d9', lw=0, zorder=0)
+            key.append(Patch(color='#d9d9d9', label=f'trend, {ci}% bootstrap interval'))
+        for i, g in enumerate(groups):
+            label, fold, color = g['label'], g['fold'], g['color']
             edge = color or '#8c8c8c'
             ax.boxplot(fold, positions=[i], widths=0.6, whis=(0, 100), showfliers=False,
                        patch_artist=True, manage_ticks=False, zorder=2,
@@ -663,9 +692,27 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
             x = i + rng.uniform(-0.18, 0.18, len(fold))
             ax.scatter(x, fold, s=3 if color else 5, color=TALK_TEXT if color else '#6f6f6f',
                        edgecolor='none', alpha=0.5 if color else 0.8, zorder=3, rasterized=True)
+        vetted_fold = []
+        if vetted is not None:
+            col = {g['group']: i for i, g in enumerate(groups) if g['group']}
+            for species, d in vetted.groupby('species', sort=False):
+                if species not in col:
+                    continue
+                i = col[species]
+                f = fold_from_trend(d, trend).to_numpy()
+                vetted_fold.append(f)
+                color = groups[i]['color']
+                ax.scatter(i + rng.uniform(-0.15, 0.15, len(f)), f, marker='*', s=40,
+                           facecolor=color, edgecolor=TALK_TEXT, linewidth=0.5, zorder=4)
+            key.append(plt.Line2D([], [], ls='', marker='*', markersize=7, color='w',
+                                  markeredgecolor=TALK_TEXT, markeredgewidth=0.5,
+                                  label='vetted commercial records (US cows; DK, IE sows)'))
+        if key:
+            ax.legend(handles=key, loc='upper left', frameon=False, fontsize=6.5,
+                      labelcolor=TALK_MUTED, handlelength=1.4, borderaxespad=0.2)
         ax.set_xticks(range(len(groups)))
-        ax.set_xticklabels([g[0] for g in groups], rotation=90)
-        for tick, (_, _, color) in zip(ax.get_xticklabels(), groups):
+        ax.set_xticklabels([g['label'] for g in groups], rotation=90)
+        for tick, color in zip(ax.get_xticklabels(), [g['color'] for g in groups]):
             if color:
                 tick.set_fontweight('bold')
                 tick.set_color(TALK_TEXT)
@@ -674,8 +721,9 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
                 tick.set_fontstyle('italic')
         ax.set_xlim(-0.7, len(groups) - 0.3)
         ticks = [0.03, 0.1, 0.3, 1, 3, 10, 30]
-        lo = min(f.min() for _, f, _ in groups)
-        hi = max(f.max() for _, f, _ in groups)
+        all_fold = [g['fold'] for g in groups] + vetted_fold
+        lo = min(f.min() for f in all_fold)
+        hi = max(f.max() for f in all_fold)
         ax.set_ylim(min(lo / 1.3, 0.3), max(hi * 1.3, 3))
         ax.yaxis.set_major_locator(FixedLocator(ticks))
         ax.yaxis.set_minor_formatter(NullFormatter())

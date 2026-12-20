@@ -151,6 +151,24 @@ rule phylo_fit_upham:
         "Rscript scripts/phylo_fit.R {input.tips} {PHYLO_TRAITS} {output} {input.tree} {params.dom}"
 
 
+rule phylo_boot_upham:
+    # Bootstrap of the wild-only phylo. RMA fit of young mass rate (config: phylo_bootstrap).
+    input:
+        tips="results/phylo/tips_upham2019.csv",
+        tree=config["upham2019"]["tree"],
+        code="scripts/phylo_boot.R",
+    output:
+        "results/phylo/boot_upham2019.csv",
+    params:
+        n=config["phylo_bootstrap"]["n_draws"],
+        seed=config["phylo_bootstrap"]["seed"],
+        dup=config["phylo_bootstrap"]["duplicate_myr"],
+    threads: 4
+    shell:
+        "Rscript scripts/phylo_boot.R {input.tips} young_mass_rate_g_per_yr {output} "
+        "{input.tree} {params.n} {params.seed} {params.dup} {threads}"
+
+
 rule phylo_table:
     input:
         fits="results/phylo/fits_upham2019.csv",
@@ -245,6 +263,7 @@ rule plot:
         all_fits="tables/all_fits.csv",
         gleam="results/gleam.csv",
         vetted="results/vetted_livestock.csv",
+        phylo_boot="results/phylo/boot_upham2019.csv",
         config="config.yaml",
         code=["scripts/plot.py", "src/lifehist/plot.py"],
     output:
@@ -256,7 +275,7 @@ rule plot:
         "{PY} scripts/plot.py {wildcards.fig} --config {input.config} "
         "--mammals {input.mammals} --livestock {input.livestock} "
         "--fits {input.fits} --all-fits {input.all_fits} --gleam {input.gleam} "
-        "--vetted {input.vetted} --out {output}"
+        "--vetted {input.vetted} --phylo-boot {input.phylo_boot} --out {output}"
 
 
 rule check_outputs:

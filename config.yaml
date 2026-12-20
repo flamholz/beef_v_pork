@@ -199,6 +199,17 @@ bootstrap:
   ci: 95      # percent
   seed: 0
 
+# Bootstrap of the phylogenetic RMA wild-mammal trend of young mass rate
+# (results/phylo/boot_upham2019.csv; scripts/phylo_boot.R), drawn as a 95%
+# band on the genus deviation figure. Species drawn more than once are attached
+# as sister tips duplicate_myr apart (judgment: same as domestication_myr), and
+# Pagel's lambda is fixed at its full-data estimate.
+phylo_bootstrap:
+  n_draws: 1000
+  seed: 0
+  duplicate_myr: 0.01
+  ci: 95      # percent
+
 # Taxonomy of the livestock species for the phylogenetic fits. Each becomes one
 # tip ("<binomial> (domestic)"): the geometric mean over its breeds, attached
 # to the Upham et al. 2019 tree as sister to the wild form (by binomial).

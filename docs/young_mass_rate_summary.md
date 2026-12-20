@@ -168,6 +168,8 @@ Closely related species share traits, so treating 532 species as independent dat
 - **Ruminants are typical:** cattle 1.42×, goats 1.45× and sheep 1.65× sit in the middle of the wild genera, next to *Arctocephalus*, *Equus* and *Felis*.
 - **Pigs are high:** 2.87×, among high-output small mammals such as *Microtus*, *Peromyscus* and *Lepus*.
 - **Wild *Ovis* and *Capra*** sit on the trend (0.95–1.0×). Each includes one domestic form, since Ernest lists *Ovis aries* and *Capra hircus* as ordinary species.
+- **Vetted commercial records** are drawn as stars on the cattle and pig boxes. The US beef cows sit at 1.7–1.9×, in the upper part of the cattle box. The Danish and Irish sows sit at 4.6–5.0×, near the top of the pig box.
+- **Grey band: 95% bootstrap interval of the trend.** `scripts/phylo_boot.R` (rule `phylo_boot_upham`, config `phylo_bootstrap`) resamples the 491 wild species on the tree with replacement and refits the phylogenetic RMA 1,000 times. A species drawn more than once is attached as a sister tip 0.01 Myr away (a judgment, matching the domestic tips). Pagel's λ is fixed at its full-data estimate (0.968), because near-identical duplicate tips otherwise push the estimate to 1. The slope's 95% interval is 0.730–0.799. The full-data slope is 0.780, but the bootstrap median is 0.765, so resampling pulls the slope slightly low. The band is evaluated at each box's median mass, so it steps from box to box, and spans about 0.8–1.2× the trend. It covers sampling uncertainty only, which is much smaller than the differences between fitting methods (see "Production per unit body mass").
 
 ### Choice of wild-mammal data
 
