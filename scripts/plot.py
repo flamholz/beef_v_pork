@@ -12,7 +12,8 @@ from lifehist import plot  # noqa: E402
 FIGURES = {'calculation': plot.calculation_figure,
            'young_mass_rate': plot.young_mass_rate_figure,
            'litter_tradeoff': plot.litter_tradeoff_figure,
-           'young_mass_rate_talk': plot.young_mass_rate_talk_figure}
+           'young_mass_rate_talk': plot.young_mass_rate_talk_figure,
+           'young_mass_rate_per_mass_talk': plot.young_mass_rate_per_mass_talk_figure}
 
 
 def main():
@@ -33,7 +34,8 @@ def main():
 
     cfg = load_config(args.config)
     kwargs = {}
-    if args.figure in ('calculation', 'young_mass_rate_talk') and args.all_fits:
+    if args.figure in ('calculation', 'young_mass_rate_talk',
+                       'young_mass_rate_per_mass_talk') and args.all_fits:
         kwargs['all_fits'] = pd.read_csv(args.all_fits)
     if args.figure == 'calculation' and args.gleam:
         kwargs['gleam'] = pd.read_csv(args.gleam)

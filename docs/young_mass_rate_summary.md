@@ -6,7 +6,7 @@ How much offspring mass does a mammal produce per year, and how does that scale 
 
 - **Adult mass is the female's throughout.** Wild mammals come from Ernest (2003), whose adult mass is that of a non-pregnant adult female; livestock use the female's weight. This is the usual basis for production-rate studies (e.g. Sibly & Brown 2007; Cerrito & Spear 2022), since young are produced by females.
 - **Young mass rate scales as roughly M^0.72–0.79 with adult body mass M**, and the relationship is tight: R = 0.94–0.96 across eight orders of magnitude in mass.
-- **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.7×), and a 500 kg mammal about 3%.
+- **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.7×), and a 500 kg mammal about 3%. The per-mass slope is the rate exponent minus 1: −0.22 to −0.38 depending on the fitting method (see "Production per unit body mass").
 - **The scaling comes almost entirely from neonate mass (∝ M^0.98 in wild mammals),** reduced because larger mammals produce fewer young per year (∝ M^−0.28).
 - **All four livestock species produce more young mass than wild mammals of the same size, and pigs by far the most.** Against the phylogenetic trend, cattle, sheep and goats are 1.4–1.6× above it and pigs 2.9×. Against the ordinary fit, the ruminants are 1.7–2.0× above it and pigs 3.6×.
 - **FAO GLEAM regional defaults give the same picture independently of the breed data.** GLEAM cattle sit at 1.0–1.7× the phylogenetic trend (medians 1.35 dairy, 1.44 beef), and pigs well above it (about 2.2–3.5× for 10–12 piglets per litter).
@@ -146,6 +146,20 @@ Closely related species share traits, so treating 532 species as independent dat
 - **The two kinds of fit diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.78. The regression-type fit (PGLS) then gives 0.62, and the symmetric fit (phylogenetic RMA) 0.78. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.78**.
 - **The bootstrap intervals in the main fit are too narrow** for the same reason.
 
+### Production per unit body mass
+
+`figures/fecundity_young_mass_rate_per_mass_talk.png` is the presentation figure with the y axis divided by adult mass: offspring mass per year as a percent of the mother's mass. It draws three fits of the *rate* to wild species, each divided by mass (a·M^(b−1)), to show how much the trend depends on the method:
+
+| Fit (young mass rate vs. M, wild) | b | Per-mass slope b − 1 |
+|---|---:|---:|
+| Phylogenetic RMA, Upham tree (N = 491) | 0.780 | −0.22 |
+| ODR, no tree (N = 532) | 0.715 | −0.28 |
+| PGLS, Upham tree (N = 491) | 0.617 | −0.38 |
+
+- **The lines agree at 1–10 kg and fan out at livestock masses.** At cattle size (550 kg) the PGLS trend is about 2.5× below the phylogenetic RMA trend.
+- **Each breed sits the same factor above a line as on the unnormalized figure,** because points and line are divided by the same mass.
+- **The rate is fitted, not rate ÷ mass.** In logs, log(R/M) = log R − log M, so the error in adult mass appears on both axes with opposite signs. That shared error produces a spurious negative correlation (Pearson's "spurious correlation of ratios") and biases errors-in-variables fits toward steeper slopes. Fitting rate ÷ M directly gave a phylogenetic RMA slope of −0.63 and an ODR slope of −0.33, instead of −0.22 and −0.28. For OLS and PGLS the two are algebraically the same (the slope minus 1). The pipeline therefore fits only the rate.
+
 ### Choice of wild-mammal data
 
 The phylogenetic RMA exponent is close to the PGLS slope divided by the phylogenetic correlation, so it rises as the scatter grows. Different compilations of wild-mammal data therefore give different exponents even when the underlying slope is the same. Young mass rate, wild species only, on the Upham tree:
@@ -168,7 +182,7 @@ The phylogenetic RMA exponent is close to the PGLS slope divided by the phylogen
 
 1. **Wild-mammal coverage.** Ernest 2003 gives a young mass rate for 532 species, against 841 for AnAge + PanTHERIA. It has no bats, and species without a reported litters per year are left out (it has no interbirth intervals to fall back on). See "Choice of wild-mammal data" for how much this matters.
 2. **Averages, not individuals.** All traits are species or breed averages, and litters per year applies to a female while she is breeding. Young mass rate is therefore a per-breeding-female rate, not a lifetime or population average.
-3. **Remaining data errors.** The filters catch impossible intervals, commercial sows listed at market weight, gross weight typos and exact duplicates, but not values that are wrong yet possible. Several breeds furthest above the trend still sit near physiological limits: for example, the top two pig breeds (Jeju Gilgal Black Pig, Korea; Moura, Brazil; both about 6× the trend) list 89–104 kg sows with about 2.4–2.5 litters a year. Many breeds share country-default intervals (flagged `template_interval`). See `docs/livestock_top_breeds_verification.md`, written before these filters. The filters lowered the pig median from 3.62 to 2.91 and barely moved the ruminants; GLEAM and the vetted commercial records give similar species-level results.
+3. **Remaining data errors.** The filters catch impossible intervals, commercial sows listed at market weight, gross weight typos and exact duplicates, but not values that are wrong yet possible. Several breeds furthest above the trend still sit near physiological limits. The top two pig breeds (Jeju Gilgal Black Pig, Korea; Moura, Brazil; both about 6× the trend) list 89–104 kg sows with about 2.4–2.5 litters a year. Checked against outside sources, both female weights are about half the sow's real weight: Embrapa measured first-litter Moura sows at 188 kg, and the Jeju weight matches the record's own slaughter weight (carcass ÷ dressing). With literature values both fall to about 3.4–4.7×. A possible flag, female weight ≤ 1.1 × carcass weight ÷ dressing %, would catch 64 breeds, including the top three pigs; it is not implemented. Many breeds share country-default intervals (flagged `template_interval`). See `docs/livestock_top_breeds_verification.md`: the main part was written before these filters, and the Jeju/Moura check is in its "Follow-up" section. The filters lowered the pig median from 3.62 to 2.91 and barely moved the ruminants; GLEAM and the vetted commercial records give similar species-level results.
 4. **Name matching.** Ernest's species names predate the 2005 taxonomy. They are converted to the Upham et al. (2019) taxonomy where the taxonomy file allows; 41 species with a young mass rate don't match a tree tip and are left out of the phylogenetic fits.
 5. **Livestock mass basis.** Using the mean of male and female weights for livestock instead (`fao.adult_mass: sex_mean`; `tables/livestock_mass_sensitivity.md`) would put livestock on a heavier basis than the female wild masses, and lowers each ratio to the wild trend by 5–20%. Against the phylogenetic trend: cattle 1.43 → 1.14, sheep 1.62 → 1.40, goats 1.47 → 1.28, pigs 2.91 → 2.77.
 6. **Uncertainty from averaging** — for example, between male and female birth weights — is not yet carried into the fits.

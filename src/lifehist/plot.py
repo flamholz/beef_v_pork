@@ -406,6 +406,12 @@ TALK_GROUPS = [('cattle', ['Cattle'], '#257de0'),
 # Wild-mammal trend line: phylogenetic RMA on the Upham et al. 2019 tree,
 # wild species only (tables/all_fits.csv).
 TALK_TREND = dict(subset='wild', tree=PHYLO_TREE, method='phylo. RMA')
+# Fits of young mass rate vs. adult mass (wild data) drawn on the per-mass talk
+# figure, to show how much the trend depends on the method:
+# (all_fits tree, method, legend label, dashes).
+TALK_PER_MASS_FITS = [(PHYLO_TREE, 'phylo. RMA', 'phylo. RMA', (4, 2)),
+                      (PHYLO_TREE, 'PGLS', 'PGLS', (1, 1.3)),
+                      ('none', 'ODR', 'ODR (no tree)', (5, 1.5, 1, 1.5))]
 TALK_WILD_COLOR = '#b4b4b4'
 TALK_TEXT = '#191919'
 TALK_MUTED = '#666666'
@@ -437,21 +443,56 @@ def talk_mass_label(mammals, livestock):
     return 'adult female body mass' if wild_female and livestock_female else 'adult body mass'
 
 
+def _percent_formatter():
+    """Tick labels for a fraction as a percent: 0.001 -> '0.1%', 1 -> '100%'."""
+    from matplotlib.ticker import FuncFormatter
+
+    def fmt(v, _):
+        if v <= 0:
+            return ''
+        p = 100 * v
+        return f'{p:.0f}%' if p >= 1 else f'{p:g}%'
+    return FuncFormatter(fmt)
+
+
+def young_mass_rate_per_mass_talk_figure(mammals, livestock, fits, livestock_species,
+                                         all_fits=None, size_in=2.5):
+    """The talk figure with the y axis divided by adult mass: offspring mass per
+    year as a percent of the mother's mass, with several fits of the rate
+    (TALK_PER_MASS_FITS) drawn as a * M^(b - 1).
+
+    The fits are of the rate, not of rate / M: dividing by M puts the error in
+    adult mass on both axes, which biases errors-in-variables fits (ODR, RMA)
+    toward a spurious negative slope."""
+    return young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
+                                       all_fits=all_fits, size_in=size_in, per_mass=True)
+
+
 def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
-                                all_fits=None, size_in=2.5):
+                                all_fits=None, size_in=2.5, per_mass=False):
     """Young mass rate vs. adult mass for slides: 2.5 x 2.5 in, plain-language
     lower-case labels, units in the tick labels, livestock labelled directly,
     and the wild-mammal trend (phylogenetic RMA, TALK_TREND) that the livestock
-    are compared against. Needs all_fits (tables/all_fits.csv)."""
+    are compared against. Needs all_fits (tables/all_fits.csv).
+
+    per_mass=True divides the y values, and the trend, by adult mass."""
     if all_fits is None:
         raise ValueError('the talk figure needs all_fits for its trend line')
-    trend = all_fits[(all_fits.trait == s.YOUNG_MASS_RATE)
-                     & (all_fits.subset == TALK_TREND['subset'])
-                     & (all_fits.tree == TALK_TREND['tree'])
-                     & (all_fits.method == TALK_TREND['method'])]
-    if len(trend) != 1:
-        raise KeyError(f'expected one {TALK_TREND} fit, found {len(trend)}')
-    trend = trend.iloc[0]
+    def get_fit(tree, method):
+        f = all_fits[(all_fits.trait == s.YOUNG_MASS_RATE) & (all_fits.subset == TALK_TREND['subset'])
+                     & (all_fits.tree == tree) & (all_fits.method == method)]
+        if len(f) != 1:
+            raise KeyError(f'expected one young mass rate {tree} {method} fit, found {len(f)}')
+        return f.iloc[0]
+
+    # (fit, legend label, dash pattern) for each trend line.
+    if per_mass:
+        trends = [(get_fit(tree, method), f'{label} ({get_fit(tree, method).exponent - 1:+.2f})'
+                   .replace('-', '\u2212'), dashes)
+                  for tree, method, label, dashes in TALK_PER_MASS_FITS]
+    else:
+        trends = [(get_fit(TALK_TREND['tree'], TALK_TREND['method']),
+                   'wild-mammal trend', (3.7, 1.6))]
     from matplotlib.ticker import LogLocator, NullFormatter
 
     rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 7.5,
@@ -463,59 +504,84 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
         ax.set_xscale('log')
         ax.set_yscale('log')
         ok = lambda d: d[(d[s.ADULT_MASS] > 0) & (d[s.YOUNG_MASS_RATE] > 0)]
+        # y value: the rate, or the rate per gram of adult mass.
+        yv = ((lambda d: d[s.YOUNG_MASS_RATE] / d[s.ADULT_MASS]) if per_mass
+              else (lambda d: d[s.YOUNG_MASS_RATE]))
         wild = ok(mammals)
         # Reported litters/yr: grey circles. Estimated (365 / interval): grey
         # triangles, drawn on top so they aren't hidden in the cloud.
         calc = wild[s.LITTERS_PER_YEAR_SOURCE] == FROM_INTERVAL
         for sub, style in [(wild[~calc], TALK_REPORTED), (wild[calc], TALK_ESTIMATED)]:
-            ax.scatter(sub[s.ADULT_MASS], sub[s.YOUNG_MASS_RATE], rasterized=True, zorder=1, **style)
+            ax.scatter(sub[s.ADULT_MASS], yv(sub), rasterized=True, zorder=1, **style)
 
         xs = np.logspace(np.log10(wild[s.ADULT_MASS].min()),
                          np.log10(wild[s.ADULT_MASS].max()), 50)
-        ax.plot(xs, trend.prefactor * xs ** trend.exponent, color=TALK_TEXT,
-                lw=1, ls='--', zorder=2)
+        for fit, _, dashes in trends:
+            ax.plot(xs, fit.prefactor * xs ** (fit.exponent - per_mass), color=TALK_TEXT,
+                    lw=1, dashes=dashes, zorder=2)
 
         # Livestock litters/yr are all estimated (365 / parturition interval),
         # so triangles, scaled up like TALK_ESTIMATED.
         dom = ok(livestock)
         for name, groups, color in TALK_GROUPS:
             d = dom[dom[s.GROUP].isin(groups)]
-            ax.scatter(d[s.ADULT_MASS], d[s.YOUNG_MASS_RATE], marker='^', s=15, color=color,
+            ax.scatter(d[s.ADULT_MASS], yv(d), marker='^', s=15, color=color,
                        edgecolor='w', linewidth=0.3, rasterized=True, zorder=3)
 
         # Direct labels, placed by hand around each cluster (data coordinates).
-        label_at = {'cattle': (3e6, 2.2e4, 'left'),
-                    'pigs': (3.5e4, 6e4, 'right'),
-                    'sheep &\ngoats': (1.3e4, 9e3, 'right')}
+        if per_mass:
+            label_at = {'cattle': (2.5e6, 0.05, 'left'),
+                        'pigs': (2.2e5, 0.6, 'center'),
+                        'sheep &\ngoats': (1.3e4, 0.02, 'right')}
+        else:
+            label_at = {'cattle': (3e6, 2.2e4, 'left'),
+                        'pigs': (3.5e4, 6e4, 'right'),
+                        'sheep &\ngoats': (1.3e4, 9e3, 'right')}
         for name, _, color in TALK_GROUPS:
             x, y, ha = label_at[name]
             ax.text(x, y, name, color=TALK_TEXT, ha=ha, va='center',
                     fontsize=8, fontweight='bold', linespacing=0.9)
-        ax.text(3, 3e3, 'wild\nmammals', color=TALK_MUTED, fontsize=8,
+        ax.text(3, 5e-3 if per_mass else 3e3, 'wild\nmammals', color=TALK_MUTED, fontsize=8,
                 ha='left', va='center', linespacing=0.9)
-        # Key for the dashed line, in the empty lower-right corner.
-        key = [plt.Line2D([], [], color=TALK_TEXT, lw=1, ls='--',
-                          label='wild-mammal trend')]
+        # Key for the trend line(s), in an empty corner.
+        lines = [plt.Line2D([], [], color=TALK_TEXT, lw=1, dashes=dashes, label=label)
+                 for _, label, dashes in trends]
+        legend_style = dict(frameon=False, fontsize=6.5, handlelength=1.6 if not per_mass else 2.4,
+                            handletextpad=0.5, labelspacing=0.3, labelcolor=TALK_MUTED,
+                            borderaxespad=0.1)
+        if per_mass:
+            # Several trends: their own key, top right, above the livestock.
+            ax.add_artist(ax.legend(handles=lines, loc='upper right', title='wild-mammal trend',
+                                    title_fontsize=6.5, alignment='left', **legend_style))
+            key = []
+        else:
+            key = lines
         key += [plt.Line2D([], [], ls='', marker=style['marker'],
                            markersize=3.5 * np.sqrt(style['s'] / 6),
                            color=style['color'], markeredgecolor='w',
                            markeredgewidth=0.3, label=label)
                 for label, style in [('litters/yr reported', TALK_REPORTED),
                                      ('litters/yr estimated', TALK_ESTIMATED)]]
-        ax.legend(handles=key, loc='lower right', frameon=False, fontsize=6.5,
-                  handlelength=1.6, handletextpad=0.5, labelspacing=0.3,
-                  labelcolor=TALK_MUTED, borderaxespad=0.1)
+        ax.legend(handles=key, loc='lower left' if per_mass else 'lower right', **legend_style)
 
         for axis in (ax.xaxis, ax.yaxis):
             axis.set_major_locator(LogLocator(base=1000, numticks=10))
             axis.set_minor_locator(LogLocator(base=10, numticks=20))
             axis.set_minor_formatter(NullFormatter())
         ax.xaxis.set_major_formatter(_mass_formatter())
-        ax.yaxis.set_major_formatter(_mass_formatter())
+        mass_label = talk_mass_label(mammals, livestock)
         ax.set_xlim(1, 3e8)
-        ax.set_ylim(0.3, 3e6)
-        ax.set_xlabel(talk_mass_label(mammals, livestock))
-        ax.set_ylabel('offspring mass per year')
+        ax.set_xlabel(mass_label)
+        if per_mass:
+            ax.yaxis.set_major_locator(LogLocator(base=10, numticks=10))
+            ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10), numticks=20))
+            ax.yaxis.set_major_formatter(_percent_formatter())
+            ax.set_ylim(5e-4, 8)
+            ax.set_ylabel('offspring mass per year\n(% of ' + mass_label.replace(' body', '') + ')')
+        else:
+            ax.yaxis.set_major_formatter(_mass_formatter())
+            ax.set_ylim(0.3, 3e6)
+            ax.set_ylabel('offspring mass per year')
         ax.spines[['top', 'right']].set_visible(False)
         ax.tick_params(which='minor', length=2)
         fig.tight_layout(pad=0.3)

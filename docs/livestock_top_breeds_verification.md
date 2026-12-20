@@ -184,6 +184,36 @@ So the filters matter for claims about individual breeds, not for species-level 
 
 Suggested: implement 1–4 as logged config filters, and add 5–6 as a `qc_flags` column in the livestock export.
 
+## Follow-up: Jeju Gilgal Black Pig and Moura (2026-12-19)
+
+These were the two top pig breeds after the configured filters, at about 6.2–6.3× the phylo RMA trend on female mass. In both, the DAD-IS female weight is about half the sow's real weight. Nothing has been changed yet.
+
+**Jeju Gilgal Black Pig (Korea; Jeju native × Berkshire).** DAD-IS gives females 104 kg, litter 10.7 at 1.3 kg, and a 147 d interval.
+- The female weight is a slaughter weight. The record's own carcass (80 kg at 74% dressing) works out to 108 kg live. The Jeju livestock institute says native pigs are slaughtered at about 100 kg (9 months).
+- No measured Gilgal sow weight has been found. The native parent's mature weight is 70–80 kg (institute page), so the cross's sows are probably heavier than 104 kg.
+- The 147 d interval is near the pig minimum of about 140 d. For the native breed, the institute gives 1.9 farrowings/yr (40 d lactation) against 2.1–2.4 for improved pigs. Its other table's "128 d breeding interval" can't be right, since gestation plus lactation already comes to 153 d.
+
+**Moura (Brazil).** DAD-IS gives females 89 kg, litter 7 at 1.75 kg, and a 150 d interval (flagged `template_interval`).
+- Embrapa's trial measured first-litter Moura sows at **187.8 ± 6.5 kg at farrowing** and 175.6 kg at weaning, with 8.58 born, a 114 d gestation and about 25 d lactation (Comunicado Técnico 589, 2022, Table 5). Embrapa's 2025 breed guide says gilts should be mated only above 115 kg, after 240 d.
+- The record contradicts itself: its 65 kg carcass at 49% dressing implies 133 kg live.
+- A 150 d interval fits Embrapa's intensive herd, not the backyard, uncontrolled-mating system the record describes.
+
+**Ratios with literature values** (rate = birth weight × litter × litters/yr; ratio against the phylo RMA trend):
+
+| Scenario | Rate (kg/yr) | Ratio |
+|---|---:|---:|
+| Jeju, DAD-IS as is | 34.6 | 6.3 |
+| Jeju, sow 150 kg (guess) | 34.6 | 4.7 |
+| Jeju, sow 180 kg (guess), 2.2 litters/yr | 30.6 | 3.7 |
+| Moura, DAD-IS as is | 29.8 | 6.2 |
+| Moura, 188 kg and 8.58 born, 150 d | 36.6 | 4.2 |
+| Moura, same with 1.4 kg birth weight | 29.2 | 3.4 |
+
+**Candidate flag (not implemented):** female weight ≤ 1.1 × carcass weight ÷ dressing %, meaning the female weight is probably a slaughter weight. This can only be tested for the 185 of 328 breeds that have both fields.
+- It flags 64 of them: 17 pigs, 19 cattle, 14 goats and 14 sheep.
+- Among pigs it catches Jeju, Moura, Criollo Chimborazo (the top 3), and Sorocaba, Piau and Monteiro.
+- For ruminants it should be a flag only: a mature cow can legitimately weigh about the same as a slaughtered steer.
+
 ## Sources
 
 1. [Korean sow body weight by parity (AJAS 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4852242)
@@ -235,3 +265,6 @@ Suggested: implement 1–4 as logged config filters, and add 5–6 as a `qc_flag
 47. [Pustertaler Sprinzen](https://en.wikipedia.org/wiki/Pustertaler_Sprinzen)
 48. [NBAGR Motu breed profile (IJAnS)](https://epubs.icar.org.in/index.php/IJAnS/article/download/1527/466/3062)
 49. [Saavedreño herd at CIAT (Engormix)](https://www.engormix.com/ganaderia/razas-carniceras-bovinos/seleccion-vientres-bovinos-elite_a42881/)
+50. [Jeju livestock institute: Jeju black pig](https://www.jeju.go.kr/livestock/content/blackpig.htm)
+51. [Embrapa Comunicado Técnico 589 (2022): national pig breeds, Table 5 Moura sows](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1142667/1/COT589-corrigido-1.pdf)
+52. [Embrapa (2025): Raça de suínos Moura, informações e recomendações](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1182201/1/final10511-RACA-DE-SUINOS-MOURA.pdf)
