@@ -59,3 +59,12 @@ def test_genus_litter_deviation_points_geometric_means():
     pts = plot.genus_litter_deviation_points(mammals, trend)
     assert pts.genus.tolist() == ['A']  # B has < 3 species
     assert np.isclose(pts.fold[0], 4) and np.isclose(pts.litter_size[0], 2)
+
+
+def test_wild_scatter_gsd_ignores_missing_and_uses_trend():
+    from types import SimpleNamespace
+    trend = SimpleNamespace(prefactor=1.0, exponent=1.0)
+    m = pd.DataFrame({s.ADULT_MASS: [10.0, 10.0, 10.0, np.nan],
+                      s.YOUNG_MASS_RATE: [5.0, 10.0, 20.0, 1.0]})
+    # folds 0.5, 1, 2: log SD (ddof 1) = ln 2, so the geometric SD is 2
+    assert plot.wild_scatter_gsd(m, trend) == pytest.approx(2.0)

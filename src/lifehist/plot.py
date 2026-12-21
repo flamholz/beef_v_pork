@@ -862,6 +862,14 @@ def _gsd(x):
     return float(np.exp(np.log(np.asarray(x, dtype=float)).std(ddof=1)))
 
 
+def wild_scatter_gsd(mammals, trend):
+    """Geometric SD of the wild species' fold deviations from `trend` (every
+    species with adult mass and young mass rate): the typical multiplicative
+    scatter of a wild mammal about the trend."""
+    d = mammals[(mammals[s.ADULT_MASS] > 0) & (mammals[s.YOUNG_MASS_RATE] > 0)]
+    return _gsd(fold_from_trend(d, trend))
+
+
 def genus_litter_deviation_points(mammals, trend, min_species=GENUS_MIN_SPECIES):
     """Per wild genus (at least `min_species` species with adult mass, litter
     size and young mass rate): geometric mean litter size and geometric mean
@@ -878,14 +886,16 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
                                        min_species=GENUS_MIN_SPECIES):
     """Fold deviation from the wild-mammal trend (TALK_TREND) against typical
     litter size, for slides. Wild genera (at least `min_species` species) are
-    grey circles at their geometric means; livestock breeds are small dots in
-    TALK_GROUPS' colours: each group's geometric mean over its FAO breeds, with
+    grey circles at their geometric means. Each livestock group (TALK_GROUPS'
+    colours) is a large dot at the geometric mean over its FAO breeds, with
     bars spanning ×/÷ one geometric SD on each axis (the breeds are not drawn).
-    vetted adds the vetted records that report a litter size (sows) as stars."""
+    vetted adds the vetted records that report a litter size (sows, does) as
+    stars. A grey band spans x/÷ one geometric SD of the wild species about
+    the trend. The legend is kept short; n, ρ and the bar definition go in the
+    caption (docs/young_mass_rate_talk_caption.md)."""
     if all_fits is None:
         raise ValueError('the litter deviation figure needs all_fits for its trend')
     from matplotlib.ticker import FixedLocator, NullFormatter
-    from scipy.stats import spearmanr
     trend = _talk_trend(all_fits)
     wild = genus_litter_deviation_points(mammals, trend, min_species)
     dom = livestock[(livestock[s.ADULT_MASS] > 0) & (livestock[s.YOUNG_MASS_RATE] > 0)
@@ -901,6 +911,11 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
         ax.set_xscale('log')
         ax.set_yscale('log')
         ax.axhline(1, color=TALK_TEXT, lw=1, dashes=(3.7, 1.6), zorder=1)
+        # Band: x/÷ one geometric SD of the wild species about the trend, the
+        # same statistic as the livestock bars. (The trend's own bootstrap
+        # interval is much narrower and depends on mass; it is in the caption.)
+        g = wild_scatter_gsd(mammals, trend)
+        ax.axhspan(1 / g, g, color='#ececec', lw=0, zorder=0)
         ax.scatter(wild.litter_size, wild.fold, s=14, color=TALK_WILD_COLOR, edgecolor='w',
                    linewidth=0.3, zorder=2)
         from matplotlib import patheffects
@@ -933,17 +948,18 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
                 ax.scatter(d[s.LITTER_SIZE], fold_from_trend(d, trend), marker='*', s=80,
                            facecolor=color.get(species, TALK_MUTED), edgecolor='w',
                            linewidth=0.4, zorder=6)
-        rho = spearmanr(np.log(wild.litter_size), np.log(wild.fold)).statistic
-        key = [plt.Line2D([], [], ls='', marker='o', markersize=4, color=TALK_WILD_COLOR,
+        from matplotlib.patches import Patch
+        key = [Patch(color='#ececec', label='wild species, ×/÷ SD'),
+               plt.Line2D([], [], ls='', marker='o', markersize=4, color=TALK_WILD_COLOR,
                           markeredgecolor='w', markeredgewidth=0.3,
-                          label=f'wild genera (n = {len(wild)}, ρ = {rho:.2f})'),
+                          label='wild genera'),
                ax.errorbar([np.nan], [np.nan], xerr=[[1], [1]], yerr=[[1], [1]], fmt='o',
                            ms=5, color=TALK_MUTED, mec='w', mew=0.6, elinewidth=1.2,
-                           capsize=0, label='FAO breeds: geometric mean ×/÷ SD')]
+                           capsize=0, label='FAO breeds')]
         if vetted is not None and (vetted[s.LITTER_SIZE] > 0).any():
             key.append(plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
                                   markeredgecolor='w', markeredgewidth=0.4,
-                                  label='vetted records (DK, IE sows; FR does)'))
+                                  label='vetted records'))
         ax.legend(handles=key, loc='lower right', bbox_to_anchor=(1, 0.1), frameon=False,
                   fontsize=6, labelcolor=TALK_MUTED, handlelength=1, handletextpad=0.4,
                   borderaxespad=0.2)
@@ -957,7 +973,7 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
         ax.yaxis.set_major_locator(FixedLocator(yt))
         ax.yaxis.set_minor_formatter(NullFormatter())
         ax.set_yticklabels([f'{t:g}×' for t in yt])
-        ax.set_xlabel('litter size (young per litter)')
+        ax.set_xlabel('offspring per birth')
         ax.set_ylabel('offspring mass per year\nper kg, vs. wild trend')
         ax.text(21, 0.92, 'wild-mammal trend', color=TALK_MUTED, fontsize=6.5,
                 ha='right', va='top')
