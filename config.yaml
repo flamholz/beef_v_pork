@@ -69,7 +69,9 @@ gleam:
   pig_litter_size: [6, 14]
 
 fao:
-  species: [Cattle, Pig, Goat, Sheep]
+  # Rabbit added 2026-12-21 (DAD-IS has 653 rabbit records; few have every
+  # input needed).
+  species: [Cattle, Pig, Goat, Sheep, Rabbit]
   # Livestock adult mass: female (female weight where reported, else male),
   # matching the Ernest 2003 wild masses (wild.source: ernest), or sex_mean
   # (mean of male and female weights), matching AnAge/PanTHERIA, whose masses
@@ -136,6 +138,12 @@ filters:
     # S. K. Webel, J. Anim. Sci. Biotechnol. 6, 3 (2015),
     # doi:10.1186/2049-1891-6-3.
     Pig: 25
+    # The intensive commercial rhythm (35 d) inseminates does 4 d post
+    # partum, with kindling rates of 70-81%: M. Theau-Clément, F. Lebas,
+    # C. Boiti, G. Brecchia, P. Mercier, World Rabbit Sci. 16, 65-72 (2008),
+    # hal-02656395. (Does can conceive within a day of kindling, but no farm
+    # average can beat the most intensive commercial rhythm.)
+    Rabbit: 4
 
   # FAO only: commercial pig lines listed at market weight. A sow of one of
   # these lines (breed or transboundary name contains one of the names) listed
@@ -187,11 +195,13 @@ qc_flags:
 fao_gestation_d:
   # Pregnancy length per livestock species: geometric mean of AnAge and
   # PanTHERIA (Bos taurus 277/280.5, Ovis aries 146/152.5,
-  # Capra hircus 155/156, Sus scrofa 115/115.2). Checked in tests/test_config.py.
+  # Capra hircus 155/156, Sus scrofa 115/115.2, Oryctolagus cuniculus
+  # 30/30.45). Checked in tests/test_config.py.
   Cattle: 278.7
   Sheep: 149.2
   Goat: 155.5
   Pig: 115.1
+  Rabbit: 30.2
 
 # Bootstrap intervals for the power-law fits (results/fits.csv, tables/).
 bootstrap:
@@ -218,6 +228,8 @@ fao_taxonomy:
   Sheep: {order: Artiodactyla, family: Bovidae, genus: Ovis, binomial: Ovis aries}
   Goat: {order: Artiodactyla, family: Bovidae, genus: Capra, binomial: Capra hircus}
   Pig: {order: Artiodactyla, family: Suidae, genus: Sus, binomial: Sus scrofa}
+  Rabbit: {order: Lagomorpha, family: Leporidae, genus: Oryctolagus,
+           binomial: Oryctolagus cuniculus}
 
 # Published phylogeny for the phylogenetic fits: the maximum clade credibility
 # tree of Upham, Esselstyn & Jetz 2019 (PLoS Biol 17:e3000494), "Completed"

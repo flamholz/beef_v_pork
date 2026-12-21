@@ -8,7 +8,7 @@ How much offspring mass does a mammal produce per year, and how does that scale 
 - **Young mass rate scales as roughly M^0.72–0.79 with adult body mass M**, and the relationship is tight: R = 0.94–0.96 across eight orders of magnitude in mass.
 - **Production per unit body mass falls with size.** By the wild-mammal fit, a 20 g mammal produces about half its own mass in young per year (house mice: about 1.7×), and a 500 kg mammal about 3%. The per-mass slope is the rate exponent minus 1: −0.22 to −0.38 depending on the fitting method (see "Production per unit body mass").
 - **The scaling comes almost entirely from neonate mass (∝ M^0.98 in wild mammals),** reduced because larger mammals produce fewer young per year (∝ M^−0.28).
-- **All four livestock species produce more young mass than wild mammals of the same size, and pigs by far the most.** Against the phylogenetic trend, cattle, sheep and goats are 1.4–1.6× above it and pigs 2.9×. Against the ordinary fit, the ruminants are 1.7–2.0× above it and pigs 3.6×.
+- **All five livestock species produce more young mass than wild mammals of the same size, and rabbits and pigs by far the most.** Against the phylogenetic trend, cattle, sheep and goats are 1.4–1.6× above it, pigs 2.9× and rabbits 7.7×. Against the ordinary fit, the ruminants are 1.7–2.0× above it, pigs 3.6× and rabbits 7.8×. Rabbits rest on only 11 breeds, 9 of them French.
 - **FAO GLEAM regional defaults give the same picture independently of the breed data.** GLEAM cattle sit at 1.0–1.7× the phylogenetic trend (medians 1.35 dairy, 1.44 beef), and pigs well above it (about 2.2–3.5× for 10–12 piglets per litter).
 - **A small vetted set of commercial beef cattle and pigs agrees.** Cows from USDA breed evaluations sit at 1.7–1.9× the phylogenetic trend, and Danish and Irish sows at 4.6–5.0×.
 - **How far above the trend livestock sit depends on the wild-mammal data.** The phylogenetic RMA exponent ranges from 0.78 (Ernest) to 0.85 (AnAge + PanTHERIA) across compilations, which changes the trend at livestock masses by about 30%. The PGLS slope (0.60–0.63) barely changes; the difference is in the scatter (see "Choice of wild-mammal data").
@@ -21,7 +21,7 @@ Young mass rate (g/yr) = neonate mass × litter size × litters per year.
 | Source | Unit | N with young mass rate | Adult mass range |
 |---|---|---|---|
 | Ernest 2003 | wild placental species (no bats) | 532 (14 orders) | 4 g – 149 t |
-| FAO DAD-IS | livestock breeds | 343 (104 cattle, 62 goat, 40 pig, 137 sheep); 328 also have adult mass | 13 kg – 850 kg (female) |
+| FAO DAD-IS | livestock breeds | 354 (104 cattle, 62 goat, 40 pig, 11 rabbit, 137 sheep); 339 also have adult mass | 4 kg – 850 kg (female) |
 | FAO GLEAM 2.0 (reference only, not fitted) | region × production system | 47 (19 cattle, 28 pig) | 64 kg – 750 kg (female) |
 | Vetted commercial records (reference only, not fitted) | breed group or national herd | 14 (12 beef cattle, 2 pig) | 238 kg – 616 kg (female) |
 
@@ -29,12 +29,13 @@ Young mass rate (g/yr) = neonate mass × litter size × litters per year.
 - **Litters per year.** Ernest reports litters per year directly and has no interbirth intervals, so every wild value is reported. For livestock it is always 365 / parturition interval. (With AnAge + PanTHERIA, 90 species fall back on 365 / interbirth interval, which overestimates for seasonal breeders; they are drawn as open circles.)
 - **Adult mass.** Wild masses are female, so livestock adult mass is the female's weight where reported, otherwise the male's (`fao.adult_mass: female`). GLEAM and the vetted records also use female weight.
 - **Implausible values are removed by filters**, each logged in `results/filter_log/`. All thresholds are in `config.yaml`, each with its source or marked as a judgment threshold. Livestock (FAO DAD-IS) filters:
-  - **Parturition interval** at or below pregnancy length plus the shortest time to the next conception: cattle 25 d, sheep 21 d and goats 28 d (completion of uterine involution), pigs 25 d (3 weeks' lactation plus a 4-day return to oestrus). A breed average can't sit at the physiological minimum for an individual. This catches intervals entered in months and pregnancy length entered as the interval.
+  - **Parturition interval** at or below pregnancy length plus the shortest time to the next conception: cattle 25 d, sheep 21 d and goats 28 d (completion of uterine involution), pigs 25 d (3 weeks' lactation plus a 4-day return to oestrus), rabbits 4 d (the intensive 35-day commercial rhythm inseminates does 4 d after kindling; Theau-Clément et al. 2008, *World Rabbit Sci.* 16:65–72). A breed average can't sit at the physiological minimum for an individual. This catches intervals entered in months and pregnancy length entered as the interval.
   - **Commercial pig lines listed at market weight:** Yorkshire, Large White, Landrace, Duroc, Pietrain or Hampshire sows under 150 kg (first-parity commercial sows weigh 190–240 kg). Small native pigs are not affected.
   - **Adult weight typos:** a female more than twice the male's weight (both removed), or more than 4× the species' median female weight.
-  - **Exact duplicate records** within a species (same values for every input used): the first is kept, later ones dropped (7 records).
+  - **Exact duplicate records** within a species (same values for every input used): the first is kept, later ones dropped (8 records).
   - **Neonate mass** at least 1/3 of the adult's, and litter size caps (no cattle litter cap below 3, so twinning breeds stay in).
-- **Quality flags.** `tables/livestock_breeds_vs_wild_trend.csv` has a `qc_flags` column that marks breeds without removing them: `template_interval` (the same interval for 3 or more breeds of one species in one country, suggesting a country default; 144 breeds) and `heavy_litter` (litter mass above 14% of female mass, about the 95th percentile for wild mammals over 20 kg; 6 breeds, some genuinely prolific).
+- **Quality flags.** `tables/livestock_breeds_vs_wild_trend.csv` has a `qc_flags` column that marks breeds without removing them: `template_interval` (the same interval for 3 or more breeds of one species in one country, suggesting a country default; 149 breeds) and `heavy_litter` (litter mass above 14% of female mass, about the 95th percentile for wild mammals over 20 kg; 9 breeds, some genuinely prolific, including 3 French commercial rabbit lines).
+- **Rabbits** were added as a fifth livestock species on 21 December 2026. DAD-IS has 653 rabbit records, but only 11 breeds pass the filters with every input (9 French, 1 Korean, 1 Polish). Pregnancy length is 30.2 d (geometric mean of AnAge and PanTHERIA). In the phylogenetic fits the domestic rabbit is attached beside *Oryctolagus cuniculus*.
 
 ## Main fit
 
@@ -43,10 +44,10 @@ Orthogonal distance regression (ODR) on log–log data, with 95% bootstrap inter
 | Data | N | Exponent b | Prefactor a (g/yr at 1 g) | R | Typical fold error |
 |---|---:|---|---|---:|---:|
 | Wild mammals | 532 | 0.715 [0.696, 0.735] | 1.15 [0.98, 1.34] | 0.94 | 2.3 |
-| Livestock breeds | 328 | 0.775 [0.744, 0.809] | 1.17 [0.80, 1.68] | 0.91 | 1.4 |
-| Combined | 860 | 0.783 [0.767, 0.798] | 0.81 [0.69, 0.95] | 0.96 | 2.2 |
+| Livestock breeds | 339 | 0.697 [0.644, 0.749] | 3.00 [1.62, 5.69] | 0.87 | 1.5 |
+| Combined | 871 | 0.783 [0.768, 0.799] | 0.82 [0.70, 0.97] | 0.95 | 2.2 |
 
-The livestock-only fit spans little more than one order of magnitude in mass, so on its own it constrains the exponent poorly. The combined fit is pulled toward livestock, because each of the ~330 breeds counts as a separate data point.
+The livestock-only fit constrains the exponent poorly. Without rabbits it spans little more than one order of magnitude in mass (exponent 0.775 [0.744, 0.809] for the four larger species); the 11 rabbit breeds, small and far above the trend, pull it down to 0.70. The combined fit is pulled toward livestock, because each of the ~330 breeds counts as a separate data point.
 
 ## Where the exponent comes from
 
@@ -74,8 +75,9 @@ Each species' median breed is compared with two wild-mammal trends at the same a
 | Sheep | 55 kg | 5.4 kg/yr | 2.8 kg/yr | 1.91 | 1.62 |
 | Goat | 52 kg | 4.7 kg/yr | 2.7 kg/yr | 1.73 | 1.47 |
 | Pig | 107 kg | 16 kg/yr | 4.5 kg/yr | 3.58 | 2.91 |
+| Rabbit | 5.0 kg | 3.9 kg/yr | 0.51 kg/yr | 7.76 | 7.70 |
 
-The ruminants sit 1.4–2.0× above the wild trend, within the typical 2.3-fold scatter of wild mammals but consistently above it. Pigs are well above either trend, because of large litters (median 8) and about two litters a year. Relative to her own mass, a sow produces about 15% of her body mass in young per year; for cattle the figure is 5%.
+The ruminants sit 1.4–2.0× above the wild trend, within the typical 2.3-fold scatter of wild mammals but consistently above it. Pigs are well above either trend, because of large litters (median 8) and about two litters a year. Relative to her own mass, a sow produces about 15% of her body mass in young per year; for cattle the figure is 5%. Rabbits are further above still (median 9 kits per litter, 7.3 litters a year), producing about 80% of the doe's mass in young per year. The French commercial lines (INRA, HYPHARM, HYCOLE grandparent lines; 42-day cycle, 10–12 kits) sit at 11–18×, the older breeds on a 125-day cycle at 1.3–2.2×.
 
 ### Independent check: FAO GLEAM regional defaults
 
@@ -136,11 +138,11 @@ Caveats specific to this set:
 
 ## Accounting for relatedness
 
-Closely related species share traits, so treating 532 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped (41 of Ernest's species have names the tree doesn't match), and livestock enter as one point per species. Young mass rate, wild mammals plus the 4 livestock species (N = 495):
+Closely related species share traits, so treating 532 species as independent data overstates the precision. Each trait was refit with phylogenetic methods on the Upham et al. (2019) mammal tree, a maximum clade credibility tree. Species not in the tree are dropped (41 of Ernest's species have names the tree doesn't match), and livestock enter as one point per species. Young mass rate, wild mammals plus the 5 livestock species (N = 496):
 
 | OLS | PGLS (λ) | RMA | Phylogenetic RMA |
 |---|---|---:|---:|
-| 0.686 ± 0.022 | 0.617 ± 0.040 (0.89) | 0.729 | 0.783 |
+| 0.686 ± 0.022 | 0.619 ± 0.040 (0.89) | 0.729 | 0.787 |
 
 - **Phylogenetic signal is strong** (λ = 0.89), and the standard errors roughly double once relatedness is accounted for.
 - **The two kinds of fit diverge.** After accounting for relatedness, the correlation between log mass and log young mass rate drops from 0.94 to about 0.78. The regression-type fit (PGLS) then gives 0.62, and the symmetric fit (phylogenetic RMA) 0.78. The symmetric fit is the closer analogue of the ODR used above. Which method is appropriate depends on whether adult mass is treated as known without error, so the defensible range is roughly **0.62–0.78**.
@@ -167,9 +169,26 @@ Closely related species share traits, so treating 532 species as independent dat
 - **Range:** bears (*Ursus*) are lowest (median 0.05×), because cubs are about 0.2–0.5% of the mother's mass. House mice and relatives (*Mus*) are highest (4.9×).
 - **Ruminants are typical:** cattle 1.42×, goats 1.45× and sheep 1.65× sit in the middle of the wild genera, next to *Arctocephalus*, *Equus* and *Felis*.
 - **Pigs are high:** 2.87×, among high-output small mammals such as *Microtus*, *Peromyscus* and *Lepus*.
+- **Rabbits are highest of all:** 7.7× (11 breeds, 1.3–18×), above *Mus*. The single wild *Oryctolagus* species in Ernest is not shown, because its genus has fewer than 3 species; on its own it sits at 4.6×.
 - **Wild *Ovis* and *Capra*** sit on the trend (0.95–1.0×). Each includes one domestic form, since Ernest lists *Ovis aries* and *Capra hircus* as ordinary species.
 - **Vetted commercial records** are drawn as stars on the cattle and pig boxes. The US beef cows sit at 1.7–1.9×, in the upper part of the cattle box. The Danish and Irish sows sit at 4.6–5.0×, near the top of the pig box.
 - **Grey band: 95% bootstrap interval of the trend.** `scripts/phylo_boot.R` (rule `phylo_boot_upham`, config `phylo_bootstrap`) resamples the 491 wild species on the tree with replacement and refits the phylogenetic RMA 1,000 times. A species drawn more than once is attached as a sister tip 0.01 Myr away (a judgment, matching the domestic tips). Pagel's λ is fixed at its full-data estimate (0.968), because near-identical duplicate tips otherwise push the estimate to 1. The slope's 95% interval is 0.730–0.799. The full-data slope is 0.780, but the bootstrap median is 0.765, so resampling pulls the slope slightly low. The band is evaluated at each box's median mass, so it steps from box to box, and spans about 0.8–1.2× the trend. It covers sampling uncertainty only, which is much smaller than the differences between fitting methods (see "Production per unit body mass").
+
+### Litter size by genus
+
+`figures/fecundity_genus_litter_size_talk.png` shows litter size as box plots by genus, ordered by the geometric mean adult female mass of each genus (or of each livestock species' breeds), lightest left. It has 128 wild genera with at least 3 species with a litter size and the five livestock species, at 10 × 3 in; faint lines mark where the order passes 10 g, 100 g, 1 kg, 10 kg, 100 kg and 10 t.
+
+- Litters of 4–8 are common below 1 kg; above about 10 kg most genera have single young.
+- Pigs (149 breeds, median 9.8) and rabbits (98 breeds, median 7) have far larger litters than any wild genus of their mass. Wild *Sus* has about 4. (These boxes include every breed with a litter size and female mass, not only the 11 rabbit breeds with a full young mass rate.)
+- Sheep and goats sit among the wild bovids, mostly 1–2. One sheep record (Dzhaidara, Tajikistan, 8.75) is almost certainly an entry error, and drives the sheep whisker to 8 (see `docs/livestock_top_breeds_verification.md`, "Follow-up: small-ruminant litter sizes"; not filtered).
+- The stars are the two vetted sow records (15.4 and 18.9 total born). The vetted cattle records have no litter size.
+
+### Deviation from the trend vs. litter size
+
+`figures/fecundity_genus_litter_deviation_talk.png` plots each wild genus's geometric mean fold deviation from the phylogenetic RMA trend against its geometric mean litter size (the same 44 genera as the deviation box plot). Livestock breeds are small coloured dots, with a large marker at each group's geometric mean.
+
+- **Among wild genera, larger litters go only weakly with higher output** (Spearman ρ = 0.23, n = 44, p = 0.13). With every genus (n = 326) the correlation is clearer (ρ = 0.32, p < 0.001).
+- **Livestock** (geometric means): cattle litter 1.0, 1.4×; sheep and goats 1.5, 1.6×; pigs 8.1, 2.9×; rabbits 8.6, 6.9×. Pigs and rabbits are near or above the top of the wild genera with similar litters.
 
 ### Choice of wild-mammal data
 
@@ -195,8 +214,9 @@ The phylogenetic RMA exponent is close to the PGLS slope divided by the phylogen
 2. **Averages, not individuals.** All traits are species or breed averages, and litters per year applies to a female while she is breeding. Young mass rate is therefore a per-breeding-female rate, not a lifetime or population average.
 3. **Remaining data errors.** The filters catch impossible intervals, commercial sows listed at market weight, gross weight typos and exact duplicates, but not values that are wrong yet possible. Several breeds furthest above the trend still sit near physiological limits. The top two pig breeds (Jeju Gilgal Black Pig, Korea; Moura, Brazil; both about 6× the trend) list 89–104 kg sows with about 2.4–2.5 litters a year. Checked against outside sources, both female weights are about half the sow's real weight: Embrapa measured first-litter Moura sows at 188 kg, and the Jeju weight matches the record's own slaughter weight (carcass ÷ dressing). With literature values both fall to about 3.4–4.7×. A possible flag, female weight ≤ 1.1 × carcass weight ÷ dressing %, would catch 64 breeds, including the top three pigs; it is not implemented. Many breeds share country-default intervals (flagged `template_interval`). See `docs/livestock_top_breeds_verification.md`: the main part was written before these filters, and the Jeju/Moura check is in its "Follow-up" section. The filters lowered the pig median from 3.62 to 2.91 and barely moved the ruminants; GLEAM and the vetted commercial records give similar species-level results.
 4. **Name matching.** Ernest's species names predate the 2005 taxonomy. They are converted to the Upham et al. (2019) taxonomy where the taxonomy file allows; 41 species with a young mass rate don't match a tree tip and are left out of the phylogenetic fits.
-5. **Livestock mass basis.** Using the mean of male and female weights for livestock instead (`fao.adult_mass: sex_mean`; `tables/livestock_mass_sensitivity.md`) would put livestock on a heavier basis than the female wild masses, and lowers each ratio to the wild trend by 5–20%. Against the phylogenetic trend: cattle 1.43 → 1.14, sheep 1.62 → 1.40, goats 1.47 → 1.28, pigs 2.91 → 2.77.
-6. **Uncertainty from averaging** — for example, between male and female birth weights — is not yet carried into the fits.
+5. **Few rabbit records.** Only 11 rabbit breeds pass, 9 of them French; 7 are commercial or research lines (HYCOLE, HYPHARM, INRA); 5 share a 42-day interval (flagged `template_interval`). They span 1.3–18× the trend, so the rabbit median depends on which breeds happen to be in DAD-IS.
+6. **Livestock mass basis.** Using the mean of male and female weights for livestock instead (`fao.adult_mass: sex_mean`; `tables/livestock_mass_sensitivity.md`) would put livestock on a heavier basis than the female wild masses, and lowers each ratio to the wild trend by 5–20%. Against the phylogenetic trend: cattle 1.43 → 1.14, sheep 1.62 → 1.40, goats 1.47 → 1.28, pigs 2.91 → 2.77 (rabbits: 7.70 on either basis, because the median breed mass is 5 kg either way).
+7. **Uncertainty from averaging** — for example, between male and female birth weights — is not yet carried into the fits.
 
 ## Reproducing
 

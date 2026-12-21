@@ -33,3 +33,29 @@ def test_genus_deviation_groups_sorted_and_filtered():
     groups = plot.genus_deviation_groups(mammals, livestock, TREND, min_species=3)
     assert [g['label'] for g in groups] == ['B', 'pigs', 'A']     # C has 1 species
     assert groups[1]['group'] == 'Pig' and groups[1]['color'] is not None
+
+
+def test_genus_mass_groups_sorted_by_geometric_mean_mass():
+    import pandas as pd
+    from lifehist import plot, schema as s
+    mammals = pd.DataFrame({'genus': ['A'] * 3 + ['B'] * 3 + ['C'] * 2,
+                            s.ADULT_MASS: [10, 1000, 100, 1, 10, 100, 5, 5],
+                            s.LITTER_SIZE: [1, 2, 3, 4, 5, 6, 7, 8]})
+    livestock = pd.DataFrame({s.GROUP: ['Pig', 'Pig'], s.ADULT_MASS: [1e5, 1e5],
+                              s.LITTER_SIZE: [10, 12]})
+    groups = plot.genus_mass_groups(mammals, livestock, s.LITTER_SIZE)
+    assert [g['label'] for g in groups] == ['B', 'A', 'pigs']  # C has < 3 species
+    assert np.isclose(groups[1]['gmean_mass'], 100)
+
+
+def test_genus_litter_deviation_points_geometric_means():
+    from types import SimpleNamespace
+    from lifehist import schema as s
+    trend = SimpleNamespace(prefactor=1.0, exponent=1.0)  # fold = rate / mass
+    mammals = pd.DataFrame({'genus': ['A'] * 3 + ['B'],
+                            s.ADULT_MASS: [1, 1, 1, 1],
+                            s.YOUNG_MASS_RATE: [1, 4, 16, 2],
+                            s.LITTER_SIZE: [1, 2, 4, 3]})
+    pts = plot.genus_litter_deviation_points(mammals, trend)
+    assert pts.genus.tolist() == ['A']  # B has < 3 species
+    assert np.isclose(pts.fold[0], 4) and np.isclose(pts.litter_size[0], 2)

@@ -214,6 +214,26 @@ These were the two top pig breeds after the configured filters, at about 6.2–6
 - Among pigs it catches Jeju, Moura, Criollo Chimborazo (the top 3), and Sorocaba, Piau and Monteiro.
 - For ruminants it should be a flag only: a mature cow can legitimately weigh about the same as a slaughtered steer.
 
+## Follow-up: small-ruminant litter sizes (2026-12-21)
+
+The genus litter-size talk figure showed one sheep breed with a litter of 8 and goat breeds reaching triplets. Here are the highest litter sizes in the derived FAO data. Out of 2,632 sheep records, 90 have a litter of 2 or more and 12 have 2.5 or more. Out of 1,377 goat records, 55 have 2 or more and 3 have 2.5 or more.
+
+| Species | Breed (country) | Litter size | Assessment (from memory, not yet checked against sources) |
+|---|---|---|---|
+| Sheep | Dzhaidara (Tajikistan) | 8.75 | Almost certainly an entry error. It is a fat-tailed Central Asian breed, and such breeds mostly have single lambs. The value may be a misplaced decimal or a lambing percentage. |
+| Sheep | Kymi (Greece) | 3.5 | Suspicious. Kymi is a dairy breed with moderate prolificacy. |
+| Sheep | Booroola Leicester, Booroola Merino, Romanov, Finnsheep (Suomenlammas, Kainuunharmas), Arcotts | 2.5–3.1 | Plausible. These are prolific breeds or carry the FecB allele. |
+| Goat | Nigerian Dwarf (USA) | 3.0 | High but possible. The breed is known for triplets; published means are nearer 2–2.5. |
+| Goat | Shami (Syria), Mzabite (Algeria) | 2.5 | High-ish but plausible. |
+
+No current filter or flag catches these records, because there is no litter-size cap for any species. Options:
+
+1. Flag small-ruminant litters above about 4. This is a judgment threshold, roughly the most prolific breeds' mean. It would catch only Dzhaidara.
+2. Drop Dzhaidara and note why.
+3. Verify Dzhaidara, Kymi and Nigerian Dwarf against sources first.
+
+The user chose to leave it for now. Nothing is implemented.
+
 ## Sources
 
 1. [Korean sow body weight by parity (AJAS 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4852242)

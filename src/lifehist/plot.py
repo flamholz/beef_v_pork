@@ -402,7 +402,8 @@ def litter_tradeoff_figure(mammals, livestock, fits, livestock_species):
 # checks on white); sheep and goats share a slot so a scatter needs only three.
 TALK_GROUPS = [('cattle', ['Cattle'], '#257de0'),
                ('pigs', ['Pig'], '#f47230'),
-               ('sheep &\ngoats', ['Sheep', 'Goat'], '#00b894')]
+               ('sheep &\ngoats', ['Sheep', 'Goat'], '#00b894'),
+               ('rabbits', ['Rabbit'], '#c2408f')]
 # Wild-mammal trend line: phylogenetic RMA on the Upham et al. 2019 tree,
 # wild species only (tables/all_fits.csv).
 TALK_TREND = dict(subset='wild', tree=PHYLO_TREE, method='phylo. RMA')
@@ -532,11 +533,13 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
         if per_mass:
             label_at = {'cattle': (2.5e6, 0.05, 'left'),
                         'pigs': (2.2e5, 0.6, 'center'),
-                        'sheep &\ngoats': (1.3e4, 0.02, 'right')}
+                        'sheep &\ngoats': (1.3e4, 0.02, 'right'),
+                        'rabbits': (2.2e3, 2.2, 'right')}
         else:
             label_at = {'cattle': (3e6, 2.2e4, 'left'),
                         'pigs': (3.5e4, 6e4, 'right'),
-                        'sheep &\ngoats': (1.3e4, 9e3, 'right')}
+                        'sheep &\ngoats': (1.3e4, 9e3, 'right'),
+                        'rabbits': (1.5e3, 3e4, 'right')}
         for name, _, color in TALK_GROUPS:
             x, y, ha = label_at[name]
             ax.text(x, y, name, color=TALK_TEXT, ha=ha, va='center',
@@ -576,7 +579,7 @@ def young_mass_rate_talk_figure(mammals, livestock, fits, livestock_species,
             ax.yaxis.set_major_locator(LogLocator(base=10, numticks=10))
             ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10), numticks=20))
             ax.yaxis.set_major_formatter(_percent_formatter())
-            ax.set_ylim(5e-4, 8)
+            ax.set_ylim(5e-4, 30)  # headroom: trend key above the rabbits
             ax.set_ylabel('offspring mass per year\n(% of ' + mass_label.replace(' body', '') + ')')
         else:
             ax.yaxis.set_major_formatter(_mass_formatter())
@@ -626,7 +629,8 @@ def genus_deviation_groups(mammals, livestock, trend, min_species=GENUS_MIN_SPEC
               for genus, d in wild.groupby('genus') if len(d) >= min_species]
     dom = ok(livestock).assign(fold=lambda d: fold_from_trend(d, trend))
     color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
-    names = {'Cattle': 'cattle', 'Pig': 'pigs', 'Sheep': 'sheep', 'Goat': 'goats'}
+    names = {'Cattle': 'cattle', 'Pig': 'pigs', 'Sheep': 'sheep', 'Goat': 'goats',
+             'Rabbit': 'rabbits'}
     groups += [dict(label=names.get(g, g.lower()), fold=d.fold.to_numpy(),
                     median_mass=d[s.ADULT_MASS].median(), color=color[g], group=g)
                for g, d in dom.groupby(s.GROUP)]
@@ -702,10 +706,10 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
                 f = fold_from_trend(d, trend).to_numpy()
                 vetted_fold.append(f)
                 color = groups[i]['color']
-                ax.scatter(i + rng.uniform(-0.15, 0.15, len(f)), f, marker='*', s=40,
-                           facecolor=color, edgecolor=TALK_TEXT, linewidth=0.5, zorder=4)
-            key.append(plt.Line2D([], [], ls='', marker='*', markersize=7, color='w',
-                                  markeredgecolor=TALK_TEXT, markeredgewidth=0.5,
+                ax.scatter(i + rng.uniform(-0.15, 0.15, len(f)), f, marker='*', s=80,
+                           facecolor=color, edgecolor='w', linewidth=0.4, zorder=4)
+            key.append(plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
+                                  markeredgecolor='w', markeredgewidth=0.4,
                                   label='vetted commercial records (US cows; DK, IE sows)'))
         if key:
             ax.legend(handles=key, loc='upper left', frameon=False, fontsize=6.5,
@@ -733,5 +737,212 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
                 fontsize=6.5, ha='left', va='bottom')
         ax.spines[['top', 'right']].set_visible(False)
         ax.tick_params(axis='x', length=0, pad=2)
+        fig.tight_layout(pad=0.3)
+    return fig
+
+
+def genus_mass_groups(mammals, livestock, trait, min_species=GENUS_MIN_SPECIES):
+    """Values of `trait` grouped for a box plot, sorted by the geometric mean
+    adult (female) mass of each group, lightest first.
+
+    Returns a list of dicts (label, values, gmean_mass, color: None for wild,
+    group: the livestock GROUP or None): wild genera with at least
+    `min_species` species that have both the trait and adult mass, and one
+    group per livestock species in TALK_GROUPS' colours (breeds as points)."""
+    ok = lambda d: d[(d[s.ADULT_MASS] > 0) & (d[trait] > 0)]
+    gmean = lambda d: float(np.exp(np.log(d[s.ADULT_MASS]).mean()))
+    groups = [dict(label=genus, values=d[trait].to_numpy(), gmean_mass=gmean(d),
+                   color=None, group=None)
+              for genus, d in ok(mammals).groupby('genus') if len(d) >= min_species]
+    color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
+    names = {'Cattle': 'cattle', 'Pig': 'pigs', 'Sheep': 'sheep', 'Goat': 'goats',
+             'Rabbit': 'rabbits'}
+    groups += [dict(label=names.get(g, g.lower()), values=d[trait].to_numpy(),
+                    gmean_mass=gmean(d), color=color[g], group=g)
+               for g, d in ok(livestock).groupby(s.GROUP)]
+    return sorted(groups, key=lambda g: g['gmean_mass'])
+
+
+def genus_litter_size_talk_figure(mammals, livestock, fits, livestock_species,
+                                  vetted=None, size_in=(10, 3),
+                                  min_species=GENUS_MIN_SPECIES):
+    """Litter size as box plots by genus (wild genera with at least
+    `min_species` species) and by livestock species, ordered by the geometric
+    mean adult female mass of the group, lightest left. Faint dividers mark
+    where the ordering crosses each mass decade. Styled like the genus
+    deviation talk figure; vetted adds the vetted records that report a
+    litter size (the sows) as stars."""
+    from matplotlib.ticker import FixedLocator, NullFormatter
+    groups = genus_mass_groups(mammals, livestock, s.LITTER_SIZE, min_species)
+
+    rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 5,
+          'ytick.labelsize': 7.5, 'axes.edgecolor': TALK_MUTED,
+          'xtick.color': TALK_MUTED, 'ytick.color': TALK_MUTED,
+          'axes.labelcolor': TALK_TEXT, 'text.color': TALK_TEXT}
+    rng = np.random.default_rng(0)
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=size_in)
+        ax.set_yscale('log')
+        # Mass decades: a divider before the first group at or above each.
+        lm = np.log10([g['gmean_mass'] for g in groups])
+        fmt = _mass_formatter()
+        starts = {}  # first group at or above each decade; a later decade wins a tie
+        for dec in range(int(np.ceil(lm.min())), int(np.floor(lm.max())) + 1):
+            starts[int(np.searchsorted(lm, dec))] = dec
+        for i, dec in starts.items():
+            if 0 < i:
+                ax.axvline(i - 0.5, color='#d9d9d9', lw=0.6, zorder=0)
+            ax.text(i - 0.4, 1.0, f'≥ {fmt(10.0 ** dec, None)}', color=TALK_MUTED,
+                    fontsize=6, ha='left', va='bottom', transform=ax.get_xaxis_transform())
+        all_vals = []
+        for i, g in enumerate(groups):
+            vals, color = g['values'], g['color']
+            all_vals.append(vals)
+            edge = color or '#8c8c8c'
+            ax.boxplot(vals, positions=[i], widths=0.6, whis=(0, 100), showfliers=False,
+                       patch_artist=True, manage_ticks=False, zorder=2,
+                       boxprops=dict(facecolor=color or '#e6e6e6', edgecolor=edge, lw=0.6,
+                                     alpha=0.9 if color else 1),
+                       medianprops=dict(color=TALK_TEXT if color else '#4d4d4d', lw=1),
+                       whiskerprops=dict(color=edge, lw=0.6), capprops=dict(color=edge, lw=0.6))
+            x = i + rng.uniform(-0.18, 0.18, len(vals))
+            ax.scatter(x, vals, s=3 if color else 5, color=TALK_TEXT if color else '#6f6f6f',
+                       edgecolor='none', alpha=0.5 if color else 0.8, zorder=3, rasterized=True)
+        if vetted is not None:
+            col = {g['group']: i for i, g in enumerate(groups) if g['group']}
+            v = vetted[vetted[s.LITTER_SIZE] > 0]
+            for species, d in v.groupby('species', sort=False):
+                if species not in col:
+                    continue
+                i = col[species]
+                f = d[s.LITTER_SIZE].to_numpy()
+                all_vals.append(f)
+                ax.scatter(i + rng.uniform(-0.15, 0.15, len(f)), f, marker='*', s=80,
+                           facecolor=groups[i]['color'], edgecolor='w', linewidth=0.4,
+                           zorder=4)
+            if len(v):
+                key = plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
+                                 markeredgecolor='w', markeredgewidth=0.4,
+                                 label='vetted commercial records (DK, IE sows)')
+                ax.legend(handles=[key], loc='upper left', bbox_to_anchor=(0, 0.93),
+                          frameon=False, fontsize=6.5, labelcolor=TALK_MUTED,
+                          handlelength=1.4, borderaxespad=0.2)
+        ax.set_xticks(range(len(groups)))
+        ax.set_xticklabels([g['label'] for g in groups], rotation=90)
+        for tick, color in zip(ax.get_xticklabels(), [g['color'] for g in groups]):
+            if color:
+                tick.set_fontweight('bold')
+                tick.set_color(TALK_TEXT)
+                tick.set_fontsize(7)
+            else:
+                tick.set_fontstyle('italic')
+        ax.set_xlim(-0.7, len(groups) - 0.3)
+        hi = max(v.max() for v in all_vals)
+        ax.set_ylim(0.75, hi * 1.25)
+        ticks = [t for t in [1, 2, 4, 8, 16, 32] if t <= hi * 1.25]
+        ax.yaxis.set_major_locator(FixedLocator(ticks))
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.set_yticklabels([f'{t:g}' for t in ticks])
+        ax.set_ylabel('litter size\n(young per litter)')
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.tick_params(axis='x', length=0, pad=2)
+        fig.tight_layout(pad=0.3)
+    return fig
+
+
+def _gmean(x):
+    return float(np.exp(np.log(np.asarray(x, dtype=float)).mean()))
+
+
+def genus_litter_deviation_points(mammals, trend, min_species=GENUS_MIN_SPECIES):
+    """Per wild genus (at least `min_species` species with adult mass, litter
+    size and young mass rate): geometric mean litter size and geometric mean
+    fold deviation from `trend`. Columns genus, n, litter_size, fold."""
+    d = mammals[(mammals[s.ADULT_MASS] > 0) & (mammals[s.YOUNG_MASS_RATE] > 0)
+                & (mammals[s.LITTER_SIZE] > 0)].assign(fold=lambda d: fold_from_trend(d, trend))
+    out = d.groupby('genus').agg(n=('fold', 'size'),
+                                 litter_size=(s.LITTER_SIZE, _gmean), fold=('fold', _gmean))
+    return out[out.n >= min_species].reset_index()
+
+
+def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_species,
+                                       all_fits=None, vetted=None, size_in=2.8,
+                                       min_species=GENUS_MIN_SPECIES):
+    """Fold deviation from the wild-mammal trend (TALK_TREND) against typical
+    litter size, for slides. Wild genera (at least `min_species` species) are
+    grey circles at their geometric means; livestock breeds are small dots in
+    TALK_GROUPS' colours, with a large marker at each group's geometric mean.
+    vetted adds the vetted records that report a litter size (sows) as stars."""
+    if all_fits is None:
+        raise ValueError('the litter deviation figure needs all_fits for its trend')
+    from matplotlib.ticker import FixedLocator, NullFormatter
+    from scipy.stats import spearmanr
+    trend = _talk_trend(all_fits)
+    wild = genus_litter_deviation_points(mammals, trend, min_species)
+    dom = livestock[(livestock[s.ADULT_MASS] > 0) & (livestock[s.YOUNG_MASS_RATE] > 0)
+                    & (livestock[s.LITTER_SIZE] > 0)]
+    dom = dom.assign(fold=fold_from_trend(dom, trend))
+
+    rc = {'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 7.5,
+          'ytick.labelsize': 7.5, 'axes.edgecolor': TALK_MUTED,
+          'xtick.color': TALK_MUTED, 'ytick.color': TALK_MUTED,
+          'axes.labelcolor': TALK_TEXT, 'text.color': TALK_TEXT}
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(size_in, size_in))
+        ax.set_xscale('log')
+        ax.set_yscale('log')
+        ax.axhline(1, color=TALK_TEXT, lw=1, dashes=(3.7, 1.6), zorder=1)
+        ax.scatter(wild.litter_size, wild.fold, s=14, color=TALK_WILD_COLOR, edgecolor='w',
+                   linewidth=0.3, zorder=2)
+        from matplotlib import patheffects
+        halo = [patheffects.withStroke(linewidth=2, foreground='w')]
+        # Label positions (data coordinates), clear of the breed clouds.
+        label_at = {'cattle': (1.0, 2.5, 'center'), 'pigs': (7.6, 4.1, 'right'),
+                    'sheep &\ngoats': (1.75, 4.6, 'center')}
+        for name, gs, color in TALK_GROUPS:
+            d = dom[dom[s.GROUP].isin(gs)]
+            if d.empty:
+                continue
+            ax.scatter(d[s.LITTER_SIZE], d.fold, s=3, color=color, edgecolor='none',
+                       alpha=0.35, rasterized=True, zorder=3)
+            x, y = _gmean(d[s.LITTER_SIZE]), _gmean(d.fold)
+            ax.scatter([x], [y], s=60, color=color, edgecolor='w', linewidth=0.8, zorder=5)
+            lx, ly, ha = label_at.get(name, (x * 1.1, y * 1.1, 'left'))
+            ax.text(lx, ly, name.replace('\n', ' '), color=color, fontsize=8,
+                    fontweight='bold', ha=ha, va='center', zorder=6, path_effects=halo)
+        if vetted is not None:
+            v = vetted[vetted[s.LITTER_SIZE] > 0]
+            color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
+            for species, d in v.groupby('species', sort=False):
+                ax.scatter(d[s.LITTER_SIZE], fold_from_trend(d, trend), marker='*', s=80,
+                           facecolor=color.get(species, TALK_MUTED), edgecolor='w',
+                           linewidth=0.4, zorder=6)
+        rho = spearmanr(np.log(wild.litter_size), np.log(wild.fold)).statistic
+        key = [plt.Line2D([], [], ls='', marker='o', markersize=4, color=TALK_WILD_COLOR,
+                          markeredgecolor='w', markeredgewidth=0.3,
+                          label=f'wild genera (n = {len(wild)}, ρ = {rho:.2f})'),
+               plt.Line2D([], [], ls='', marker='o', markersize=2, color=TALK_MUTED,
+                          alpha=0.5, label='livestock breeds; large: group mean')]
+        if vetted is not None and (vetted[s.LITTER_SIZE] > 0).any():
+            key.append(plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
+                                  markeredgecolor='w', markeredgewidth=0.4,
+                                  label='vetted sows (DK, IE)'))
+        ax.legend(handles=key, loc='lower right', bbox_to_anchor=(1, 0.1), frameon=False,
+                  fontsize=6, labelcolor=TALK_MUTED, handlelength=1, handletextpad=0.4,
+                  borderaxespad=0.2)
+        xt = [1, 2, 4, 8, 16]
+        ax.set_xlim(0.8, 22)
+        ax.xaxis.set_major_locator(FixedLocator(xt))
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xticklabels([f'{t:g}' for t in xt])
+        yt = [0.1, 0.3, 1, 3, 10]
+        ax.yaxis.set_major_locator(FixedLocator(yt))
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.set_yticklabels([f'{t:g}×' for t in yt])
+        ax.set_xlabel('litter size (young per litter)')
+        ax.set_ylabel('offspring mass per year\nper kg, vs. wild trend')
+        ax.text(21, 0.92, 'wild-mammal trend', color=TALK_MUTED, fontsize=6.5,
+                ha='right', va='top')
+        ax.spines[['top', 'right']].set_visible(False)
         fig.tight_layout(pad=0.3)
     return fig

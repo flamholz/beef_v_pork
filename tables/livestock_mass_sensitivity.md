@@ -10,6 +10,8 @@ Trends (wild species only): ODR: exponent 0.715; phylo. RMA: exponent 0.780
 | Goat | mean of male and female | 59 | 62 kg | 1.51 | 1.28 |
 | Pig | female mass | 40 | 107 kg | 3.58 | 2.91 |
 | Pig | mean of male and female | 40 | 114 kg | 3.42 | 2.77 |
+| Rabbit | female mass | 11 | 5 kg | 7.76 | 7.70 |
+| Rabbit | mean of male and female | 11 | 5 kg | 7.76 | 7.70 |
 | Sheep | female mass | 127 | 55 kg | 1.91 | 1.62 |
 | Sheep | mean of male and female | 129 | 67 kg | 1.67 | 1.40 |
 
@@ -17,7 +19,7 @@ ODR fits of young mass rate vs. adult mass (no bootstrap):
 
 | Data | Livestock mass | N | Exponent | R |
 |---|---|---:|---:|---:|
-| combined | female mass | 860 | 0.783 | 0.96 |
-| combined | mean of male and female | 862 | 0.771 | 0.96 |
-| livestock | female mass | 328 | 0.775 | 0.91 |
-| livestock | mean of male and female | 330 | 0.748 | 0.91 |
+| combined | female mass | 871 | 0.783 | 0.95 |
+| combined | mean of male and female | 873 | 0.772 | 0.96 |
+| livestock | female mass | 339 | 0.697 | 0.87 |
+| livestock | mean of male and female | 341 | 0.670 | 0.87 |

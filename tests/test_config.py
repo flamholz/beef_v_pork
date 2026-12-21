@@ -8,7 +8,7 @@ import pytest
 from conftest import REPO_DIR
 
 BINOMIAL = {'Cattle': 'Bos taurus', 'Sheep': 'Ovis aries',
-            'Goat': 'Capra hircus', 'Pig': 'Sus scrofa'}
+            'Goat': 'Capra hircus', 'Pig': 'Sus scrofa', 'Rabbit': 'Oryctolagus cuniculus'}
 
 
 def test_gestation_matches_anage_and_pantheria(cfg):
