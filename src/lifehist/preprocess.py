@@ -215,6 +215,12 @@ def preprocess_fao(raw, cfg):
     # combine values that passed the per-sex check.
     out = f.neonate_vs_adult(out, s.NEONATE_MASS, s.ADULT_MASS, max_ratio, log,
                              rule=f'neonate >= {max_ratio:.3g} x adult')
+    # Tighter per-species caps on neonate / female adult mass. Only the
+    # neonate value is removed: the adult weights involved are typical.
+    for species, r in fcfg.get('max_neonate_to_adult_ratio_by_species', {}).items():
+        out = f.neonate_vs_adult(out, s.NEONATE_MASS, s.ADULT_MASS, r, log,
+                                 where=out[s.GROUP] == species, neonate_only=True,
+                                 rule=f'{species} neonate >= {r:.3g} x adult')
     out.loc[out[s.ADULT_MASS].isna(), 'adult_mass_source'] = None
     if fcfg.get('drop_duplicate_records', False):
         out = drop_duplicate_records(out, log)

@@ -92,6 +92,16 @@ filters:
   # pigs. Not applied to wild mammals: some bat pups weigh 40-60% of the mother.
   max_neonate_to_adult_ratio_livestock: 0.3333
 
+  # FAO only, per species: neonate (mean of sexes) / adult (female) mass at
+  # or above this removes the neonate value. Rabbit: judgment threshold just
+  # above the largest ratio among wild leporids in Ernest 2003 (Romerolagus
+  # diazi 0.062; wild Oryctolagus cuniculus 0.025; hares 0.02-0.05, born
+  # furred). It catches two French breeds listing 190-210 g kits from
+  # 2.6-2.7 kg does (Russe, Feu; 7-8% of the doe). Checked in
+  # tests/test_config.py.
+  max_neonate_to_adult_ratio_by_species:
+    Rabbit: 0.065
+
   # No species here has an average litter size > 30 (very conservative).
   max_litter_size: 30
 

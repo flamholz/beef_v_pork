@@ -160,7 +160,8 @@ def add_gleam(ax, gleam, pal):
 # per record, coloured by species. Adult mass is the female weight only.
 VETTED_STYLE = dict(marker='*', s=70, edgecolor=GLEAM_EDGE, linewidth=0.6, zorder=6)
 VETTED_LABELS = {'Cattle': 'vetted beef cows, USDA\nMARC ({n}; female mass)',
-                 'Pig': 'vetted sows, DK & IE\n({n}; female mass)'}
+                 'Pig': 'vetted sows, DK & IE\n({n}; female mass)',
+                 'Rabbit': 'vetted does, FR\n({n}; female mass)'}
 
 
 def add_vetted(ax, vetted, pal):
@@ -248,10 +249,12 @@ def calculation_figure(mammals, livestock, fits, livestock_species, all_fits=Non
         if have_vetted:
             handles += add_vetted(ax_out, vetted, pal)
         title = 'FAO GLEAM defaults' if not have_vetted else 'reference data'
-        # Below the N / R box in the top-left corner.
-        ax_out.legend(handles=handles, fontsize=6, loc='upper left',
-                      bbox_to_anchor=(0.0, 0.87), framealpha=0.85,
-                      title=title, title_fontsize=6.5)
+        # Two columns in the empty band at the top, right of the N / R box
+        # (rabbit records at 2-5 kg sit where a corner legend would be).
+        ax_out.legend(handles=handles, fontsize=5.5, loc='upper left', ncol=2,
+                      bbox_to_anchor=(0.19, 1.0), framealpha=0.85,
+                      title=title, title_fontsize=6, columnspacing=0.8,
+                      handletextpad=0.3, borderpad=0.4)
         if fits_legend is not None:
             ax_out.add_artist(fits_legend)
         ax_out.set_xlim(lims[0])
@@ -710,7 +713,7 @@ def genus_deviation_talk_figure(mammals, livestock, fits, livestock_species,
                            facecolor=color, edgecolor='w', linewidth=0.4, zorder=4)
             key.append(plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
                                   markeredgecolor='w', markeredgewidth=0.4,
-                                  label='vetted commercial records (US cows; DK, IE sows)'))
+                                  label='vetted commercial records (US cows; DK, IE sows; FR does)'))
         if key:
             ax.legend(handles=key, loc='upper left', frameon=False, fontsize=6.5,
                       labelcolor=TALK_MUTED, handlelength=1.4, borderaxespad=0.2)
@@ -823,7 +826,7 @@ def genus_litter_size_talk_figure(mammals, livestock, fits, livestock_species,
             if len(v):
                 key = plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
                                  markeredgecolor='w', markeredgewidth=0.4,
-                                 label='vetted commercial records (DK, IE sows)')
+                                 label='vetted commercial records (DK, IE sows; FR does)')
                 ax.legend(handles=[key], loc='upper left', bbox_to_anchor=(0, 0.93),
                           frameon=False, fontsize=6.5, labelcolor=TALK_MUTED,
                           handlelength=1.4, borderaxespad=0.2)
@@ -854,6 +857,11 @@ def _gmean(x):
     return float(np.exp(np.log(np.asarray(x, dtype=float)).mean()))
 
 
+def _gsd(x):
+    """Geometric standard deviation (multiplicative; 1 = no spread)."""
+    return float(np.exp(np.log(np.asarray(x, dtype=float)).std(ddof=1)))
+
+
 def genus_litter_deviation_points(mammals, trend, min_species=GENUS_MIN_SPECIES):
     """Per wild genus (at least `min_species` species with adult mass, litter
     size and young mass rate): geometric mean litter size and geometric mean
@@ -871,7 +879,8 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
     """Fold deviation from the wild-mammal trend (TALK_TREND) against typical
     litter size, for slides. Wild genera (at least `min_species` species) are
     grey circles at their geometric means; livestock breeds are small dots in
-    TALK_GROUPS' colours, with a large marker at each group's geometric mean.
+    TALK_GROUPS' colours: each group's geometric mean over its FAO breeds, with
+    bars spanning ×/÷ one geometric SD on each axis (the breeds are not drawn).
     vetted adds the vetted records that report a litter size (sows) as stars."""
     if all_fits is None:
         raise ValueError('the litter deviation figure needs all_fits for its trend')
@@ -896,24 +905,31 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
                    linewidth=0.3, zorder=2)
         from matplotlib import patheffects
         halo = [patheffects.withStroke(linewidth=2, foreground='w')]
-        # Label positions (data coordinates), clear of the breed clouds.
-        label_at = {'cattle': (1.0, 2.5, 'center'), 'pigs': (7.6, 4.1, 'right'),
-                    'sheep &\ngoats': (1.75, 4.6, 'center')}
+        # Label positions (data coordinates), clear of the bars and wild genera.
+        label_at = {'cattle': (1.0, 2.5, 'center'), 'pigs': (9.8, 2.1, 'left'),
+                    'sheep &\ngoats': (1.95, 1.85, 'left'), 'rabbits': (7.0, 10, 'right')}
+        y_top = [wild.fold.max()]
         for name, gs, color in TALK_GROUPS:
             d = dom[dom[s.GROUP].isin(gs)]
             if d.empty:
                 continue
-            ax.scatter(d[s.LITTER_SIZE], d.fold, s=3, color=color, edgecolor='none',
-                       alpha=0.35, rasterized=True, zorder=3)
+            # Geometric mean, with bars spanning x/÷ one geometric SD across
+            # breeds in each direction (the multiplicative spread).
             x, y = _gmean(d[s.LITTER_SIZE]), _gmean(d.fold)
+            gx, gy = _gsd(d[s.LITTER_SIZE]), _gsd(d.fold)
+            ax.errorbar([x], [y], xerr=[[x - x / gx], [x * gx - x]],
+                        yerr=[[y - y / gy], [y * gy - y]], fmt='none', ecolor=color,
+                        elinewidth=1.2, capsize=0, zorder=4)
             ax.scatter([x], [y], s=60, color=color, edgecolor='w', linewidth=0.8, zorder=5)
+            y_top.append(y * gy)
             lx, ly, ha = label_at.get(name, (x * 1.1, y * 1.1, 'left'))
-            ax.text(lx, ly, name.replace('\n', ' '), color=color, fontsize=8,
+            ax.text(lx, ly, name, color=color, fontsize=8, linespacing=0.9,
                     fontweight='bold', ha=ha, va='center', zorder=6, path_effects=halo)
         if vetted is not None:
             v = vetted[vetted[s.LITTER_SIZE] > 0]
             color = {g: c for _, gs, c in TALK_GROUPS for g in gs}
             for species, d in v.groupby('species', sort=False):
+                y_top.append(fold_from_trend(d, trend).max())
                 ax.scatter(d[s.LITTER_SIZE], fold_from_trend(d, trend), marker='*', s=80,
                            facecolor=color.get(species, TALK_MUTED), edgecolor='w',
                            linewidth=0.4, zorder=6)
@@ -921,15 +937,17 @@ def genus_litter_deviation_talk_figure(mammals, livestock, fits, livestock_speci
         key = [plt.Line2D([], [], ls='', marker='o', markersize=4, color=TALK_WILD_COLOR,
                           markeredgecolor='w', markeredgewidth=0.3,
                           label=f'wild genera (n = {len(wild)}, ρ = {rho:.2f})'),
-               plt.Line2D([], [], ls='', marker='o', markersize=2, color=TALK_MUTED,
-                          alpha=0.5, label='livestock breeds; large: group mean')]
+               ax.errorbar([np.nan], [np.nan], xerr=[[1], [1]], yerr=[[1], [1]], fmt='o',
+                           ms=5, color=TALK_MUTED, mec='w', mew=0.6, elinewidth=1.2,
+                           capsize=0, label='FAO breeds: geometric mean ×/÷ SD')]
         if vetted is not None and (vetted[s.LITTER_SIZE] > 0).any():
             key.append(plt.Line2D([], [], ls='', marker='*', markersize=8, color=TALK_MUTED,
                                   markeredgecolor='w', markeredgewidth=0.4,
-                                  label='vetted sows (DK, IE)'))
+                                  label='vetted records (DK, IE sows; FR does)'))
         ax.legend(handles=key, loc='lower right', bbox_to_anchor=(1, 0.1), frameon=False,
                   fontsize=6, labelcolor=TALK_MUTED, handlelength=1, handletextpad=0.4,
                   borderaxespad=0.2)
+        ax.set_ylim(top=max(y_top) * 1.3)
         xt = [1, 2, 4, 8, 16]
         ax.set_xlim(0.8, 22)
         ax.xaxis.set_major_locator(FixedLocator(xt))

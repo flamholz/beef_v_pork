@@ -66,7 +66,7 @@ How far each group sits above or below the wild-mammal trend in offspring mass p
 - **Boxes:** the box is the middle half of the values; whiskers span the full range; each point is one species or breed.
 - **Wild genera (grey):** the 44 genera with at least 3 species with data. Bears are lowest (median 0.05×; cubs are tiny relative to the mother), and *Mus* highest (4.9×).
 - **Livestock (coloured):** cattle (102 breeds) 1.4×, goats (59) 1.5×, sheep (127) 1.7×, pigs (40) 2.9×, rabbits (11) 7.7×.
-- **Stars: vetted commercial records.** 12 US beef cow groups from USDA breed evaluations sit at 1.7–1.9×. Danish and Irish national sow herds sit at 4.6–5.0×.
+- **Stars: vetted commercial records.** 12 US beef cow groups from USDA breed evaluations sit at 1.7–1.9×. Danish and Irish national sow herds sit at 4.6–5.0×. French commercial rabbit does (national farm recording, 2024) sit at 9.2×.
 - **Grey band: 95% bootstrap interval of the trend** (1,000 resamples of wild species, refit on the tree). It is shown at each group's median body mass and spans about 0.8–1.2×. Fitting methods differ by more than this; see the per-mass figure.
 - Wild *Ovis* and *Capra* each include one domestic form listed in Ernest (2003) as a species.
 
@@ -76,7 +76,7 @@ Data sources as above. Details: "Deviation from the trend by genus" in `docs/you
 
 - Relative to body size, cattle, sheep and goats are unremarkable mammals: many wild genera produce as much.
 - Pigs produce offspring mass at the rate of a vole or a deer mouse, scaled up to 100 kg.
-- Commercial rabbit lines go further: 11–18× the trend, on a 42-day breeding cycle.
+- Commercial rabbits go further: about 9× the trend across French commercial farms (vetted), and 11–18× for the commercial lines in DAD-IS, on a 42-day breeding cycle.
 - Bears are the opposite extreme: tiny cubs, about 1/20th of the trend.
 
 # Caption: litter size by genus
@@ -93,7 +93,7 @@ Litter size across mammal genera, ordered from the lightest genus (left) to the 
 
 - **Boxes:** the middle half of the values; whiskers span the full range; each point is one species or breed.
 - **Livestock:** pigs (149 breeds, median 9.8 piglets) and rabbits (98 breeds, median 7 kits) are far above every wild genus of their mass, including wild boar (*Sus*, about 4). Cattle, sheep and goats have 1–2.
-- **Stars:** vetted Danish and Irish national sow herds (15.4 and 18.9 piglets born per litter).
+- **Stars:** vetted Danish and Irish national sow herds (15.4 and 18.9 piglets born alive per litter) and French commercial rabbit does (9.9 kits born alive per litter).
 - The sheep maximum of 8.75 (Dzhaidara, Tajikistan) is almost certainly a data-entry error and is not filtered.
 
 ## Talking points
@@ -106,15 +106,15 @@ Figure: `figures/fecundity_genus_litter_deviation_talk.png` (PDF: `figures/fecun
 
 ## Short caption (for the slide)
 
-Groups with bigger litters tend to sit further above the wild-mammal trend, but only loosely. Grey points are wild genera; small coloured dots are livestock breeds, large dots their averages. Pigs and rabbits get their high output from big litters; cattle, sheep and goats sit somewhat above the trend with one or two young.
+Groups with bigger litters tend to sit further above the wild-mammal trend, but only loosely. Grey points are wild genera; coloured markers are the typical livestock breed, with bars showing the spread among breeds. Pigs and rabbits get their high output from big litters; cattle, sheep and goats sit somewhat above the trend with one or two young.
 
 ## Full caption (for slide notes, a handout, or a paper)
 
 **Fold deviation from the wild-mammal trend of offspring mass per year vs. litter size.** Each grey point is one of the 44 wild genera with at least 3 species with data (Ernest 2003), at the geometric mean over its species of litter size and fold deviation. The trend is the phylogenetic reduced major axis fit to wild species (dashed line at 1×). Both axes are logarithmic.
 
 - **Wild genera:** larger litters go only weakly with higher output (Spearman ρ = 0.23; ρ = 0.32 across all 326 genera).
-- **Livestock** (FAO DAD-IS breeds as small dots; large dots are geometric means): cattle 1.4× with single calves; sheep and goats 1.6× at 1.5 young per litter; pigs 2.9× at 8; rabbits 6.9× at 8.6.
-- **Stars:** vetted Danish and Irish national sow herds.
+- **Livestock** (FAO DAD-IS breeds; large dots are geometric means, bars span ×/÷ one geometric standard deviation across breeds on each axis): cattle 1.4× with single calves; sheep and goats 1.6× at 1.5 young per litter; pigs 2.9× at 8; rabbits 6.9× at 8.6. Rabbit breeds vary most (×/÷ 2.3 in output), because the database mixes intensive commercial lines with traditional breeds.
+- **Stars:** vetted Danish and Irish national sow herds (4.6–5.0×) and French commercial rabbit does (9.2×).
 
 ## Talking points
 

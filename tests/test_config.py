@@ -24,3 +24,16 @@ def test_gestation_matches_anage_and_pantheria(cfg):
     for species, gestation in cfg['fao_gestation_d'].items():
         b = BINOMIAL[species]
         assert gestation == pytest.approx(np.sqrt(anage[b] * pan[b]), abs=0.1), species
+
+
+def test_rabbit_neonate_cap_just_above_wild_leporids(cfg):
+    """The rabbit neonate/adult cap sits just above every wild leporid in Ernest 2003."""
+    path = os.path.join(REPO_DIR, 'results/derived/mammals.csv')
+    if not os.path.exists(path):
+        pytest.skip('results/derived/mammals.csv not built yet (run snakemake)')
+    m = pd.read_csv(path)
+    lep = m[m.family.str.lower() == 'leporidae']
+    ratio = (lep.neonate_mass_g / lep.adult_mass_g).dropna()
+    cap = cfg['filters']['max_neonate_to_adult_ratio_by_species']['Rabbit']
+    assert len(ratio) > 10
+    assert ratio.max() < cap < ratio.max() * 1.1

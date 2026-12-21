@@ -41,6 +41,20 @@ def test_rates():
     assert sow[s.YOUNG_MASS_RATE] == pytest.approx(25 * 1200)
 
 
+def test_rabbit_litters_from_produced_ratio():
+    r = pd.DataFrame([
+        rec('doe', 'Rabbit', 'female_mass', 4.5, 'kg'),
+        rec('doe', 'Rabbit', 'birth_mass', 60, 'g'),
+        rec('doe', 'Rabbit', 'born_alive_per_litter', 9.9, 'kits/litter'),
+        rec('doe', 'Rabbit', 'young_produced_per_doe_per_yr', 54.6, 'rabbits/doe/yr'),
+        rec('doe', 'Rabbit', 'young_produced_per_litter', 8.0, 'rabbits/litter'),
+    ])
+    doe = vetted.young_mass_rates(r).set_index('record_id').loc['doe']
+    assert doe[s.LITTERS_PER_YEAR] == pytest.approx(54.6 / 8.0)
+    assert doe[s.YOUNG_PER_YEAR] == pytest.approx(9.9 * 54.6 / 8.0)
+    assert doe[s.YOUNG_MASS_RATE] == pytest.approx(60 * 9.9 * 54.6 / 8.0)
+
+
 def test_missing_trait_rejected():
     r = records()
     with pytest.raises(ValueError, match="sow: missing \\['born_alive_per_litter'\\]"):

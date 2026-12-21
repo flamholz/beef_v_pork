@@ -231,10 +231,11 @@ def test_gleam_reference(cfg):
 
 def test_vetted_reference(cfg):
     v = load('vetted_livestock.csv').set_index('record_id')
-    assert v.species.value_counts().to_dict() == {'Cattle': 12, 'Pig': 2}
+    assert v.species.value_counts().to_dict() == {'Cattle': 12, 'Pig': 2, 'Rabbit': 1}
     assert (v[s.YOUNG_MASS_RATE] > 0).all()
     # Ratios to the wild phylogenetic RMA trend (female masses throughout),
-    # checked by hand: USDA MARC cows ~1.7-1.9, Danish and Irish sows ~4.6-5.0.
+    # checked by hand: USDA MARC cows ~1.7-1.9, Danish and Irish sows ~4.6-5.0,
+    # French does ~9.2 (9.9 born alive x 54.6/8.0 litters x 58 g at 3952 g).
     if cfg['wild']['source'] != 'ernest':
         pytest.skip('expected ratios are for the Ernest 2003 trend')
     t = load('../tables/all_fits.csv')
@@ -247,3 +248,4 @@ def test_vetted_reference(cfg):
     assert ratio['marc1_jersey'] == pytest.approx(1.85, abs=0.01)
     assert ratio['dk_danbred'] == pytest.approx(5.04, abs=0.01)
     assert ratio['ie_lw_lr'] == pytest.approx(4.62, abs=0.01)
+    assert ratio['fr_renaceb'] == pytest.approx(9.20, abs=0.01)

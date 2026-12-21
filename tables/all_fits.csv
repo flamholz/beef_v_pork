@@ -4,12 +4,12 @@ neonate_mass_g,wild,,upham2019,OLS,749,0.944273,0.00805214,0.928491,0.960055,+/-
 neonate_mass_g,wild,,upham2019,PGLS,749,0.736413,0.0146259,0.707746,0.76508,+/- 1.96 SE,0.362102,0.221985,0.59066,0.973899,,0.938546,
 neonate_mass_g,wild,,upham2019,RMA,749,0.96958,,,,,0.0624738,,,0.973899,,,
 neonate_mass_g,wild,,upham2019,phylo. RMA,749,0.831448,,,,,0.182673,,,0.973899,0.861696,0.977403,
-neonate_mass_g,livestock,breeds,none,ODR,1933,1.22153,0.0123385,1.19781,1.2455,"bootstrap 1000 resamples, 95% percentile",0.00381851,0.00281185,0.00514247,0.877336,,,2.22703
-neonate_mass_g,combined,breeds,none,ODR,2749,1.02127,0.00446719,1.01317,1.03027,"bootstrap 1000 resamples, 95% percentile",0.0397158,0.035707,0.0436589,0.965329,,,2.15273
-neonate_mass_g,wild + livestock,species means,upham2019,OLS,754,0.943871,0.00804269,0.928107,0.959635,+/- 1.96 SE,0.0750596,0.066221,0.085078,0.973769,,,
-neonate_mass_g,wild + livestock,species means,upham2019,PGLS,754,0.735335,0.0146037,0.706711,0.763958,+/- 1.96 SE,0.364593,0.224218,0.592854,0.973769,,0.935318,
-neonate_mass_g,wild + livestock,species means,upham2019,RMA,754,0.969297,,,,,0.0624238,,,0.973769,,,
-neonate_mass_g,wild + livestock,species means,upham2019,phylo. RMA,754,0.829906,,,,,0.184555,,,0.973769,0.860265,0.974908,
+neonate_mass_g,livestock,breeds,none,ODR,1931,1.2241,0.0125848,1.20034,1.24768,"bootstrap 1000 resamples, 95% percentile",0.00370251,0.00274585,0.00496962,0.876868,,,2.22795
+neonate_mass_g,combined,breeds,none,ODR,2747,1.02136,0.00440173,1.01258,1.03,"bootstrap 1000 resamples, 95% percentile",0.0396631,0.0359856,0.0435902,0.965324,,,2.15317
+neonate_mass_g,wild + livestock,species means,upham2019,OLS,754,0.943867,0.00804374,0.928101,0.959632,+/- 1.96 SE,0.0750583,0.0662187,0.0850779,0.973762,,,
+neonate_mass_g,wild + livestock,species means,upham2019,PGLS,754,0.735336,0.0146057,0.706709,0.763963,+/- 1.96 SE,0.364574,0.224236,0.59274,0.973762,,0.935101,
+neonate_mass_g,wild + livestock,species means,upham2019,RMA,754,0.969299,,,,,0.0624197,,,0.973762,,,
+neonate_mass_g,wild + livestock,species means,upham2019,phylo. RMA,754,0.829924,,,,,0.184525,,,0.973762,0.860205,0.974762,
 litter_size,wild,,none,ODR,1286,-0.132948,0.00346188,-0.14008,-0.126316,"bootstrap 1000 resamples, 95% percentile",5.706,5.4242,6.02274,-0.656731,,,1.62151
 litter_size,wild,,upham2019,OLS,1173,-0.129555,0.00434375,-0.138069,-0.121042,+/- 1.96 SE,5.62494,5.275,5.9981,-0.657047,,,
 litter_size,wild,,upham2019,PGLS,1173,-0.0212583,0.009635,-0.0401429,-0.00237365,+/- 1.96 SE,2.14828,1.49377,3.08956,-0.657047,,0.9413,

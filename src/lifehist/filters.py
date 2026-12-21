@@ -62,11 +62,17 @@ def nonpositive_to_nan(df, columns, log):
     return df
 
 
-def neonate_vs_adult(df, neonate_col, adult_col, max_ratio, log, rule=None):
-    """Remove both values where the neonate is >= max_ratio of the adult mass."""
+def neonate_vs_adult(df, neonate_col, adult_col, max_ratio, log, rule=None, where=None,
+                     neonate_only=False):
+    """Remove both values where the neonate is >= max_ratio of the adult mass
+    (optionally only in rows where `where`; only the neonate value with
+    neonate_only)."""
     rule = rule or f'neonate >= {max_ratio} x adult'
     mask = df[neonate_col] >= max_ratio * df[adult_col]
-    return set_nan(df, mask, [neonate_col, adult_col], rule, log)
+    if where is not None:
+        mask &= where
+    cols = [neonate_col] if neonate_only else [neonate_col, adult_col]
+    return set_nan(df, mask, cols, rule, log)
 
 
 def max_value(df, col, max_val, log, where=None, rule=None):

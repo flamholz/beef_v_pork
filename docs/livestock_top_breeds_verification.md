@@ -234,6 +234,50 @@ No current filter or flag catches these records, because there is no litter-size
 
 The user chose to leave it for now. Nothing is implemented.
 
+## Follow-up: rabbits (2026-12-21)
+
+Rabbits were added to the pipeline as a fifth livestock species. Eleven DAD-IS breeds have every input. Nine are French, and seven of those are commercial or research lines (HYCOLE, HYPHARM, INRA), listed at 11–18× the wild trend.
+
+**Kit weights.** Two French breeds list kits far too heavy: Russe at 209 g from a 2.6 kg doe, and Feu at 192.5 g from a 2.7 kg doe, 7–8% of the doe's mass. No wild leporid in Ernest 2003 exceeds 6.2% (*Romerolagus diazi*). The wild rabbit is at 2.5%, and the commercial lines at 1.6–1.9%. Typical rabbit kits weigh about 50–70 g; the heaviest reported in the literature I found is about 92 g, in a crossbred. No breed-specific data were found for Russe or Feu. A rabbit cap of 0.065 on kit weight relative to the doe (config `max_neonate_to_adult_ratio_by_species`; judgment) now removes these two kit weights.
+
+**The 42-day interval is a schedule, not an outcome.** Twelve French lines list exactly 42 d, the standard French rhythm. National farm recording (ITAVI, RENACEB) shows what farms achieve:
+
+| | RENACEB 2015 (Hurand 2016) | RENACEB 2024 (ITAVI, Jan 2026) |
+|---|---|---|
+| Coverage | 769 farms, about 500,000 does | 356 farms, 246,307 does (76% of French slaughter) |
+| Breeding schedule | 42 d single batch: 94% of farms | 42 d: 91% of does; 49 d: 9% |
+| Kindlings per insemination | 82.6% | 84.9% |
+| Total born per litter | (10.69 in 2014) | 10.6 |
+| Born alive per litter | 10.08 | 9.9 |
+| Rabbits produced per litter | 7.86 | 8.0 |
+| Rabbits produced per doe per year | 53.4 | 54.6 |
+| Litters per doe per year (produced per doe ÷ produced per litter) | 6.8 | 6.8 |
+
+The 42-day schedule implies 8.7 litters a year. Farms achieve about 6.8, so the DAD-IS commercial lines overstate young per year by about 1.3× (for example, INRA 1777: 10.4 × 8.7 = 90 kits a year, against 9.9 × 6.8 = 68 nationally).
+
+**Vetted record added: `fr_renaceb` (French commercial does).** It combines three sources:
+
+| Trait | Value | Source |
+|---|---|---|
+| Born alive per litter | 9.9 | RENACEB 2024, p. 4 |
+| Litters per doe per year | 6.8 (54.6 produced per doe per year ÷ 8.0 produced per litter) | RENACEB 2024, p. 4 |
+| Kit birth mass | 58 g (SD 13 g; 29,207 kits, 3,237 litters; weighed within 24 h) | Garreau et al. 2008, Section 2.1 |
+| Doe mass | 3,952 g (at 3rd kindling, conventional ad libitum rearing) | Rommers 2003, Ch. 5 Table 4 |
+
+That gives 67.6 young/yr and 3,919 g/yr. The wild trend at 3,952 g predicts 426 g/yr, so the record sits at **9.2×** the trend. The FAO DAD-IS rabbit breeds have a geometric mean of 6.9× and a range of 1.3–18×. The vetted doe stands at the top of the FAO spread, above both pig records (4.6–5.0×).
+
+Caveats:
+- **The doe weight is from a Dutch New Zealand White strain, not French hybrids.** Rommers gives 4.5–5 kg for mature medium-sized hybrids (Ch. 3). A 4.5 kg doe would lower the fold to about 8.3×.
+- **The kit birth mass is from a French maternal line, not the national herd.** Garreau et al. weighed AGP22 does (Grimaud Frères), a line selected for litter size, on an experimental farm.
+- **Litters per year are inferred, not reported.** Both counts in 54.6 / 8.0 are of rabbits sold, so losses before sale cancel. The result is kindlings per average doe present, which includes empty and replacement does. That is why it falls below the 8.7 a strict 42-day rhythm implies.
+
+Sources:
+- J. Hurand (2016). L'élevage de lapins de chair en France: résultats technico-économiques 2015. *TeMA* n°40 (ITAVI). https://www.l214.com/wp-content/uploads/2022/02/performanceslapins2015_hurand_tema40-1.pdf
+- ITAVI (January 2026). Gestion technico-économique, programme RENACEB: synthèse complète 2024, filière lapins de chair en France (collection Références). Provided by the user.
+- H. Garreau, G. Bolet, C. Larzul, C. Robert-Granié, G. Saleil, M. SanCristobal, L. Bodin (2008). Results of four generations of a canalising selection for rabbit birth weight. *Livest. Sci.* 119:55–62. doi:10.1016/j.livsci.2008.02.009. Provided by the user.
+- J.M. Rommers (2003). Strategies for rearing of rabbit does. PhD thesis, Wageningen University. Provided by the user.
+- M. Theau-Clément, F. Lebas, C. Boiti, G. Brecchia, P. Mercier (2008). *World Rabbit Sci.* 16:65–72 (35-day rhythm, insemination 4 d after kindling; source of the 4-day rebreeding minimum).
+
 ## Sources
 
 1. [Korean sow body weight by parity (AJAS 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4852242)

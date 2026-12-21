@@ -64,3 +64,11 @@ def test_at_or_below_boundary():
     log = f.FilterLog('t')
     out = f.at_or_below(df, 'i', 20, log)
     assert out.i.isna().tolist() == [True, False, True]
+
+
+def test_neonate_vs_adult_where_and_neonate_only():
+    df = frame(n=[0.2, 0.2, 0.01], a=[2.0, 2.0, 2.0], sp=['R', 'X', 'R'])
+    log = f.FilterLog('t')
+    out = f.neonate_vs_adult(df, 'n', 'a', 0.065, log, where=df.sp == 'R', neonate_only=True)
+    assert out.n.isna().tolist() == [True, False, False]
+    assert out.a.notna().all()

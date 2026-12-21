@@ -3,8 +3,8 @@ Power-law fits Y = a · M^b of each trait vs. adult body mass M (g), by orthogon
 | Trait | Data | N | Exponent b | Prefactor a | R | Fold error |
 |---|---|---:|---|---|---:|---:|
 | Neonate mass (g) | wild | 816 | 0.975 [0.960, 0.990] | 0.0604 [0.054, 0.0672] | 0.97 | 2.08 |
-| Neonate mass (g) | livestock | 1933 | 1.222 [1.198, 1.245] | 0.00382 [0.00281, 0.00514] | 0.88 | 2.23 |
-| Neonate mass (g) | combined | 2749 | 1.021 [1.013, 1.030] | 0.0397 [0.0357, 0.0437] | 0.97 | 2.15 |
+| Neonate mass (g) | livestock | 1931 | 1.224 [1.200, 1.248] | 0.0037 [0.00275, 0.00497] | 0.88 | 2.23 |
+| Neonate mass (g) | combined | 2747 | 1.021 [1.013, 1.030] | 0.0397 [0.036, 0.0436] | 0.97 | 2.15 |
 | Litter size | wild | 1286 | -0.133 [-0.140, -0.126] | 5.71 [5.42, 6.02] | -0.66 | 1.62 |
 | Litter size | livestock | 1287 | -0.224 [-0.256, -0.187] | 22.4 [14.8, 32] | -0.27 | 2.10 |
 | Litter size | combined | 2573 | -0.103 [-0.109, -0.096] | 5.16 [4.87, 5.44] | -0.45 | 1.89 |

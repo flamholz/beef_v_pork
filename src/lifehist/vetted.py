@@ -17,6 +17,10 @@ Traits:
                                  cow per year
   litters_per_sow_per_yr,
   born_alive_per_litter          pigs: young per year is their product
+  young_produced_per_doe_per_yr,
+  young_produced_per_litter      rabbits (French RENACEB "produits"): their
+                                 ratio is litters per doe per year, which
+                                 times born_alive_per_litter is young per year
 
 Adult mass is the female weight only: none of the sources gives male weights.
 """
@@ -28,13 +32,17 @@ from . import schema as s
 LB_G = 453.59237
 MASS_G = {'kg': 1000.0, 'g': 1.0, 'lb': LB_G, 'lb (steer basis)': LB_G}
 PERCENT = {'% of cows exposed', '% of cows alive at calving'}
-COUNT = {'litters/sow/yr', 'piglets/litter'}
+COUNT = {'litters/sow/yr', 'piglets/litter', 'kits/litter', 'rabbits/doe/yr',
+         'rabbits/litter'}
 MASS_TRAITS = {'female_mass', 'birth_mass', 'birth_mass_heifer_adjustment'}
 RATE_TRAITS = {'calves_born_per_cow_per_yr', 'litters_per_sow_per_yr',
-               'born_alive_per_litter'}
+               'born_alive_per_litter', 'young_produced_per_doe_per_yr',
+               'young_produced_per_litter'}
 REQUIRED = {'Cattle': {'female_mass', 'birth_mass', 'calves_born_per_cow_per_yr'},
             'Pig': {'female_mass', 'birth_mass', 'litters_per_sow_per_yr',
-                    'born_alive_per_litter'}}
+                    'born_alive_per_litter'},
+            'Rabbit': {'female_mass', 'birth_mass', 'born_alive_per_litter',
+                       'young_produced_per_doe_per_yr', 'young_produced_per_litter'}}
 LABELS = ['record_id', 'species', 'breed_group', 'cross_type', 'population', 'country']
 
 
@@ -75,10 +83,12 @@ def young_mass_rates(records):
     out[s.ADULT_MASS] = get('female_mass')
     out[s.NEONATE_MASS] = get('birth_mass') - get('birth_mass_heifer_adjustment').fillna(0) / 2
     cattle = out.species == 'Cattle'
+    litters = get('litters_per_sow_per_yr').fillna(
+        get('young_produced_per_doe_per_yr') / get('young_produced_per_litter'))
     out[s.LITTER_SIZE] = np.where(cattle, np.nan, get('born_alive_per_litter'))
-    out[s.LITTERS_PER_YEAR] = np.where(cattle, np.nan, get('litters_per_sow_per_yr'))
+    out[s.LITTERS_PER_YEAR] = np.where(cattle, np.nan, litters)
     out[s.YOUNG_PER_YEAR] = np.where(cattle, get('calves_born_per_cow_per_yr'),
-                                     get('born_alive_per_litter') * get('litters_per_sow_per_yr'))
+                                     get('born_alive_per_litter') * litters)
     out[s.YOUNG_MASS_RATE] = out[s.NEONATE_MASS] * out[s.YOUNG_PER_YEAR]
     out['sources'] = d.groupby('record_id').source_id.agg(lambda x: ';'.join(dict.fromkeys(x)))
     order = {rid: i for i, rid in enumerate(dict.fromkeys(records.record_id))}
